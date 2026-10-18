@@ -4,4 +4,6 @@
 __pycache__/
 docs/_build/
 docs/.quarto/
-.claude/
+# Lives in F:\Sync\luhk_work\dev-datalux-processing-guide\.claude\, linked in as a
+# directory junction. No trailing slash, so the junction itself is matched.
+.claude
