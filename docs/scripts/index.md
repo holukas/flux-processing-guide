@@ -13,5 +13,5 @@ Six scripts carry the data from the site to the flux product: two logging script
 | [rECord](rECord.md) | logs eddy covariance raw data on site as CSV files | not public |
 | [bico](bico.md) | converts the binary files from [sonicread](sonicread.md) to CSV files | [github.com/holukas/bico](https://github.com/holukas/bico) |
 | [fluxrun](fluxrun.md) | runs EddyPro on the raw data CSV files | [github.com/holukas/fluxrun](https://github.com/holukas/fluxrun) |
-| [dataflow](dataflow.md) | uploads meteo logger files to the database | [github.com/holukas/dataflow](https://github.com/holukas/dataflow) |
+| [dataflow](dataflow.md) | uploads meteo logger files to the database | not public |
 | [diive](diive.md) | screens meteo data and runs the flux post-processing chain | [github.com/holukas/diive](https://github.com/holukas/diive) |

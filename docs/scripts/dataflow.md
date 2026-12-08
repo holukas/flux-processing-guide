@@ -11,4 +11,4 @@ dataflow uploads meteo logger files to the InfluxDB database automatically, as a
 - **Database access:** the connection settings are kept separate from the configuration files, for security.
 - **Runs on:** the database server, automatically. It is never run by hand.
 
-Source code: [github.com/holukas/dataflow](https://github.com/holukas/dataflow)
+The source code of dataflow is not public.
