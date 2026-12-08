@@ -357,10 +357,10 @@
       <rect x="173" y="92" width="59" height="16" rx="8"/><text x="202.5" y="103.5">on site</text>
       <rect x="433" y="92" width="59" height="16" rx="8"/><text x="462.5" y="103.5">on site</text>
       <rect x="753" y="92" width="59" height="16" rx="8"/><text x="782.5" y="103.5">on site</text>
-      <rect x="717" y="202" width="95" height="16" rx="8"/><text x="764.5" y="213.5">VM (gl-calcs)</text>
-      <rect x="717" y="322" width="95" height="16" rx="8"/><text x="764.5" y="333.5">VM (gl-calcs)</text>
+      <rect x="782" y="202" width="30" height="16" rx="8"/><text x="797" y="213.5">VM</text>
+      <rect x="782" y="322" width="30" height="16" rx="8"/><text x="797" y="333.5">VM</text>
       <rect x="807" y="422" width="40" height="16" rx="8"/><text x="827" y="433.5">user</text>
-      <rect x="717" y="522" width="95" height="16" rx="8"/><text x="764.5" y="533.5">VM (gl-calcs)</text>
+      <rect x="782" y="522" width="30" height="16" rx="8"/><text x="797" y="533.5">VM</text>
     </g>
 
     <!-- time resolution of the data in each box -->
