@@ -3,7 +3,7 @@ title: "Raw data logging and conversion"
 ---
 
 ::: {.callout-note title="Summary"}
-Eddy covariance raw data from the sonic anemometer and the gas analyzers are logged on site at 20 Hz, with [sonicread](scripts/sonicread.md) (binary files, since 2005) or [rECord](scripts/rECord.md) (CSV files, since 2023). [bico](scripts/bico.md) converts the binary files to CSV files, which go to the [L0 preliminary run](L0.md) together with the [rECord](scripts/rECord.md) files.
+Eddy covariance raw data from the sonic anemometer and the gas analyzers are logged on site at 20 Hz, with [sonicread](scripts/sonicread.md) (binary files, since 2004) or [rECord](scripts/rECord.md) (CSV files, since 2023). [bico](scripts/bico.md) converts the binary files to CSV files, which go to the [L0 preliminary run](L0.md) together with the [rECord](scripts/rECord.md) files.
 :::
 
 - **Boxes:** 1 and 2 (logging), 3 and 16 (conversion) in the [processing chain](index.md).
@@ -14,7 +14,7 @@ Eddy covariance raw data from the sonic anemometer and the gas analyzers are log
 
 |                 | [sonicread](scripts/sonicread.md) (1)              | [rECord](scripts/rECord.md) (2)                   |
 | --------------- | -------------------------------------------------- | ------------------------------------------------- |
-| Used since      | 2005                                               | 2023                                              |
+| Used since      | 2004                                               | 2023, first at CH-FRU                             |
 | Files           | binary                                             | CSV, TOA5 format                                  |
 | Names and units | not in the file; [bico](scripts/bico.md) adds them | in the 4-row header                               |
 | New file        | every six hours                                    | every 30 min                                      |
