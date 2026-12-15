@@ -1,0 +1,105 @@
+---
+title: "EddyPro FLUXNET output: columns"
+page-layout: full
+toc: false
+resources:
+  - eddypro_fluxnet_columns.csv
+  - eddypro-columns.js
+---
+
+::: {.callout-note title="Summary"}
+EddyPro 7.0.9 writes its results to a `_fluxnet_` file with more than 500 columns, and EddyPro documents neither their meaning nor their units. The table lists each column with its meaning, unit, quantity and kind, and can be filtered, searched, sorted, copied and saved as CSV.
+:::
+
+[Columns](#columns) · [Read first](#read-first) · [Codes](#codes) · [Correction stages](#correction-stages) · [Columns of the project](#columns-of-the-project) · [Source](#source)
+
+- **File:** `eddypro_<project>_fluxnet_<date>_adv.csv`, one row per averaging period, written by the [L0](../L0.md) and [L1](../L1.md) runs of [fluxrun](../scripts/fluxrun.md).
+- **Header:** one row of column names, no units. The units come from the EddyPro source code.
+- **Not for upload as it is:** the file is not in the format for the FLUXNET upload. See [Sharing with FLUXNET](../Sharing_FLUXNET.md).
+- **Data:** [eddypro_fluxnet_columns.csv](eddypro_fluxnet_columns.csv).
+
+## Columns {#columns}
+
+The table can be filtered by quantity (a click on a pill), by kind and by text, and sorted by a click on a column header. A click on a column name copies it. The filters are kept in the link of the page.
+
+```{=html}
+<div class="epc" id="epc" data-src="eddypro_fluxnet_columns.csv">
+  <div class="epc-tools">
+    <div class="epc-chips" id="epc-chips" role="group" aria-label="Quantity"><span class="lbl">Quantity</span></div>
+    <div class="epc-filters">
+      <label>Kind <select id="epc-kind"><option value="">All kinds</option></select></label>
+      <label>Search <input type="search" id="epc-q" placeholder="Name, meaning or unit" autocomplete="off"></label>
+      <output id="epc-count" aria-live="polite"></output>
+      <div class="epc-acts">
+        <button type="button" id="epc-copy">Copy table</button>
+        <button type="button" id="epc-csv">Save CSV</button>
+        <button type="button" id="epc-link">Copy link</button>
+        <button type="button" id="epc-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+  <table>
+    <thead><tr>
+      <th title="Position of the column in a file without custom and biomet columns">Col.</th>
+      <th>Column</th><th>Meaning</th><th>Unit</th><th>Quantity</th><th>Kind</th>
+    </tr></thead>
+    <tbody id="epc-rows"></tbody>
+  </table>
+  <p class="epc-none" id="epc-none" hidden>No column fits the filters.</p>
+  <div class="epc-note" id="epc-note" role="status" hidden></div>
+</div>
+<script src="eddypro-columns.js" defer></script>
+```
+
+**Col.:** the position in a file with the 4th gas and without custom and biomet columns. With custom or biomet columns, the later columns move. The rows of N2O and COS share their positions, because a file has one 4th gas.
+
+## Read first {#read-first}
+
+- **Missing values:** `-9999`. Exception: `9999` in `INST_LI7200_AGC_OR_RSSI` and `INST_LI7500_AGC_OR_RSSI` also means "not available".
+- **Gas statistics:** `<GAS>_MEAS_MEDIAN`, `_P25`, `_P75`, `_SIGMA` and the covariances with `_MEAS` are in the unit of the analyzer signal, given by `<GAS>_MEAS_TYPE`: `2` molar density in mmol m-3 (open path), `0` or `1` mixing ratio or mole fraction in µmol mol-1 (closed path). For H2O, `0` or `1` gives mmol mol-1.
+- **CH4, N2O and COS:** fluxes in nmol m-2 s-1 and concentrations in nmol mol-1. Their statistics and covariances are in µmol mol-1, because EddyPro keeps these gases in ppm.
+- **Temperatures:** `T_SONIC`, `TA_EP`, `TDEW`, `T_CELL` and `T_SONIC_MEDIAN` in °C. `T_SONIC_SIGMA` and the covariances with `T_SONIC` in K. For an open-path analyzer, `T_CELL` and `PA_CELL` are the ambient values.
+- **Signs:** a positive flux goes up, away from the surface. `TAU` has the sign of cov(u, w) and is usually negative. `TSTAR` = H / (ρ cp u\*) is positive when H is positive; many books use the opposite sign.
+- **Names that do not tell the unit:** `SPECIFIC_HEAT_EVAP` is the latent heat of vaporisation (J kg-1). `FH2O_CELL_*` is in kg m-2 s-1, not mmol. `BADM_INST_SAMPLING_INT` is the acquisition frequency (Hz). `WD_SIGMA` is a standard deviation (°).
+- **Lengths:** path lengths, separations and tube lengths in cm, the tube diameter in mm, the flow rate in L min-1.
+- **Precision:** all numbers with 6 significant digits.
+
+## Codes {#codes}
+
+| Column | Values |
+|---|---|
+| `*_VM97_TEST` | Tests of Vickers and Mahrt (1997) for one variable: `8`, then one digit per test (spikes, amplitude resolution, dropouts, absolute limits, skewness and kurtosis hard and soft, discontinuities hard and soft). `0` pass, `1` flag, `9` not done. E.g. `800000000`: all tests pass. Not a number to calculate with. |
+| `VM97_TLAG_HF`, `_SF` | Time lag test: `8`, then one digit for CO2, H2O, CH4 and the 4th gas. `0` pass, `1` flag, `9` not done (`89999`: test off). |
+| `VM97_AOA_HF`, `VM97_NSHW_HF` | Angle of attack and non-steady horizontal wind: `80` pass, `81` flag, `89` not done. |
+| `*_SS_TEST`, `*_ITC_TEST` | Class `1` to `9` of the steady state test and the integral turbulence test. `1` is the best class. |
+| `*_SSITC_TEST` | Quality flag of the flux. Mauder and Foken (2004): `0` high quality, `1` good, `2` not to be used. Foken (2003): `1` to `9`. The system is set in EddyPro. |
+| `*_MEAS_TYPE` | `0` mixing ratio (dry air), `1` mole fraction (wet air), `2` molar density. |
+| `FOOTPRINT_MODEL` | `0` Kljun et al. (2004), `1` Kormann and Meixner (2001), `2` Hsieh et al. (2000). |
+| `*_METHOD`, `*_APPLIED` | Settings of the run. The meaning of each number is in the table. |
+| `NIGHT` | `1` night, `0` day. Day: biomet `SW_IN` above 12 W m-2 or `PPFD` above 100 µmol m-2 s-1; without biomet data, `SW_IN_POT` above 10 W m-2. |
+
+: {tbl-colwidths="[22,78]"}
+
+## Correction stages {#correction-stages}
+
+Each flux has columns for the steps of the calculation. `FC` is the example; the other fluxes use the same suffixes.
+
+1. `FC_UNCORR`: the covariance in flux units, without corrections (level 0).
+2. `FC_STAGE1`: after the spectral correction, for an open-path analyzer and for `TAU`. For a closed-path analyzer and for H, the same as level 0.
+3. `FC_STAGE2`: after the WPL correction. For H: after the humidity correction of the sonic temperature.
+4. `FC`: the final flux. `FC_SCF` is the spectral correction factor. For a closed-path analyzer and for H, the final flux is stage 2 times this factor.
+
+- `FC_RANDUNC_HF`: the random uncertainty of the level 0 flux.
+- `SC_SINGLE`: the storage from the concentration at the instrument height. See [L3.1](../L3.1.md).
+- `FC_VADV`: the vertical advection term.
+
+## Columns of the project {#columns-of-the-project}
+
+- **4th gas:** its columns carry its label, e.g. `FN2O`, or `FCOS` for COS in the 4th gas. A run without a 4th gas writes the label `NONE`, and these columns are always `-9999`.
+- **Custom columns:** `CUSTOM_<label>_MEAN` is the mean of an additional raw column, e.g. a diagnostic value or a flow rate. Label, meaning and unit come from the EddyPro project. EddyPro converts known types: air and cell temperature to K, pressures to Pa. Two raw columns with the same label give the same name twice.
+- **Biomet columns:** the means of the biomet data, e.g. `TA_1_1_1`, in FLUXNET units only if the project uses the FLUXNET labels.
+- **Older versions:** EddyPro 6.2 to 7.0.6 do not write `AIR_CP` and the `*_LGD` columns, and write `INST_LI7700_CLOCK_T_UNREG` instead of `INST_LI7700_BLOCK_T_UNREG`. This page is for 7.0.9.
+
+## Source {#source}
+
+The meanings and units come from the source code of EddyPro 7.0.9: `init_fluxnet_file_rp.f90` (the header), `write_out_fluxnet.f90` and `write_out_fluxnet_fcc.f90` (the values). The FCC program writes the final file with the header of the RP program. In December 2026, they were compared with the headers of 4525 `_fluxnet_` files of 12 sites (2019 to 2026, EddyPro 6.2.0 to 7.0.9) and with the values of 77 files.

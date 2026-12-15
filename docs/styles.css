@@ -53,3 +53,90 @@ main table.table {
 .quarto-color-scheme-toggle.alternate::after {
   content: "Light mode";
 }
+
+/* EddyPro column table (data/EddyPro_FLUXNET_Columns.qmd, data/eddypro-columns.js).
+   Colours mix with the theme's background and text, so they work in light and dark mode. */
+.q-co2 { --k: oklch(55% 0.13 150); } .q-h2o { --k: oklch(55% 0.13 240); } .q-ch4 { --k: oklch(60% 0.14 60); }
+.q-n2o { --k: oklch(52% 0.15 300); } .q-cos { --k: oklch(55% 0.10 190); } .q-heat { --k: oklch(56% 0.17 25); }
+.q-wind { --k: oklch(50% 0.06 250); } .q-stab { --k: oklch(55% 0.10 100); } .q-air { --k: oklch(56% 0.07 210); }
+.q-time { --k: oklch(55% 0.01 250); } .q-meta { --k: oklch(50% 0.04 280); } .q-set { --k: oklch(50% 0.04 280); }
+.q-custom { --k: oklch(55% 0.11 65); } .q-bio { --k: oklch(55% 0.12 150); }
+
+.epc {
+  --epc-bg: var(--bs-body-bg); --epc-fg: var(--bs-body-color);
+  --epc-muted: color-mix(in oklab, var(--epc-fg) 60%, var(--epc-bg));
+  --epc-rule: color-mix(in oklab, var(--epc-fg) 14%, var(--epc-bg));
+  --epc-soft: color-mix(in oklab, var(--epc-fg) 4%, var(--epc-bg));
+  margin: 1rem 0 0.5rem; font-size: 0.9rem;
+}
+.epc-tools {
+  position: sticky; top: 0; z-index: 3; background: var(--epc-bg);
+  padding: 0.6rem 0 0.7rem; border-bottom: 1px solid var(--epc-rule);
+}
+.epc-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; margin-bottom: 0.55rem; }
+.epc-chips .lbl, .epc-filters label { font-size: 0.82rem; color: var(--epc-muted); }
+.epc-chips .lbl { margin-right: 0.3rem; }
+.epc-chips button, .epc .tag {
+  font-size: 0.76rem; font-weight: 600; line-height: 1.6; padding: 0 0.55rem; border-radius: 999px;
+  color: color-mix(in oklab, var(--k) 78%, var(--epc-fg));
+  background: color-mix(in oklab, var(--k) 13%, var(--epc-bg));
+  border: 1px solid color-mix(in oklab, var(--k) 38%, var(--epc-bg));
+}
+.epc-chips button { cursor: pointer; min-height: 26px; transition: background 120ms; }
+.epc-chips button:hover { background: color-mix(in oklab, var(--k) 24%, var(--epc-bg)); }
+.epc-chips button[aria-pressed="true"] { color: white; background: var(--k); border-color: var(--k); }
+.epc-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; }
+.epc-filters label { display: inline-flex; align-items: center; gap: 0.4rem; }
+.epc-filters select, .epc-filters input {
+  font-size: 0.85rem; color: var(--epc-fg); background: var(--epc-bg);
+  border: 1px solid var(--epc-rule); border-radius: 0.35rem; padding: 0.2rem 0.45rem;
+}
+.epc-filters input { width: min(20rem, 60vw); }
+.epc-filters output { color: var(--epc-muted); font-variant-numeric: tabular-nums; }
+.epc-acts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.epc-acts button {
+  font-size: 0.78rem; padding: 0.15rem 0.65rem; cursor: pointer; color: var(--epc-fg); background: var(--epc-bg);
+  border: 1px solid var(--epc-rule); border-radius: 0.35rem;
+}
+.epc-acts button:hover { background: var(--epc-soft); border-color: var(--epc-muted); }
+
+.epc table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; margin: 0; }
+.epc th:nth-child(1) { width: 3.2rem; text-align: right; } .epc th:nth-child(2) { width: 19%; } .epc th:nth-child(3) { width: 33%; }
+.epc th:nth-child(4) { width: 13%; } .epc th:nth-child(5) { width: 15%; } .epc th:nth-child(6) { width: 11%; }
+.epc thead th {
+  position: sticky; top: var(--epc-toolsh, 0px); z-index: 2; background: var(--epc-soft);
+  font-size: 0.8rem; font-weight: 600; text-align: left; padding: 0.5rem 0.6rem; cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--epc-rule);
+}
+.epc thead th:hover { color: var(--bs-link-color); }
+.epc thead th[aria-sort="ascending"]::after { content: " ▲"; font-size: 0.65rem; }
+.epc thead th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.65rem; }
+.epc td { padding: 0.45rem 0.6rem; vertical-align: top; border-bottom: 1px solid var(--epc-rule); overflow-wrap: anywhere; }
+.epc tbody tr:hover td { background: color-mix(in oklab, var(--bs-link-color) 7%, var(--epc-bg)); }
+.epc td.n { text-align: right; color: var(--epc-muted); font-variant-numeric: tabular-nums; }
+.epc td.c button {
+  font: 600 0.8rem/1.5 var(--bs-font-monospace); color: var(--epc-fg); background: none; border: 0; padding: 0 0.2rem;
+  margin-left: -0.2rem; border-radius: 0.25rem; text-align: left; cursor: copy;
+}
+.epc td.c button:hover { background: var(--epc-rule); }
+.epc td.u { overflow-wrap: break-word; }
+.epc td.u, .epc td.k { color: color-mix(in oklab, var(--epc-fg) 80%, var(--epc-bg)); }
+.epc .tag { display: inline-block; margin: 0 0.25rem 0.2rem 0; }
+.epc-none { padding: 1rem 0.6rem; color: var(--epc-muted); }
+.epc-note {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 10;
+  background: var(--epc-fg); color: var(--epc-bg); font-size: 0.85rem; padding: 0.4rem 0.9rem; border-radius: 0.4rem;
+}
+
+/* Below 64rem: one card per column */
+@media (max-width: 64rem) {
+  .epc thead { display: none; }
+  .epc table, .epc tbody, .epc tr, .epc td { display: block; width: auto; }
+  .epc tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1rem;
+    padding: 0.6rem 0.2rem; border-bottom: 1px solid var(--epc-rule); }
+  .epc td { border: 0; padding: 0; }
+  .epc td.c, .epc td.m { grid-column: 1 / -1; } .epc td.c { order: -2; } .epc td.n { order: -1; text-align: left; }
+  .epc td[data-l]::before { content: attr(data-l) ": "; color: var(--epc-muted); font-size: 0.78rem; }
+  .epc-acts { margin-left: 0; }
+  .epc-tools { position: static; }
+}
