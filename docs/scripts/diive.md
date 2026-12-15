@@ -6,7 +6,10 @@ title: "diive"
 diive is a Python library for time series processing of eddy covariance and meteo data. In this guide, its notebooks screen the meteo data, prepare meteo data for EddyPro and the dataset, and run the flux post-processing chain.
 :::
 
-The library covers quality control, outlier detection, gap-filling and flux partitioning.
+The library covers quality control, outlier detection, gap-filling and flux partitioning. For the USTAR detection, the MDS gap-filling and the partitioning, it can also reproduce ONEFlux and REddyProc.
+
+- **Methods:** [flux post-processing methods](https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md) and [validation against reference codes](https://github.com/holukas/diive/blob/indev/docs/validation.md), from v0.93.0 on.
+- **Updates:** diive is updated often. Each notebook works with the diive version it comes with.
 
 In this guide, diive is used in notebooks:
 

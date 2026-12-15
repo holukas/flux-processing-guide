@@ -33,9 +33,11 @@ This page lists the abbreviations used in this guide, in alphabetical order. Eac
 | SA | Sonic anemometer |
 | SCF | Spectral correction factor |
 | SFN | Swiss FluxNet |
+| SHAP | SHapley Additive exPlanations, a measure of feature importance in machine learning models |
 | SSITC | Steady state and integral turbulence characteristics (test) |
 | TOA5 | Table-oriented ASCII file format of Campbell Scientific loggers |
 | USTAR | Friction velocity (u*) |
 | VM | Virtual machine |
 | VPD | Vapor pressure deficit |
+| VUT | Variable USTAR threshold, one threshold per year |
 | WPL | Webb-Pearman-Leuning correction for density fluctuations |
