@@ -30,3 +30,9 @@ The files are raw data. See [Raw and processed data](data/Raw_and_Processed.md).
 
 - **Filetypes:** [dataflow](scripts/dataflow.md) assigns a filetype to each file it recognizes. The filetype tells [dataflow](scripts/dataflow.md) how to read the file.
 - **Timestamps:** converted to UTC on upload. See [Conventions](Conventions.md).
+- **Corrections on upload:** errors with a clear cause and size are corrected in the filetype settings, e.g. a wrong gain, offset or calibration factor, a wrong unit or a logger clock error. The raw data files are not changed.
+- **Left for the screening:** failures, spikes, drifts and errors of unclear size. The [meteo screening](Meteo_Screening.md) handles them.
+- **Not uploaded:** values that are not a measurement, e.g. periods with the sensor removed, or error values.
+- **Reasons:** every correction has its reason written down.
+
+Source: data rules of the Swiss FluxNet sites, December 2026 (internal documentation)

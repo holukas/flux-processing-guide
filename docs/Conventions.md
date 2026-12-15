@@ -28,10 +28,11 @@ Meteo variables are named `VAR_H_V_R`:
 
 - **Examples:** `TA_T1_35_1`, `SWC_FF1_0.10_1`, `TS_GF2_0.50_1`.
 - **The position is read from the end** of the name, because some names carry extra parts.
+- **Sensor exchange:** a sensor replaced to continue a series, at the same position and height or depth, keeps the replicate number, also when it is another model. A new replicate is only for a sensor that measures in parallel or at another position. Source: data rules of the Swiss FluxNet sites, December 2026 (internal documentation).
 - **Campbell loggers** do not allow `.` in names and use `x` instead, e.g. `0x02`.
 - **No special characters** such as umlauts in variable, site, file or folder names.
 - **Sites:** `CC-SSS`, e.g. `CH-DAV` in Swiss FluxNet. The official FLUXNET identifier is written `CH-Dav`.
-- **Other formats:** FLUXNET and EddyPro use numbers for the position, e.g. `TA_1_1_1`. [diive](scripts/diive.md) renames the variables for these formats, see [Biomet data](Meteo_For_EddyPro.md#variables).
+- **Other formats:** FLUXNET and EddyPro use numbers for the position, e.g. `TA_1_1_1`. There the second number is a level counted downward, not a height. See [variable names for FLUXNET](Sharing_FLUXNET.md#variable-names). [diive](scripts/diive.md) renames the variables for these formats, see [Biomet data](Meteo_For_EddyPro.md#variables).
 
 Source: [Swiss FluxNet naming convention](https://www.swissfluxnet.ethz.ch/index.php/data/variables/naming-convention/)
 
