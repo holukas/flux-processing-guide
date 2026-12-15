@@ -15,6 +15,8 @@ A public Quarto website that documents the chain from raw eddy covariance and me
 - **Commits:** only when the user asks. Title under 50 characters, a blank line, then bullet points. No co-author line.
 - **`uv` commands** and **`./deploy.ps1`** only with the user's approval. Deploy force-pushes the `gh-pages` branch.
 - **Publishing:** `.github/workflows/publish.yml` does the same as `deploy.ps1` on every push to `main` that changes `docs/`. So pushing to `main` publishes the site.
+- **Guide vs. internal metadata:** this guide holds the general facts (processing steps, conventions, FLUXNET upload rules, EddyPro columns). Site facts, site decisions, upload decisions and configs stay in the group's internal metadata repository, which points here for the general facts. Each fact has one place.
+- **`docs/data/eddypro_fluxnet_columns.csv`** is the source of the meaning, unit, quantity and kind of the EddyPro FLUXNET columns on both the public and the internal page. The internal config keeps the meanings as comments for reading it; EddyPro 7.0.9 does not change, so they stay the same. The internal metadata repository reads the CSV from a local checkout: keep its path and its header (`position,column,meaning,unit,quantity,kind`) stable. A new column also goes into the internal config, or its page build stops. Its quantity labels must match the pills in `data/eddypro-columns.js`.
 
 ## Layout
 
