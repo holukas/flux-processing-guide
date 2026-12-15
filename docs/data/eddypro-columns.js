@@ -1,18 +1,20 @@
-// Table of the columns of the EddyPro FLUXNET output file (data/EddyPro_FLUXNET_Columns.qmd).
-// Reads eddypro_fluxnet_columns.csv and builds the table, the quantity filter, the search,
-// copy and CSV export. The filters are kept in the query string of the page.
+// Table of the output columns of EddyPro, ONEFlux and REddyProc (data/EddyPro_FLUXNET_Columns.qmd).
+// Reads one CSV per source (data-sources on #epc) and builds the table, the source and quantity
+// filters, the search, copy and CSV export. The filters are kept in the query string of the page.
 (() => {
   const $ = id => document.getElementById(id);
   const root = $('epc');
   if (!root) return;
 
+  // Sources: key, label, CSV file. The order is the order of the filter buttons.
+  const SOURCES = JSON.parse(root.dataset.sources);
   // Quantities in a fixed order, each with its colour class (styles.css, .q-*)
   const QUANT = [['co2', 'CO2'], ['h2o', 'H2O, LE, ET'], ['ch4', 'CH4'], ['n2o', 'N2O'], ['cos', 'COS'],
     ['heat', 'Heat, H, T_SONIC'], ['wind', 'Wind, momentum'], ['stab', 'Stability, footprint'],
-    ['air', 'Air, radiation'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
+    ['air', 'Air, radiation'], ['soil', 'Soil'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
     ['set', 'Processing settings'], ['custom', 'Custom'], ['bio', 'Biomet']];
   const KEY = Object.fromEntries(QUANT.map(([k, l]) => [l, k]));
-  const HEAD = ['Col.', 'Column', 'Meaning', 'Unit', 'Quantity', 'Kind'];
+  const HEAD = ['Col.', 'Column', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
 
   // CSV with quoted fields (RFC 4180)
   function parseCsv(text) {
@@ -52,15 +54,17 @@
     catch { note('The browser did not permit the copy'); }
   }
 
-  fetch(root.dataset.src).then(r => r.text()).then(text => {
-    const data = parseCsv(text);
-    const tbody = $('epc-rows'), chips = $('epc-chips'), kindSel = $('epc-kind'), search = $('epc-q');
-    const state = { quant: '', kind: '', q: '' };
+  Promise.all(SOURCES.map(s => fetch(s.file).then(r => r.text()).then(t =>
+    parseCsv(t).map(d => ({ position: '', ...d, source: s.key, sourceLabel: s.label })))))
+  .then(parts => {
+    const data = parts.flat();
+    const tbody = $('epc-rows'), srcBox = $('epc-src'), chips = $('epc-chips'), kindSel = $('epc-kind'), search = $('epc-q');
+    const state = { src: '', quant: '', kind: '', q: '' };
 
     // Rows
     const rows = data.map(d => {
       const qs = d.quantity.split('; ');
-      const tr = el('tr', { 'data-q': qs.map(q => KEY[q]).join(' '), 'data-k': d.kind });
+      const tr = el('tr', { 'data-q': qs.map(q => KEY[q]).join(' '), 'data-k': d.kind, 'data-s': d.source });
       tr._d = d;
       tr.append(
         el('td', { class: 'n', 'data-l': 'Col.' }, d.position),
@@ -68,43 +72,63 @@
         el('td', { class: 'm' }, d.meaning),
         el('td', { class: 'u', 'data-l': 'Unit' }, d.unit),
         el('td', { class: 'g', 'data-l': 'Quantity' }, ...qs.map(q => el('span', { class: 'tag q-' + KEY[q] }, q))),
-        el('td', { class: 'k', 'data-l': 'Kind' }, d.kind));
+        el('td', { class: 'k', 'data-l': 'Kind' }, d.kind),
+        el('td', { class: 's', 'data-l': 'Source' }, el('span', { class: 'src s-' + d.source }, d.sourceLabel)));
       return tr;
     });
     tbody.replaceChildren(...rows);
 
     // Filters
+    const count = key => data.filter(d => !key || d.source === key).length;
+    [{ key: '', label: 'All' }, ...SOURCES].forEach(s => srcBox.append(
+      el('button', { type: 'button', 'data-s': s.key, class: s.key ? 's-' + s.key : 's-all', 'aria-pressed': 'false' },
+        s.label, el('span', { class: 'n' }, String(count(s.key))))));
     QUANT.forEach(([k, l]) => chips.append(el('button', { type: 'button', class: 'q-' + k, 'data-q': k, 'aria-pressed': 'false' }, l)));
-    [...new Set(data.map(d => d.kind))].forEach(k => kindSel.append(el('option', { value: k }, k)));
+    const allKinds = [...new Set(data.map(d => d.kind))];
 
     const visible = () => rows.filter(r => !r.hidden);
     function apply() {
+      // Kinds of the selected source only
+      const kinds = allKinds.filter(k => data.some(d => d.kind === k && (!state.src || d.source === state.src)));
+      if (state.kind && !kinds.includes(state.kind)) state.kind = '';
+      kindSel.replaceChildren(el('option', { value: '' }, 'All kinds'), ...kinds.map(k => el('option', { value: k }, k)));
+      kindSel.value = state.kind;
       let n = 0;
       for (const r of rows) {
         const d = r._d;
-        const ok = (!state.quant || r.dataset.q.split(' ').includes(state.quant)) &&
+        const ok = (!state.src || d.source === state.src) &&
+          (!state.quant || r.dataset.q.split(' ').includes(state.quant)) &&
           (!state.kind || d.kind === state.kind) &&
           (!state.q || [d.column, d.meaning, d.unit].some(v => v.toLowerCase().includes(state.q)));
         r.hidden = !ok; n += ok;
       }
-      chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === state.quant)));
-      kindSel.value = state.kind;
+      srcBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === state.src)));
+      chips.querySelectorAll('button').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.q === state.quant));
+        // Quantities that the selected source does not have are dimmed
+        b.disabled = !data.some(d => (!state.src || d.source === state.src) && d.quantity.split('; ').some(q => KEY[q] === b.dataset.q));
+      });
+      root.classList.toggle('epc-nopos', state.src !== '' && !data.some(d => d.source === state.src && d.position));
       $('epc-count').textContent = n === rows.length ? `${n} columns` : `${n} of ${rows.length} columns`;
       $('epc-none').hidden = n > 0;
       const p = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
-    chips.addEventListener('click', e => {
+    srcBox.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
+      state.src = b.dataset.s; apply();
+    });
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
       state.quant = state.quant === b.dataset.q ? '' : b.dataset.q; apply();
     });
     kindSel.onchange = () => { state.kind = kindSel.value; apply(); };
     search.oninput = () => { state.q = search.value.trim().toLowerCase(); apply(); };
-    $('epc-reset').onclick = () => { Object.assign(state, { quant: '', kind: '', q: '' }); search.value = ''; apply(); };
+    $('epc-reset').onclick = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; apply(); };
 
     // Sorting: a click on a header sorts by that column, a second click reverses
-    const fields = ['position', 'column', 'meaning', 'unit', 'quantity', 'kind'];
-    let sortBy = 0, asc = true;
+    const fields = ['position', 'column', 'meaning', 'unit', 'quantity', 'kind', 'sourceLabel'];
+    let sortBy = -1, asc = true;
     const ths = [...root.querySelectorAll('thead th')];
     ths.forEach((th, i) => th.addEventListener('click', () => {
       asc = sortBy === i ? !asc : true; sortBy = i;
@@ -116,12 +140,12 @@
     }));
 
     // Copy and export the rows that the filters show
-    const cells = r => { const d = r._d; return [d.position, d.column, d.meaning, d.unit, d.quantity, d.kind]; };
+    const cells = r => { const d = r._d; return [d.position, d.column, d.meaning, d.unit, d.quantity, d.kind, d.sourceLabel]; };
     const toCsv = R => R.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(',')).join('\n') + '\n';
     $('epc-copy').onclick = () => copy([HEAD, ...visible().map(cells)].map(r => r.join('\t')).join('\n'), `${visible().length} rows, for a spreadsheet`);
     $('epc-csv').onclick = () => {
       const a = el('a', { href: URL.createObjectURL(new Blob([toCsv([HEAD, ...visible().map(cells)])], { type: 'text/csv;charset=utf-8' })),
-        download: `eddypro_fluxnet_columns_${state.quant || 'all'}.csv` });
+        download: `output_columns_${state.src || 'all'}${state.quant ? '_' + state.quant : ''}.csv` });
       document.body.append(a); a.click(); a.remove();
     };
     $('epc-link').onclick = () => copy(location.href, 'link with the filters');

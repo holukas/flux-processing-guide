@@ -1,0 +1,103 @@
+column,meaning,unit,quantity,kind
+Year,year of the record (input),year,"Time, file, records",Input
+DoY,day of year of the record (input),day,"Time, file, records",Input
+Hour,"decimal hour of the record, e.g. 0.5 to 24 (input)",h,"Time, file, records",Input
+NEE,"net ecosystem exchange, measured (input)",µmol m-2 s-1,CO2,Input
+LE,"latent heat flux, measured (input)",W m-2,"H2O, LE, ET",Input
+H,"sensible heat flux, measured (input)",W m-2,"Heat, H, T_SONIC",Input
+Rg,global radiation (incoming shortwave radiation) (input),W m-2,"Air, radiation",Input
+Tair,air temperature (input),°C,"Air, radiation",Input
+Tsoil,soil temperature (input),°C,Soil,Input
+rH,relative humidity (input),%,"Air, radiation; H2O, LE, ET",Input
+VPD,vapour pressure deficit (input),hPa,"Air, radiation; H2O, LE, ET",Input
+Ustar,friction velocity (input),m s-1,"Wind, momentum",Input
+NEE_<S>_orig,"NEE, USTAR scenario <S>: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",µmol m-2 s-1,CO2,Flux
+NEE_<S>_f,"NEE, USTAR scenario <S>: original values with the gaps filled by MDS",µmol m-2 s-1,CO2,Flux
+NEE_<S>_fqc,"NEE, USTAR scenario <S>: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,CO2,Quality flag
+NEE_<S>_fall,"NEE, USTAR scenario <S>: all values filled as if they were gaps, for uncertainty estimates",µmol m-2 s-1,CO2,Gap-filling detail
+NEE_<S>_fall_qc,"NEE, USTAR scenario <S>: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,CO2,Quality flag
+NEE_<S>_fnum,"NEE, USTAR scenario <S>: number of data points used for the gap-filling",count,CO2,Record count
+NEE_<S>_fsd,"NEE, USTAR scenario <S>: standard deviation of the data points used for the gap-filling (uncertainty)",µmol m-2 s-1,CO2,Uncertainty
+NEE_<S>_fmeth,"NEE, USTAR scenario <S>: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,CO2,Gap-filling detail
+NEE_<S>_fwin,"NEE, USTAR scenario <S>: full window length used for the gap-filling",days,CO2,Gap-filling detail
+LE_orig,"LE: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",W m-2,"H2O, LE, ET",Flux
+LE_f,LE: original values with the gaps filled by MDS,W m-2,"H2O, LE, ET",Flux
+LE_fqc,"LE: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,"H2O, LE, ET",Quality flag
+LE_fall,"LE: all values filled as if they were gaps, for uncertainty estimates",W m-2,"H2O, LE, ET",Gap-filling detail
+LE_fall_qc,"LE: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,"H2O, LE, ET",Quality flag
+LE_fnum,LE: number of data points used for the gap-filling,count,"H2O, LE, ET",Record count
+LE_fsd,LE: standard deviation of the data points used for the gap-filling (uncertainty),W m-2,"H2O, LE, ET",Uncertainty
+LE_fmeth,"LE: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,"H2O, LE, ET",Gap-filling detail
+LE_fwin,LE: full window length used for the gap-filling,days,"H2O, LE, ET",Gap-filling detail
+H_orig,"H: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",W m-2,"Heat, H, T_SONIC",Flux
+H_f,H: original values with the gaps filled by MDS,W m-2,"Heat, H, T_SONIC",Flux
+H_fqc,"H: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,"Heat, H, T_SONIC",Quality flag
+H_fall,"H: all values filled as if they were gaps, for uncertainty estimates",W m-2,"Heat, H, T_SONIC",Gap-filling detail
+H_fall_qc,"H: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,"Heat, H, T_SONIC",Quality flag
+H_fnum,H: number of data points used for the gap-filling,count,"Heat, H, T_SONIC",Record count
+H_fsd,H: standard deviation of the data points used for the gap-filling (uncertainty),W m-2,"Heat, H, T_SONIC",Uncertainty
+H_fmeth,"H: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,"Heat, H, T_SONIC",Gap-filling detail
+H_fwin,H: full window length used for the gap-filling,days,"Heat, H, T_SONIC",Gap-filling detail
+Tair_orig,"Tair: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",°C,"Air, radiation","Meteo, air"
+Tair_f,Tair: original values with the gaps filled by MDS,°C,"Air, radiation","Meteo, air"
+Tair_fqc,"Tair: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,"Air, radiation",Quality flag
+Tair_fall,"Tair: all values filled as if they were gaps, for uncertainty estimates",°C,"Air, radiation",Gap-filling detail
+Tair_fall_qc,"Tair: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,"Air, radiation",Quality flag
+Tair_fnum,Tair: number of data points used for the gap-filling,count,"Air, radiation",Record count
+Tair_fsd,Tair: standard deviation of the data points used for the gap-filling (uncertainty),°C,"Air, radiation",Uncertainty
+Tair_fmeth,"Tair: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,"Air, radiation",Gap-filling detail
+Tair_fwin,Tair: full window length used for the gap-filling,days,"Air, radiation",Gap-filling detail
+VPD_orig,"VPD: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
+VPD_f,VPD: original values with the gaps filled by MDS,hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
+VPD_fqc,"VPD: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,"Air, radiation; H2O, LE, ET",Quality flag
+VPD_fall,"VPD: all values filled as if they were gaps, for uncertainty estimates",hPa,"Air, radiation; H2O, LE, ET",Gap-filling detail
+VPD_fall_qc,"VPD: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,"Air, radiation; H2O, LE, ET",Quality flag
+VPD_fnum,VPD: number of data points used for the gap-filling,count,"Air, radiation; H2O, LE, ET",Record count
+VPD_fsd,VPD: standard deviation of the data points used for the gap-filling (uncertainty),hPa,"Air, radiation; H2O, LE, ET",Uncertainty
+VPD_fmeth,"VPD: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,"Air, radiation; H2O, LE, ET",Gap-filling detail
+VPD_fwin,VPD: full window length used for the gap-filling,days,"Air, radiation; H2O, LE, ET",Gap-filling detail
+Rg_orig,"Rg: original values used for the gap-filling, after the quality filter (and for NEE the USTAR filter)",W m-2,"Air, radiation","Meteo, air"
+Rg_f,Rg: original values with the gaps filled by MDS,W m-2,"Air, radiation","Meteo, air"
+Rg_fqc,"Rg: quality flag of the filled values: 0 original, 1 most reliable, 2 medium, 3 least reliable (by method and window length)",-,"Air, radiation",Quality flag
+Rg_fall,"Rg: all values filled as if they were gaps, for uncertainty estimates",W m-2,"Air, radiation",Gap-filling detail
+Rg_fall_qc,"Rg: quality flag of the fall values: 1 most reliable, 2 medium, 3 least reliable",-,"Air, radiation",Quality flag
+Rg_fnum,Rg: number of data points used for the gap-filling,count,"Air, radiation",Record count
+Rg_fsd,Rg: standard deviation of the data points used for the gap-filling (uncertainty),W m-2,"Air, radiation",Uncertainty
+Rg_fmeth,"Rg: gap-filling method: 1 similar meteo conditions (Rg, VPD, Tair), 2 similar Rg only, 3 mean diurnal course",code,"Air, radiation",Gap-filling detail
+Rg_fwin,Rg: full window length used for the gap-filling,days,"Air, radiation",Gap-filling detail
+Ustar_<S>_Thres,"USTAR threshold applied in scenario <S> (uStar: estimate without bootstrap; U05, U50, U95: percentiles of the bootstrap)",m s-1,"Wind, momentum",USTAR filter
+Ustar_<S>_fqc,"USTAR filter flag: 0 good, 1 USTAR below the threshold, 2 first half-hour after low turbulence (optional), 3 no threshold, 4 USTAR missing",-,"Wind, momentum",Quality flag
+season,"season of the record, used for the USTAR threshold detection",code,"Time, file, records",USTAR filter
+PotRad_<S>,potential radiation,W m-2,"Air, radiation","Meteo, air"
+FP_NEEnight_<S>,good (original) nighttime NEE used for the nighttime partitioning,µmol m-2 s-1,CO2,Partitioning input
+FP_Temp_<S>,good (original) temperature used for the nighttime partitioning,°C,"Air, radiation",Partitioning input
+E_0_<S>,temperature sensitivity of the respiration (Lloyd and Taylor 1994),K,CO2,Partitioning parameter
+R_ref_<S>,reference respiration at 15 °C,µmol m-2 s-1,CO2,Partitioning parameter
+Reco_<S>,"ecosystem respiration, nighttime method",µmol m-2 s-1,CO2,Partitioned flux
+GPP_<S>_f,"gross primary production, nighttime method (RECO minus NEE)",µmol m-2 s-1,CO2,Partitioned flux
+GPP_<S>_fqc,"quality flag of GPP, the same as of the gap-filled NEE",-,CO2,Quality flag
+Reco_DT_<S>,"ecosystem respiration, daytime method",µmol m-2 s-1,CO2,Partitioned flux
+GPP_DT_<S>,"gross primary production, daytime method",µmol m-2 s-1,CO2,Partitioned flux
+Reco_DT_<S>_SD,standard deviation of Reco_DT,µmol m-2 s-1,CO2,Uncertainty
+GPP_DT_<S>_SD,standard deviation of GPP_DT,µmol m-2 s-1,CO2,Uncertainty
+FP_VARnight,NEE of the nighttime records used for the daytime method,µmol m-2 s-1,CO2,Partitioning input
+FP_VARday,NEE of the daytime records used for the daytime method,µmol m-2 s-1,CO2,Partitioning input
+NEW_FP_Temp,"temperature after the quality filter, used for the daytime method",°C,"Air, radiation",Partitioning input
+NEW_FP_VPD,"vapour pressure deficit after the quality filter, used for the daytime method",hPa,"Air, radiation; H2O, LE, ET",Partitioning input
+PotRad_NEW,"potential radiation, from the daytime method",W m-2,"Air, radiation","Meteo, air"
+FP_RRef_Night,basal respiration estimated from the nighttime data,µmol m-2 s-1,CO2,Partitioning parameter
+FP_k,light response curve: VPD effect,hPa-1,CO2,Partitioning parameter
+FP_beta,light response curve: maximum uptake at light saturation,µmol m-2 s-1,CO2,Partitioning parameter
+FP_alpha,light response curve: initial slope (canopy light use efficiency),µmol J-1,CO2,Partitioning parameter
+FP_RRef,light response curve: basal respiration at the reference temperature,µmol m-2 s-1,CO2,Partitioning parameter
+FP_E0,"light response curve: temperature sensitivity, estimated from the nighttime data",K,CO2,Partitioning parameter
+FP_k_sd,standard deviation of FP_k,hPa-1,CO2,Uncertainty
+FP_beta_sd,standard deviation of FP_beta,µmol m-2 s-1,CO2,Uncertainty
+FP_alpha_sd,standard deviation of FP_alpha,µmol J-1,CO2,Uncertainty
+FP_RRef_sd,standard deviation of FP_RRef,µmol m-2 s-1,CO2,Uncertainty
+FP_E0_sd,standard deviation of FP_E0,K,CO2,Uncertainty
+FP_GPP2000,"GPP predicted at VPD 0 and PAR 2000, a measure of the maximum photosynthetic capacity",µmol m-2 s-1,CO2,Partitioning parameter
+FP_qc,"quality flag of the parameter fit: 0 good, 1 some parameters out of range and refitted, 2 next parameter estimate more than two weeks away",-,CO2,Quality flag
+FP_dRecPar,number of records to the closest record with a parameter estimate,count,CO2,Record count
+FP_errorcode,reason why the fit of the light response curve failed or was rejected,code,CO2,Quality flag
+VPDfromDew,"vapour pressure deficit estimated from the air temperature and the daily minimum temperature as dew point, used to fill the remaining gaps of VPD_f",hPa,"Air, radiation; H2O, LE, ET","Meteo, air"

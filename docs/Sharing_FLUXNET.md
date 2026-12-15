@@ -11,7 +11,7 @@ The L1 fluxes and the meteo data are uploaded to FLUXNET through the European Fl
 - **L1 fluxes:** not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
 - **Clearly wrong data:** set to `-9999` before the upload, e.g. fluxes from a defective sensor that still produced data, or periods with low signal strength ("soft QC").
 - **Flux variables:** from the EddyPro output, renamed to FLUXNET codes. Only the most relevant variables, not all of them.
-- **The EddyPro `*_fluxnet_*` file** cannot be uploaded as it is, despite its name. Its columns: [EddyPro FLUXNET output: columns](data/EddyPro_FLUXNET_Columns.qmd). For older years, that file has [empty SSITC flags](L1.md#known-issues).
+- **The EddyPro `*_fluxnet_*` file** cannot be uploaded as it is, despite its name. Its columns: [Output columns](data/EddyPro_FLUXNET_Columns.qmd#eddypro). For older years, that file has [empty SSITC flags](L1.md#known-issues).
 - **Meteo data:** from the meteo files, not from the EddyPro output, which has meteo values only where fluxes were calculated. See [Meteo for EddyPro](Meteo_For_EddyPro.md).
 - **BADM files:** metadata about the site and the variables go with the upload.
 
@@ -192,7 +192,7 @@ Source: information from the EFDC database staff, by email.
 
 ## Processing at FLUXNET
 
-FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020).
+FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of its half-hourly product are listed in [Output columns](data/EddyPro_FLUXNET_Columns.qmd#oneflux).
 
 1. **Level-3:**
    - NEE from the storage correction (Papale et al., 2006).

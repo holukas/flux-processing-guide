@@ -40,7 +40,7 @@ title: "Flux post-processing chain"
 - **[diive](scripts/diive.md):** the notebook `FluxPostProcessingChain.ipynb` runs all levels, from L2 to L4.2. From v0.93.0 on, it also detects the USTAR thresholds; earlier versions apply given thresholds.
 - **Branching:** each level returns a new state, so a level can run several times from the same input, e.g. three gap-filling methods from the same L3.3 state.
 - **ONEFlux and REddyProc:** for the USTAR detection, the MDS gap-filling and the partitioning, [diive](scripts/diive.md) can reproduce ONEFlux and REddyProc, for comparisons with FLUXNET and ICOS products.
-- **REddyProc** (Wutzler et al., 2018): an R package for the USTAR detection, MDS gap-filling and partitioning. Earlier datasets used it for L3.3 to L4.2.
+- **REddyProc** (Wutzler et al., 2018): an R package for the USTAR detection, MDS gap-filling and partitioning. Earlier datasets used it for L3.3 to L4.2. Its output columns: [Output columns](data/EddyPro_FLUXNET_Columns.qmd#reddyproc).
 - **ONEFlux** (Pastorello et al., 2020): the pipeline FLUXNET and ICOS use for their post-processing. See [Sharing with FLUXNET](Sharing_FLUXNET.md).
 
 Sources: [diive notebook `FluxPostProcessingChain.ipynb`](https://github.com/holukas/diive/blob/indev/notebooks/FluxPostProcessingChain.ipynb); [diive flux post-processing methods](https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md); Wutzler et al. (2018); Pastorello et al. (2020)
