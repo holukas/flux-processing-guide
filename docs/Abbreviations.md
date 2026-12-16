@@ -19,6 +19,7 @@ This page lists the abbreviations used in this guide and in common variable name
 | DT | (1) Daytime partitioning method (Lasslop et al., 2010), e.g. `GPP_DT_VUT_REF` (ONEFlux), `GPP_DT_uStar` (REddyProc), `GPP_DT_DV_CUT_50` ([diive](scripts/diive.md)). (2) Temperature difference, in `SAP_DT` (sap flow, FLUXNET codes) |
 | EC | Eddy covariance |
 | EFDC | European Fluxes Database Cluster, where data for FLUXNET are uploaded |
+| ERA | ERA reanalysis of the European Centre for Medium-Range Weather Forecasts (ECMWF); in ONEFlux names, meteo data downscaled from it, e.g. `TA_ERA` |
 | ET | Evapotranspiration |
 | FFT | Fast Fourier transform |
 | FP | (1) Flux product: the dataset of fluxes, meteo and management data that the site team shares, e.g. in dataset names. See [Flux product](Flux_Product.md). (2) Flux partitioning: prefix of the parameter columns of REddyProc, e.g. `FP_beta` |
@@ -28,6 +29,7 @@ This page lists the abbreviations used in this guide and in common variable name
 | IN | Incoming, e.g. `SW_IN`, `LW_IN` |
 | IRGA | Infrared gas analyzer |
 | IU | Instrument units: the raw unit of a sensor signal, e.g. mV; in ICOS variable names |
+| JSB | JSBACH, a land surface model; in ONEFlux, longwave radiation calculated with its algorithm, e.g. `LW_IN_JSB` |
 | LE | Latent heat flux |
 | LGR | Los Gatos Research laser analyzer |
 | MAX | Maximum, e.g. `WS_MAX`. In EddyPro also the end of the time lag window, e.g. `CO2_TLAG_MAX` |

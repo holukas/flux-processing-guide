@@ -1,4 +1,5 @@
-// Table of the variable names of FLUXNET, EddyPro, ONEFlux, REddyProc and diive (data/EddyPro_FLUXNET_Columns.qmd).
+// Table of the variable names of FLUXNET, EddyPro (FLUXNET file and full_output), ONEFlux, REddyProc and diive
+// (data/EddyPro_FLUXNET_Columns.qmd).
 // Reads one CSV per source (data-sources on #epc) and builds the table, the source and quantity
 // filters, the search, copy and CSV export. The filters are kept in the query string of the page.
 (() => {
@@ -14,7 +15,7 @@
     ['air', 'Air, radiation'], ['soil', 'Soil'], ['veg', 'Vegetation'], ['other', 'Other gases'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
     ['set', 'Processing settings'], ['custom', 'Custom'], ['bio', 'Biomet']];
   const KEY = Object.fromEntries(QUANT.map(([k, l]) => [l, k]));
-  const HEAD = ['Column', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
+  const HEAD = ['Name', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
 
   // CSV with quoted fields (RFC 4180)
   function parseCsv(text) {
@@ -60,6 +61,7 @@
     const data = parts.flat();
     const tbody = $('epc-rows'), srcBox = $('epc-src'), chips = $('epc-chips'), kindSel = $('epc-kind'), search = $('epc-q');
     const state = { src: '', quant: '', kind: '', q: '' };
+    const URLKEY = { src: 'src', quant: 'quant', kind: 'kind', q: 'search' };
 
     // Rows
     const rows = data.map(d => {
@@ -85,9 +87,93 @@
     QUANT.forEach(([k, l]) => chips.append(el('button', { type: 'button', class: 'q-' + k, 'data-q': k, 'aria-pressed': 'false' }, l)));
     const allKinds = [...new Set(data.map(d => d.kind))];
 
-    const visible = () => rows.filter(r => !r.hidden);
+    // Search. Text is compared without case, spaces, hyphens and underscores, and with µ as u, so
+    // "gap filled" finds "gap-filled" and "umol" finds "µmol". A real name such as NEE_U50_f, RECO_DT_CUT_50
+    // or SWC_1_1_1 also finds the row with placeholders (NEE_<S>_f, RECO_DT_CUT_XX, SWC).
+    const norm = v => v.toLowerCase().replace(/µ/g, 'u').replace(/[\s\-_]+/g, '');
+    const SYNONYMS = { soilmoisture: ['soilwater'], rain: ['precipitation'], rainfall: ['precipitation'] };
+    const escRe = v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const r of rows) {
+      const d = r._d;
+      d._name = norm(d.column);
+      d._text = norm(d.meaning + ' ' + d.unit);
+      if (/<[A-Za-z]+>|(^|_)XX(_|$)|#/.test(d.column)) {
+        const re = escRe(d.column).replace(/<[A-Za-z]+>/g, '(.+?)').replace(/(^|_)XX(?=_|$)/g, '$1\\d{2}').replace(/#/g, '\\d+');
+        d._re = new RegExp('^' + re + '$', 'i');
+      }
+      // Real names of a placeholder row, for searches with a part of a name such as CUT_50
+      if (/<[A-Za-z]+>|(^|_)XX(_|$)|#/.test(d.column)) d._inst = expand(d);
+      r._hit = el('span', { class: 'epc-hit' });
+      r.cells[0].append(r._hit);
+    }
+    // Values of the placeholders, to build the real names of a row. <S> differs between REddyProc and diive.
+    function expand(d) {
+      const P = ['05', '16', '25', '50', '75', '84', '95'];
+      const V = {
+        S: d.source === 'reddyproc' ? ['uStar', 'U05', 'U50', 'U95'] : ['CUT', 'VUT'].flatMap(t => P.map(p => t + '_' + p)),
+        FLUX: ['FC', 'FH2O', 'LE', 'ET', 'H', 'TAU', 'FCH4', 'FN2O'], GAS: ['CO2', 'H2O', 'CH4', 'N2O'],
+        GF: ['gfRF', 'gfXG', 'gfXGWN', 'gfMDS'], M: ['DV', 'OF', 'RP'],
+        TEST: ['ABSLIM', 'HAMPEL', 'NEGNIGHT', 'LOCALSD', 'ZSCORE', 'ZSCOREROLLING', 'INCRZ', 'LOF', 'TRIMLOW', 'MANUAL', 'NEGNIGHTS'],
+      };
+      let out = [d.column];
+      const step = (re, vals, pre = '') => { out = out.flatMap(s => re.test(s) ? vals.map(v => s.replace(re, pre + v)) : [s]); };
+      for (const [k, vals] of Object.entries(V)) step(new RegExp('<' + k + '>'), vals);
+      step(/(^|_)XX(?=_|$)/, P, '$1');
+      step(/#/, ['1', '2', '3']);
+      return out.filter(s => !/<[A-Za-z]+>/.test(s));
+    }
+    // Score of a row for the search: lower is better, null is no match
+    function score(d, q) {
+      const cands = [q];
+      if (!/\s/.test(q)) {
+        for (const re of [/_\d+_\d+_\d+$/, /_\d+$/]) { const c = q.replace(re, ''); if (c !== q && c) cands.push(c); }
+      }
+      const lower = d.column.toLowerCase();
+      if (lower === q.toLowerCase()) return [0];
+      const viaPattern = d._re && cands.find(c => d._re.test(c));
+      if (viaPattern || cands.slice(1).some(c => lower === c.toLowerCase())) return [1, 'matches ' + q];
+      // A search with an underscore is a name: it keeps its underscores and is not searched in the meanings
+      if (q.includes('_')) {
+        const ql = q.toLowerCase();
+        if (lower.startsWith(ql)) return [2];
+        if (lower.includes(ql)) return [3];
+        const inst = d._inst && d._inst.find(s => s.toLowerCase().includes(ql));
+        return inst ? [3.5, 'e.g. ' + inst] : null;
+      }
+      const qn = norm(q);
+      if (!qn) return [5];
+      if (d._name.startsWith(qn)) return [2];
+      if (d._name.includes(qn)) return [3];
+      const inst = d._inst && qn.length > 1 && d._inst.find(s => norm(s).includes(qn));
+      if (inst) return [3.5, 'e.g. ' + inst];
+      if ([qn, ...(SYNONYMS[qn] || [])].some(t => d._text.includes(t))) return [4];
+      return null;
+    }
+
+    // Name parts in the search, e.g. CUT or U50, explained with the rows of the Name parts table (#epc-parts-src)
+    const PARTS = new Map(), LOWER = new Map();
+    document.querySelectorAll('#epc-parts-src tbody tr').forEach(tr => {
+      const text = [...tr.cells].map(c => c.textContent.trim()).join(': ');
+      // Codes of the Part column, and values given in the meaning (e.g. U50, gfXG), without gas and flux names.
+      // Each code is kept as written and in lower case: "f" is the REddyProc suffix, "F" the ONEFlux one.
+      tr.querySelectorAll('code').forEach(c => {
+        const k = c.textContent.trim().replace(/^_/, '');
+        if (!k || /[<#]/.test(k) || (!tr.cells[0].contains(c) && /^(CO2|H2O|CH4|N2O|COS|FC|\d)$/.test(k))) return;
+        if (!PARTS.has(k)) PARTS.set(k, text);
+        if (!LOWER.has(k.toLowerCase())) LOWER.set(k.toLowerCase(), text);
+      });
+    });
+    const partsBox = $('epc-parts');
+    function showParts() {
+      const toks = state.q ? state.q.split(/[\s_]+/) : [];
+      const hits = [...new Set(toks.map(t => PARTS.get(t) || LOWER.get(t.toLowerCase())).filter(Boolean))].slice(0, 4);
+      partsBox.replaceChildren(...hits.map(h => el('span', {}, h)));
+      partsBox.hidden = !hits.length;
+    }
+
+    const visible = () => [...tbody.rows].filter(r => !r.hidden);
     function apply() {
-      // Kinds of the selected source and quantity only, with their number of columns. A kind that
+      // Kinds of the selected source and quantity only, with their number of names. A kind that
       // does not fit the new source or quantity is dropped, so these filters never give an empty table.
       const inSrcQuant = d => (!state.src || d.source === state.src) &&
         (!state.quant || d.quantity.split('; ').some(q => KEY[q] === state.quant));
@@ -96,21 +182,29 @@
       kindSel.replaceChildren(el('option', { value: '' }, 'All kinds'), ...kinds.map(([k, n]) => el('option', { value: k }, `${k} (${n})`)));
       kindSel.value = state.kind;
       let n = 0;
-      for (const r of rows) {
+      const shown = [];
+      rows.forEach((r, i) => {
         const d = r._d;
-        const ok = (!state.src || d.source === state.src) &&
+        const sc = state.q ? score(d, state.q) : [0];
+        const ok = !!sc && (!state.src || d.source === state.src) &&
           (!state.quant || r.dataset.q.split(' ').includes(state.quant)) &&
-          (!state.kind || d.kind === state.kind) &&
-          (!state.q || [d.column, d.meaning, d.unit].some(v => v.toLowerCase().includes(state.q)));
+          (!state.kind || d.kind === state.kind);
         r.hidden = !ok; n += ok;
-      }
+        r._hit.textContent = ok && sc[1] ? sc[1] : '';
+        if (ok) shown.push([sc[0], i, r]);
+      });
+      // With a search, the best matches come first: exact name, real name of a placeholder row,
+      // name starting with the search, name containing it, then meaning or unit. Ties keep the sort order.
+      shown.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+      tbody.replaceChildren(...shown.map(x => x[2]), ...rows.filter(r => r.hidden));
       srcBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === state.src)));
       chips.querySelectorAll('button').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.q === state.quant));
         // Quantities that the selected source does not have are dimmed
         b.disabled = !data.some(d => (!state.src || d.source === state.src) && d.quantity.split('; ').some(q => KEY[q] === b.dataset.q));
       });
-      $('epc-count').textContent = n === rows.length ? `${n} columns` : `${n} of ${rows.length} columns`;
+      showParts();
+      $('epc-count').textContent = n === rows.length ? `${n} names` : `${n} of ${rows.length} names`;
       $('epc-none').hidden = n > 0;
       if (!n) {
         // Name the filters that are set, so it is clear which one to change
@@ -119,7 +213,8 @@
           state.kind && 'kind ' + state.kind, state.q && `search "${state.q}"`].filter(Boolean);
         $('epc-none-why').textContent = set.length ? ' Filters set: ' + set.join(', ') + '.' : '';
       }
-      const p = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
+      // The search is "search" in the link: Quarto's site search uses "q" for itself
+      const p = new URLSearchParams(Object.entries(URLKEY).filter(([k]) => state[k]).map(([k, u]) => [u, state[k]]));
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
     srcBox.addEventListener('click', e => {
@@ -131,11 +226,15 @@
       state.quant = state.quant === b.dataset.q ? '' : b.dataset.q; apply();
     });
     kindSel.onchange = () => { state.kind = kindSel.value; apply(); };
-    search.oninput = () => { state.q = search.value.trim().toLowerCase(); apply(); };
-    const reset = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; apply(); };
+    const clearBtn = $('epc-q-clear');
+    search.oninput = () => { state.q = search.value.trim(); clearBtn.hidden = !search.value; apply(); };
+    const clearSearch = () => { search.value = ''; state.q = ''; clearBtn.hidden = true; apply(); search.focus(); };
+    clearBtn.onclick = clearSearch;
+    search.addEventListener('keydown', e => { if (e.key === 'Escape' && search.value) { e.preventDefault(); clearSearch(); } });
+    const reset = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; clearBtn.hidden = true; apply(); };
     $('epc-reset').onclick = reset; $('epc-none-reset').onclick = reset;
 
-    // Sorting: by column name at the start; a click on a header sorts by that column, a second click reverses
+    // Sorting: by name at the start; a click on a header sorts by that column, a second click reverses
     const fields = ['column', 'meaning', 'unit', 'quantity', 'kind', 'sourceLabel'];
     let sortBy = -1, asc = true;
     const ths = [...root.querySelectorAll('thead th')];
@@ -145,10 +244,9 @@
       // Placeholders such as <FLUX> sort by their name, not before all letters
       const val = d => d[f].toLowerCase().replace(/[<>]/g, '');
       rows.sort((a, b) => (val(a._d) < val(b._d) ? -1 : val(a._d) > val(b._d) ? 1 : 0) * (asc ? 1 : -1));
-      tbody.replaceChildren(...rows);
       ths.forEach((h, j) => h.setAttribute('aria-sort', j === i ? (asc ? 'ascending' : 'descending') : 'none'));
     }
-    ths.forEach((th, i) => th.addEventListener('click', () => sortRows(i)));
+    ths.forEach((th, i) => th.addEventListener('click', () => { sortRows(i); apply(); }));
     sortRows(0);
 
     // Copy and export the rows that the filters show
@@ -157,7 +255,7 @@
     $('epc-copy').onclick = () => copy([HEAD, ...visible().map(cells)].map(r => r.join('\t')).join('\n'), `${visible().length} rows, for a spreadsheet`);
     $('epc-csv').onclick = () => {
       const a = el('a', { href: URL.createObjectURL(new Blob([toCsv([HEAD, ...visible().map(cells)])], { type: 'text/csv;charset=utf-8' })),
-        download: `output_columns_${state.src || 'all'}${state.quant ? '_' + state.quant : ''}.csv` });
+        download: `variable_names_${state.src || 'all'}${state.quant ? '_' + state.quant : ''}.csv` });
       document.body.append(a); a.click(); a.remove();
     };
     $('epc-link').onclick = () => copy(location.href, 'link with the filters');
@@ -170,8 +268,9 @@
 
     // Filters from the link
     const p0 = new URLSearchParams(location.search);
-    for (const k of Object.keys(state)) state[k] = p0.get(k) || '';
+    for (const [k, u] of Object.entries(URLKEY)) state[k] = p0.get(u) || '';
     search.value = state.q;
+    clearBtn.hidden = !search.value;
     apply();
   });
 })();

@@ -63,7 +63,7 @@ main table.table {
 .q-custom { --k: oklch(55% 0.11 65); } .q-bio { --k: oklch(55% 0.12 150); } .q-soil { --k: oklch(48% 0.09 50); }
 .q-veg { --k: oklch(52% 0.14 135); } .q-other { --k: oklch(52% 0.10 330); }
 /* Sources of the column names */
-.s-all { --k: oklch(50% 0.02 250); } .s-eddypro { --k: oklch(52% 0.14 265); } .s-oneflux { --k: oklch(52% 0.13 165); }
+.s-all { --k: oklch(50% 0.02 250); } .s-eddypro { --k: oklch(52% 0.14 265); } .s-eddyprofull { --k: oklch(52% 0.14 305); } .s-oneflux { --k: oklch(52% 0.13 165); }
 .s-reddyproc { --k: oklch(54% 0.15 20); } .s-fluxnet { --k: oklch(50% 0.12 230); } .s-diive { --k: oklch(60% 0.14 75); }
 
 .epc {
@@ -108,6 +108,14 @@ main table.table {
   border: 1px solid var(--epc-rule); border-radius: 0.35rem; padding: 0.2rem 0.45rem;
 }
 .epc-filters input { width: min(20rem, 60vw); }
+.epc-search { position: relative; display: inline-flex; align-items: center; }
+.epc-search input { padding-right: 1.8rem; }
+.epc-search input::-webkit-search-cancel-button { display: none; }
+.epc-search button {
+  position: absolute; right: 0.3rem; width: 1.3rem; height: 1.3rem; padding: 0; line-height: 1;
+  font-size: 1.05rem; color: var(--epc-muted); background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+.epc-search button:hover { color: var(--epc-fg); background: var(--epc-rule); }
 .epc-filters output { color: var(--epc-muted); font-variant-numeric: tabular-nums; }
 .epc-acts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .epc-acts button {
@@ -135,6 +143,8 @@ main table.table {
   margin-left: -0.2rem; border-radius: 0.25rem; text-align: left; cursor: copy;
 }
 .epc td.c button:hover { background: var(--epc-rule); }
+.epc .epc-hit { display: block; font-size: 0.74rem; color: color-mix(in oklab, var(--bs-link-color) 80%, var(--epc-fg)); }
+.epc .epc-hit:empty { display: none; }
 .epc td.u { overflow-wrap: break-word; }
 .epc td.u, .epc td.k { color: color-mix(in oklab, var(--epc-fg) 80%, var(--epc-bg)); }
 .epc .tag { display: inline-block; margin: 0 0.25rem 0.2rem 0; }
@@ -161,3 +171,7 @@ main table.table {
   .epc-acts { margin-left: 0; }
   .epc-tools { position: static; }
 }
+
+/* Name parts of the search, above the table */
+.epc .epc-parts { margin: .4rem 0; font-size: .85rem; display: flex; flex-direction: column; gap: .15rem; }
+.epc .epc-parts span { padding: .2rem .5rem; border-left: 3px solid var(--bs-link-color); background: color-mix(in oklch, var(--bs-link-color) 8%, var(--bs-body-bg)); }
