@@ -63,7 +63,7 @@ main table.table {
 .q-custom { --k: oklch(55% 0.11 65); } .q-bio { --k: oklch(55% 0.12 150); } .q-soil { --k: oklch(48% 0.09 50); }
 .q-veg { --k: oklch(52% 0.14 135); } .q-other { --k: oklch(52% 0.10 330); }
 /* Sources of the column names */
-.s-all { --k: oklch(50% 0.02 250); } .s-eddypro { --k: oklch(52% 0.14 265); } .s-eddyprofull { --k: oklch(52% 0.14 305); } .s-oneflux { --k: oklch(52% 0.13 165); }
+.s-all { --k: oklch(50% 0.02 250); } .s-eddypro { --k: oklch(52% 0.14 265); } .s-eddyprofull { --k: oklch(52% 0.14 305); } .s-fluxnetproduct { --k: oklch(52% 0.13 165); } .s-icos { --k: oklch(50% 0.13 140); }
 .s-reddyproc { --k: oklch(54% 0.15 20); } .s-fluxnet { --k: oklch(50% 0.12 230); } .s-diive { --k: oklch(60% 0.14 75); }
 
 .epc {
@@ -175,3 +175,6 @@ main table.table {
 /* Name parts of the search, above the table */
 .epc .epc-parts { margin: .4rem 0; font-size: .85rem; display: flex; flex-direction: column; gap: .15rem; }
 .epc .epc-parts span { padding: .2rem .5rem; border-left: 3px solid var(--bs-link-color); background: color-mix(in oklch, var(--bs-link-color) 8%, var(--bs-body-bg)); }
+
+/* A row with several sources */
+.epc td.s .src + .src { margin-left: .25rem; }

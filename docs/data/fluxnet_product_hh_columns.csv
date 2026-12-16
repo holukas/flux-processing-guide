@@ -1,154 +1,154 @@
-column,meaning,unit,quantity,kind
-TIMESTAMP_START,ISO timestamp start of averaging period - short format,YYYYMMDDHHMM,"Time, file, records","Time, file"
-TIMESTAMP_END,ISO timestamp end of averaging period - short format,YYYYMMDDHHMM,"Time, file, records","Time, file"
-TA_F_MDS,"Air temperature, gapfilled using MDS method",°C,"Air, radiation","Meteo, air"
-TA_F_MDS_QC,Quality flag for TA_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag
-TA_ERA,"Air temperature, downscaled from ERA, linearly regressed using measured only site data",°C,"Air, radiation","Meteo, air"
-TA_F,"Air temperature, consolidated from TA_F_MDS and TA_ERA. TA_F_MDS used if TA_F_MDS_QC is 0 or 1",°C,"Air, radiation","Meteo, air"
-TA_F_QC,Quality flag for TA_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-SW_IN_POT,"Shortwave radiation, incoming, potential (top of atmosphere)",W m-2,"Air, radiation","Meteo, air"
-SW_IN_F_MDS,"Shortwave radiation, incoming, gapfilled using MDS (negative values set to zero, e.g., negative values from instrumentation noise)",W m-2,"Air, radiation","Meteo, air"
-SW_IN_F_MDS_QC,Quality flag for SW_IN_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag
-SW_IN_ERA,"Shortwave radiation, incoming, downscaled from ERA, linearly regressed using measured only site data (negative values set to zero)",W m-2,"Air, radiation","Meteo, air"
-SW_IN_F,"Shortwave radiation, incoming consolidated from SW_IN_F_MDS and SW_IN_ERA (negative values set to zero). SW_IN_F_MDS used if SW_IN_F_MDS_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air"
-SW_IN_F_QC,Quality flag for SW_IN_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-LW_IN_F_MDS,"Longwave radiation, incoming, gapfilled using MDS",W m-2,"Air, radiation","Meteo, air"
-LW_IN_F_MDS_QC,Quality flag for LW_IN_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag
-LW_IN_ERA,"Longwave radiation, incoming, downscaled from ERA, linearly regressed using measured only site data",W m-2,"Air, radiation","Meteo, air"
-LW_IN_F,"Longwave radiation, incoming, consolidated from LW_IN_F_MDS and LW_IN_ERA. LW_IN_F_MDS used if LW_IN_F_MDS_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air"
-LW_IN_F_QC,Quality flag for LW_IN_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-LW_IN_JSB,"Longwave radiation, incoming, calculated from TA_F_MDS, SW_IN_F_MDS, VPD_F_MDS and SW_IN_POT using the JSBACH algorithm (Sonke Zaehle)",W m-2,"Air, radiation","Meteo, air"
-LW_IN_JSB_QC,"Quality flag for LW_IN_JSB. Highest from TA_F_MDS_QC, SW_IN_F_MDS_QC, and VPD_F_MDS_QC, poorest quality prevails",code,"Air, radiation",Gap-fill flag
-LW_IN_JSB_ERA,"Longwave radiation, incoming, downscaled from ERA, linearly regressed using site level LW_IN_JSB calculated from measured only drivers",W m-2,"Air, radiation","Meteo, air"
-LW_IN_JSB_F,"Longwave radiation, incoming, consolidated from LW_IN_JSB and LW_IN_JSB_ERA. LW_IN_JSB used if LW_IN_JSB_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air"
-LW_IN_JSB_F_QC,Quality flag for LW_IN_JSB_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-VPD_F_MDS,"Vapor Pressure Deficit, gapfilled using MDS",hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
-VPD_F_MDS_QC,Quality flag for VPD_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation; H2O, LE, ET",Gap-fill flag
-VPD_ERA,"Vapor Pressure Deficit, downscaled from ERA, linearly regressed using measured only site data",hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
-VPD_F,Vapor Pressure Deficit consolidated from VPD_F_MDS and VPD_ERA. VPD_F_MDS used if VPD_F_MDS_QC is 0 or 1,hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
-VPD_F_QC,Quality flag for VPD_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation; H2O, LE, ET",Gap-fill flag
-PA,Atmospheric pressure,kPa,"Air, radiation","Meteo, air"
-PA_ERA,"Atmospheric pressure, downscaled from ERA, linearly regressed using measured only site data",kPa,"Air, radiation","Meteo, air"
-PA_F,Atmospheric pressure consolidated from PA and PA_ERA. PA used if measured,kPa,"Air, radiation","Meteo, air"
-PA_F_QC,Quality flag for PA_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-P,Precipitation,mm,"Air, radiation","Meteo, air"
-P_ERA,"Precipitation, downscaled from ERA, linearly regressed using measured only site data (mm per dataset resolution: either hour or half-hour)",mm,"Air, radiation","Meteo, air"
-P_F,Precipitation consolidated from P and P_ERA. P used if measured (mm per dataset resolution: either hour or half-hour),mm,"Air, radiation","Meteo, air"
-P_F_QC,Quality flag for P_F. 0 = measured; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag
-WS,Wind speed,m s-1,"Wind, momentum",Wind
-WS_ERA,"Wind speed, downscaled from ERA, linearly regressed using measured only site data",m s-1,"Wind, momentum",Wind
-WS_F,"Wind speed, consolidated from WS and WS_ERA. WS used if measured",m s-1,"Wind, momentum",Wind
-WS_F_QC,Quality flag of WS_F. 0 = measured; 2 = downscaled from ERA,code,"Wind, momentum",Gap-fill flag
-WD,Wind direction,°,"Wind, momentum",Wind
-RH,"Relative humidity, range 0-100",%,"Air, radiation; H2O, LE, ET","Meteo, air"
-USTAR,Friction velocity,m s-1,"Wind, momentum",Turbulence
-NETRAD,Net radiation,W m-2,"Air, radiation","Meteo, air"
-PPFD_IN,"Photosynthetic photon flux density, incoming",µmol photon m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_DIF,"Photosynthetic photon flux density, diffuse incoming",µmol photon m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_OUT,"Photosynthetic photon flux density, outgoing",µmol photon m-2 s-1,"Air, radiation","Meteo, air"
-SW_DIF,"Shortwave radiation, diffuse incoming",W m-2,"Air, radiation","Meteo, air"
-SW_OUT,"Shortwave radiation, outgoing",W m-2,"Air, radiation","Meteo, air"
-LW_OUT,"Longwave radiation, outgoing",W m-2,"Air, radiation","Meteo, air"
-CO2_F_MDS,"CO2 mole fraction, gapfilled with MDS",µmol CO2 mol-1,CO2,Concentration
-CO2_F_MDS_QC,Quality flag for CO2_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag
-TS_F_MDS_#,"Soil temperature, gapfilled with MDS (numeric index ""#"" increases with the depth, 1 is shallowest)",°C,Soil,Soil
-TS_F_MDS_#_QC,Quality flag for TS_F_MDS_#. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag
-SWC_F_MDS_#,"Soil water content, gapfilled with MDS (numeric index ""#"" increases with the depth, 1 is shallowest)",%,Soil,Soil
-SWC_F_MDS_#_QC,Quality flag for SWC_F_MDS_#. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag
-G_F_MDS,Soil heat flux,W m-2,Soil,Flux
-G_F_MDS_QC,Quality flag of G_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag
-LE_F_MDS,"Latent heat flux, gapfilled using MDS method",W m-2,"H2O, LE, ET",Flux
-LE_F_MDS_QC,"Quality flag for LE_F_MDS, LE_CORR, LE_CORR25, and LE_CORR75. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,"H2O, LE, ET",Gap-fill flag
-LE_CORR,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor",W m-2,"H2O, LE, ET",Flux
-LE_CORR_25,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor, 25th percentile",W m-2,"H2O, LE, ET",Flux
-LE_CORR_75,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor, 75th percentile",W m-2,"H2O, LE, ET",Flux
-LE_RANDUNC,"Random uncertainty of LE, from measured only data. Uses only data point where LE_F_MDS_QC is 0 and two hierarchical methods (see header and LE_RANDUNC_METHOD)",W m-2,"H2O, LE, ET",Uncertainty
-LE_RANDUNC_METHOD,"Method used to estimate the random uncertainty of LE. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,"H2O, LE, ET",Setting
-LE_RANDUNC_N,Number of half-hour data points used to estimate the random uncertainty of LE,count,"H2O, LE, ET",Record count
-LE_CORR_JOINTUNC,Joint uncertainty estimation for LE. [SQRT(LE_RANDUNC^2 + ((LE_CORR75 - LE_CORR25) / 1.349)^2)],W m-2,"H2O, LE, ET",Uncertainty
-H_F_MDS,"Sensible heat flux, gapfilled using MDS method",W m-2,"Heat, H, T_SONIC",Flux
-H_F_MDS_QC,"Quality flag for H_F_MDS, H_CORR, H_CORR25, and H_CORR75. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,"Heat, H, T_SONIC",Gap-fill flag
-H_CORR,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor",W m-2,"Heat, H, T_SONIC",Flux
-H_CORR_25,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor, 25th percentile",W m-2,"Heat, H, T_SONIC",Flux
-H_CORR_75,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor, 75th percentile",W m-2,"Heat, H, T_SONIC",Flux
-H_RANDUNC,"Random uncertainty of H, from measured only data. Uses only data point where H_F_MDS_QC is 0 and two hierarchical methods (see header and H_RANDUNC_METHOD)",W m-2,"Heat, H, T_SONIC",Uncertainty
-H_RANDUNC_METHOD,"Method used to estimate the random uncertainty of H. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,"Heat, H, T_SONIC",Setting
-H_RANDUNC_N,Number of half-hour data points used to estimate the random uncertainty of H,count,"Heat, H, T_SONIC",Record count
-H_CORR_JOINTUNC,Joint uncertainty estimation for H. [SQRT(H_RANDUNC^2 + ((H_CORR75 - H_CORR25) / 1.349)^2)],W m-2,"Heat, H, T_SONIC",Uncertainty
-EBC_CF_N,"Number of data points used to calculate energy closure balance correction factor. Driver data points within sliding window (ECB_CF Method 1, minimum 5, maximum 93) or number of ECB_CF data points (for ECB_CF Methods 2 and 3)",count,"Heat, H, T_SONIC; H2O, LE, ET",Record count
-EBC_CF_METHOD,"Method used to calculate the energy balance closure correction factor. 1 = ECB_CF Method 1, 2 = ECB_CF Method 2, 3 = ECB_CF Method 3. See general description for details",code,"Heat, H, T_SONIC; H2O, LE, ET",Setting
-NIGHT,"Flag indicating nighttime interval based on SW_IN_POT. 0 = daytime, 1 = nighttime",code,"Air, radiation","Meteo, air"
-NEE_CUT_REF,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, most representative realization across up to 40 NEE_CUT versions, selected on the basis of the model efficiency approach (MEF)",µmol CO2 m-2 s-1,CO2,Flux
-NEE_VUT_REF,"Net Ecosystem Exchange of CO2, using Variable Ustar Threshold (VUT) for each year, most representative realization across up to 40 NEE_VUT versions, selected on the basis of the model efficiency (MEF)",µmol CO2 m-2 s-1,CO2,Flux
-NEE_CUT_REF_QC,Quality flag for NEE_CUT_REF. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag
-NEE_VUT_REF_QC,Quality flag for NEE_VUT_REF. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag
-NEE_CUT_REF_RANDUNC,"Random uncertainty for NEE_CUT_REF, based only on data points where NEE_CUT_REF_QC is 0 and two hierarchical methods - see documentation and NEE_CUT_REF_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_VUT_REF_RANDUNC,"Random uncertainty for NEE_VUT_REF, based only on data points where NEE_VUT_REF_QC is 0 and two hierarchical methods - see documentation and NEE_VUT_REF_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_CUT_REF_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_CUT_REF. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting
-NEE_VUT_REF_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_VUT_REF.1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting
-NEE_CUT_REF_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_CUT_REF,count,CO2,Record count
-NEE_VUT_REF_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_VUT_REF,count,CO2,Record count
-NEE_CUT_REF_JOINTUNC,"Joint uncertainty estimation for NEE_CUT_REF, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_CUT_REF_RANDUNC^2 + ((NEE_CUT_84 - NEE_CUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_VUT_REF_JOINTUNC,"Joint uncertainty estimation for NEE_VUT_REF, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_VUT_REF_RANDUNC^2 + ((NEE_VUT_84 - NEE_VUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_CUT_USTAR50,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, obtained from the 50th percentile of USTAR thresholds",µmol CO2 m-2 s-1,CO2,Flux
-NEE_VUT_USTAR50,"Net Ecosystem Exchange of CO2, using Variable Ustar Threshold (VUT) for each year, obtained from the 50th percentile of USTAR thresholds",µmol CO2 m-2 s-1,CO2,Flux
-NEE_CUT_USTAR50_QC,Quality flag for NEE_CUT_USTAR50. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag
-NEE_VUT_USTAR50_QC,Quality flag for NEE_VUT_USTAR50. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag
-NEE_CUT_USTAR50_RANDUNC,"Random uncertainty for NEE_CUT_USTAR50, based only on data points where NEE_CUT_USTAR50_QC is 0 and two hierarchical methods - see header and NEE_CUT_USTAR50_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_VUT_USTAR50_RANDUNC,"Random uncertainty for NEE_VUT_USTAR50, based only on data points where NEE_VUT_USTAR50_QC is 0 and two hierarchical methods see header and NEE_VUT_USTAR50_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_CUT_USTAR50_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_CUT_USTAR50. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting
-NEE_VUT_USTAR50_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_VUT_USTAR50. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting
-NEE_CUT_USTAR50_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_CUT_USTAR50,count,CO2,Record count
-NEE_VUT_USTAR50_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_VUT_USTAR50,count,CO2,Record count
-NEE_CUT_USTAR50_JOINTUNC,"Joint uncertainty estimation for NEE_CUT_USTAR50, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_CUT_USTAR50_RANDUNC^2 + ((NEE_CUT_84 - NEE_CUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_VUT_USTAR50_JOINTUNC,"Joint uncertainty estimation for NEE_VUT_USTAR50, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_VUT_USTAR50_RANDUNC^2 + ((NEE_VUT_84 - NEE_VUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_CUT_MEAN,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, calculated as average of the up to 40 NEE_CUT versions",µmol CO2 m-2 s-1,CO2,Flux
-NEE_VUT_MEAN,"Net Ecosystem Exchange, using Variable Ustar Threshold (VUT) for each year, calculated as average of the up to 40 NEE_VUT versions",µmol CO2 m-2 s-1,CO2,Flux
-NEE_CUT_MEAN_QC,"Quality flag for NEE_CUT_MEAN, fraction between 0-1 indicating percentage of good quality data from 40 half-hourly NEE_CUT used",dimensionless (fraction),CO2,Gap-fill flag
-NEE_VUT_MEAN_QC,"Quality flag for NEE_VUT_MEAN, fraction between 0-1 indicating percentage of good quality data from 40 half-hourly NEE_VUT used",dimensionless (fraction),CO2,Gap-fill flag
-NEE_CUT_SE,"Standard Error for NEE_CUT, calculated as SD(NEE_CUT) / SQRT(40) using the up to 40 half-hourly NEE_CUT versions",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_VUT_SE,"Standard Error for NEE_VUT, calculated as SD(NEE_VUT) / SQRT(40) using the up to 40 half-hourly NEE_VUT versions",µmol CO2 m-2 s-1,CO2,Uncertainty
-NEE_CUT_XX,"XXth percentile from the up to 40 half-hourly NEE_CUT percentiles (approx. percentile indicated by XX, see doc.) -- XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Flux
-NEE_VUT_XX,"XXth percentile from the up to 40 half-hourly NEE_VUT percentiles (approx. percentile indicated by XX, see doc.) -- XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Flux
-NEE_CUT_XX_QC,"Quality flag for NEE_CUT_XX -- XX = 05, 16, 25, 50, 75, 84, 95. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,CO2,Gap-fill flag
-NEE_VUT_XX_QC,"Quality flag for NEE_VUT_XX -- XX = 05, 16, 25, 50, 75, 84, 95. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,CO2,Gap-fill flag
-RECO_NT_VUT_REF,"Ecosystem Respiration, from Nighttime partitioning method, most representative realization across up to 40 RECO_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_VUT_USTAR50,"Ecosystem Respiration, from Nighttime partitioning method, based on NEE_VUT_USTAR50.",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_VUT_MEAN,"Ecosystem Respiration, from Nighttime partitioning method, average from up to 40 half-hourly RECO_NT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_VUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_NT_VUT versions as (SD(RECO_NT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-RECO_NT_VUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Nighttime partitioning method (RECO_NT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_CUT_REF,"Ecosystem Respiration, from Nighttime partitioning method, most representative realization across up to 40 RECO_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_CUT_USTAR50,"Ecosystem Respiration, from Nighttime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_CUT_MEAN,"Ecosystem Respiration, from Nighttime partitioning method, average from up to 40 half-hourly RECO_NT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_NT_CUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_NT_CUT versions as (SD(RECO_NT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-RECO_NT_CUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Nighttime partitioning method (RECO_NT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_VUT_REF,"Gross Primary Production, from Nighttime partitioning method, most representative realization across up to 40 GPP_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_VUT_USTAR50,"Gross Primary Production, from Nighttime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_VUT_MEAN,"Gross Primary Production, from Nighttime partitioning method, average from up to 40 half-hourly GPP_NT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_VUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_NT_VUT versions as (SD(GPP_NT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-GPP_NT_VUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Nighttime partitioning method (GPP_NT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_CUT_REF,"Gross Primary Production, from Nighttime partitioning method, most representative realization across up to 40 GPP_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_CUT_USTAR50,"Gross Primary Production, from Nighttime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_CUT_MEAN,"Gross Primary Production, from Nighttime partitioning method, average from up to 40 half-hourly GPP_NT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_NT_CUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_NT_CUT versions as (SD(GPP_NT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-GPP_NT_CUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Nighttime partitioning method (GPP_NT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_VUT_REF,"Ecosystem Respiration, from Daytime partitioning method, most representative realization across up to 40 RECO_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_VUT_USTAR50,"Ecosystem Respiration, from Daytime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_VUT_MEAN,"Ecosystem Respiration, from Daytime partitioning method, average from up to 40 half-hourly RECO_DT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_VUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_DT_VUT versions as (SD(RECO_DT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-RECO_DT_VUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Daytime partitioning method (RECO_DT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_CUT_REF,"Ecosystem Respiration, from Daytime partitioning method, most representative realization across up to 40 RECO_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_CUT_USTAR50,"Ecosystem Respiration, from Daytime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_CUT_MEAN,"Ecosystem Respiration, from Daytime partitioning method, average from up to 40 half-hourly RECO_DT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-RECO_DT_CUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_DT_CUT versions as (SD(RECO_DT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-RECO_DT_CUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Daytime partitioning method (RECO_DT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_VUT_REF,"Gross Primary Production, from Daytime partitioning method, most representative realization across up to 40 GPP_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_VUT_USTAR50,"Gross Primary Production, from Daytime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_VUT_MEAN,"Gross Primary Production, from Daytime partitioning method, average from up to 40 half-hourly GPP_DT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_VUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_DT_VUT versions as (SD(GPP_DT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-GPP_DT_VUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Daytime partitioning method (GPP_DT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_CUT_REF,"Gross Primary Production, from Daytime partitioning method, most representative realization across up to 40 GPP_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_CUT_USTAR50,"Gross Primary Production, from Daytime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_CUT_MEAN,"Gross Primary Production, from Daytime partitioning method, average from up to 40 half-hourly GPP_DT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux
-GPP_DT_CUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_DT_CUT versions as (SD(GPP_DT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty
-GPP_DT_CUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Daytime partitioning method (GPP_DT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux
+column,meaning,unit,quantity,kind,also_in
+TIMESTAMP_START,ISO timestamp start of averaging period - short format,YYYYMMDDHHMM,"Time, file, records","Time, file",icos
+TIMESTAMP_END,ISO timestamp end of averaging period - short format,YYYYMMDDHHMM,"Time, file, records","Time, file",icos
+TA_F_MDS,"Air temperature, gapfilled using MDS method",°C,"Air, radiation","Meteo, air",icos
+TA_F_MDS_QC,Quality flag for TA_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag,icos
+TA_ERA,"Air temperature, downscaled from ERA, linearly regressed using measured only site data",°C,"Air, radiation","Meteo, air",icos
+TA_F,"Air temperature, consolidated from TA_F_MDS and TA_ERA. TA_F_MDS used if TA_F_MDS_QC is 0 or 1",°C,"Air, radiation","Meteo, air",icos
+TA_F_QC,Quality flag for TA_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+SW_IN_POT,"Shortwave radiation, incoming, potential (top of atmosphere)",W m-2,"Air, radiation","Meteo, air",icos
+SW_IN_F_MDS,"Shortwave radiation, incoming, gapfilled using MDS (negative values set to zero, e.g., negative values from instrumentation noise)",W m-2,"Air, radiation","Meteo, air",icos
+SW_IN_F_MDS_QC,Quality flag for SW_IN_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag,icos
+SW_IN_ERA,"Shortwave radiation, incoming, downscaled from ERA, linearly regressed using measured only site data (negative values set to zero)",W m-2,"Air, radiation","Meteo, air",icos
+SW_IN_F,"Shortwave radiation, incoming consolidated from SW_IN_F_MDS and SW_IN_ERA (negative values set to zero). SW_IN_F_MDS used if SW_IN_F_MDS_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air",icos
+SW_IN_F_QC,Quality flag for SW_IN_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+LW_IN_F_MDS,"Longwave radiation, incoming, gapfilled using MDS",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_F_MDS_QC,Quality flag for LW_IN_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation",Gap-fill flag,icos
+LW_IN_ERA,"Longwave radiation, incoming, downscaled from ERA, linearly regressed using measured only site data",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_F,"Longwave radiation, incoming, consolidated from LW_IN_F_MDS and LW_IN_ERA. LW_IN_F_MDS used if LW_IN_F_MDS_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_F_QC,Quality flag for LW_IN_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+LW_IN_JSB,"Longwave radiation, incoming, calculated from TA_F_MDS, SW_IN_F_MDS, VPD_F_MDS and SW_IN_POT using the JSBACH algorithm (Sonke Zaehle)",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_JSB_QC,"Quality flag for LW_IN_JSB. Highest from TA_F_MDS_QC, SW_IN_F_MDS_QC, and VPD_F_MDS_QC, poorest quality prevails",code,"Air, radiation",Gap-fill flag,icos
+LW_IN_JSB_ERA,"Longwave radiation, incoming, downscaled from ERA, linearly regressed using site level LW_IN_JSB calculated from measured only drivers",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_JSB_F,"Longwave radiation, incoming, consolidated from LW_IN_JSB and LW_IN_JSB_ERA. LW_IN_JSB used if LW_IN_JSB_QC is 0 or 1",W m-2,"Air, radiation","Meteo, air",icos
+LW_IN_JSB_F_QC,Quality flag for LW_IN_JSB_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+VPD_F_MDS,"Vapor Pressure Deficit, gapfilled using MDS",hPa,"Air, radiation; H2O, LE, ET","Meteo, air",icos
+VPD_F_MDS_QC,Quality flag for VPD_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,"Air, radiation; H2O, LE, ET",Gap-fill flag,icos
+VPD_ERA,"Vapor Pressure Deficit, downscaled from ERA, linearly regressed using measured only site data",hPa,"Air, radiation; H2O, LE, ET","Meteo, air",icos
+VPD_F,Vapor Pressure Deficit consolidated from VPD_F_MDS and VPD_ERA. VPD_F_MDS used if VPD_F_MDS_QC is 0 or 1,hPa,"Air, radiation; H2O, LE, ET","Meteo, air",icos
+VPD_F_QC,Quality flag for VPD_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation; H2O, LE, ET",Gap-fill flag,icos
+PA,Atmospheric pressure,kPa,"Air, radiation","Meteo, air",icos
+PA_ERA,"Atmospheric pressure, downscaled from ERA, linearly regressed using measured only site data",kPa,"Air, radiation","Meteo, air",icos
+PA_F,Atmospheric pressure consolidated from PA and PA_ERA. PA used if measured,kPa,"Air, radiation","Meteo, air",icos
+PA_F_QC,Quality flag for PA_F. 0 = measured; 1 = good quality gapfill; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+P,Precipitation,mm,"Air, radiation","Meteo, air",icos
+P_ERA,"Precipitation, downscaled from ERA, linearly regressed using measured only site data (mm per dataset resolution: either hour or half-hour)",mm,"Air, radiation","Meteo, air",icos
+P_F,Precipitation consolidated from P and P_ERA. P used if measured (mm per dataset resolution: either hour or half-hour),mm,"Air, radiation","Meteo, air",icos
+P_F_QC,Quality flag for P_F. 0 = measured; 2 = downscaled from ERA,code,"Air, radiation",Gap-fill flag,icos
+WS,Wind speed,m s-1,"Wind, momentum",Wind,icos
+WS_ERA,"Wind speed, downscaled from ERA, linearly regressed using measured only site data",m s-1,"Wind, momentum",Wind,icos
+WS_F,"Wind speed, consolidated from WS and WS_ERA. WS used if measured",m s-1,"Wind, momentum",Wind,icos
+WS_F_QC,Quality flag of WS_F. 0 = measured; 2 = downscaled from ERA,code,"Wind, momentum",Gap-fill flag,icos
+WD,Wind direction,°,"Wind, momentum",Wind,icos
+RH,"Relative humidity, range 0-100",%,"Air, radiation; H2O, LE, ET","Meteo, air",icos
+USTAR,Friction velocity,m s-1,"Wind, momentum",Turbulence,icos
+NETRAD,Net radiation,W m-2,"Air, radiation","Meteo, air",icos
+PPFD_IN,"Photosynthetic photon flux density, incoming",µmol photon m-2 s-1,"Air, radiation","Meteo, air",icos
+PPFD_DIF,"Photosynthetic photon flux density, diffuse incoming",µmol photon m-2 s-1,"Air, radiation","Meteo, air",icos
+PPFD_OUT,"Photosynthetic photon flux density, outgoing",µmol photon m-2 s-1,"Air, radiation","Meteo, air",icos
+SW_DIF,"Shortwave radiation, diffuse incoming",W m-2,"Air, radiation","Meteo, air",
+SW_OUT,"Shortwave radiation, outgoing",W m-2,"Air, radiation","Meteo, air",icos
+LW_OUT,"Longwave radiation, outgoing",W m-2,"Air, radiation","Meteo, air",icos
+CO2_F_MDS,"CO2 mole fraction, gapfilled with MDS",µmol CO2 mol-1,CO2,Concentration,icos
+CO2_F_MDS_QC,Quality flag for CO2_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag,icos
+TS_F_MDS_#,"Soil temperature, gapfilled with MDS (numeric index ""#"" increases with the depth, 1 is shallowest)",°C,Soil,Soil,icos
+TS_F_MDS_#_QC,Quality flag for TS_F_MDS_#. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag,icos
+SWC_F_MDS_#,"Soil water content, gapfilled with MDS (numeric index ""#"" increases with the depth, 1 is shallowest)",%,Soil,Soil,icos
+SWC_F_MDS_#_QC,Quality flag for SWC_F_MDS_#. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag,icos
+G_F_MDS,Soil heat flux,W m-2,Soil,Flux,icos
+G_F_MDS_QC,Quality flag of G_F_MDS. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,Soil,Gap-fill flag,icos
+LE_F_MDS,"Latent heat flux, gapfilled using MDS method",W m-2,"H2O, LE, ET",Flux,icos
+LE_F_MDS_QC,"Quality flag for LE_F_MDS, LE_CORR, LE_CORR25, and LE_CORR75. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,"H2O, LE, ET",Gap-fill flag,icos
+LE_CORR,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor",W m-2,"H2O, LE, ET",Flux,icos
+LE_CORR_25,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor, 25th percentile",W m-2,"H2O, LE, ET",Flux,icos
+LE_CORR_75,"Latent heat flux, corrected LE_F_MDS by energy balance closure correction factor, 75th percentile",W m-2,"H2O, LE, ET",Flux,icos
+LE_RANDUNC,"Random uncertainty of LE, from measured only data. Uses only data point where LE_F_MDS_QC is 0 and two hierarchical methods (see header and LE_RANDUNC_METHOD)",W m-2,"H2O, LE, ET",Uncertainty,icos
+LE_RANDUNC_METHOD,"Method used to estimate the random uncertainty of LE. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,"H2O, LE, ET",Setting,icos
+LE_RANDUNC_N,Number of half-hour data points used to estimate the random uncertainty of LE,count,"H2O, LE, ET",Record count,icos
+LE_CORR_JOINTUNC,Joint uncertainty estimation for LE. [SQRT(LE_RANDUNC^2 + ((LE_CORR75 - LE_CORR25) / 1.349)^2)],W m-2,"H2O, LE, ET",Uncertainty,icos
+H_F_MDS,"Sensible heat flux, gapfilled using MDS method",W m-2,"Heat, H, T_SONIC",Flux,icos
+H_F_MDS_QC,"Quality flag for H_F_MDS, H_CORR, H_CORR25, and H_CORR75. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,"Heat, H, T_SONIC",Gap-fill flag,icos
+H_CORR,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor",W m-2,"Heat, H, T_SONIC",Flux,icos
+H_CORR_25,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor, 25th percentile",W m-2,"Heat, H, T_SONIC",Flux,icos
+H_CORR_75,"Sensible heat flux, corrected H_F_MDS by energy balance closure correction factor, 75th percentile",W m-2,"Heat, H, T_SONIC",Flux,icos
+H_RANDUNC,"Random uncertainty of H, from measured only data. Uses only data point where H_F_MDS_QC is 0 and two hierarchical methods (see header and H_RANDUNC_METHOD)",W m-2,"Heat, H, T_SONIC",Uncertainty,icos
+H_RANDUNC_METHOD,"Method used to estimate the random uncertainty of H. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,"Heat, H, T_SONIC",Setting,icos
+H_RANDUNC_N,Number of half-hour data points used to estimate the random uncertainty of H,count,"Heat, H, T_SONIC",Record count,icos
+H_CORR_JOINTUNC,Joint uncertainty estimation for H. [SQRT(H_RANDUNC^2 + ((H_CORR75 - H_CORR25) / 1.349)^2)],W m-2,"Heat, H, T_SONIC",Uncertainty,icos
+EBC_CF_N,"Number of data points used to calculate energy closure balance correction factor. Driver data points within sliding window (ECB_CF Method 1, minimum 5, maximum 93) or number of ECB_CF data points (for ECB_CF Methods 2 and 3)",count,"Heat, H, T_SONIC; H2O, LE, ET",Record count,icos
+EBC_CF_METHOD,"Method used to calculate the energy balance closure correction factor. 1 = ECB_CF Method 1, 2 = ECB_CF Method 2, 3 = ECB_CF Method 3. See general description for details",code,"Heat, H, T_SONIC; H2O, LE, ET",Setting,icos
+NIGHT,"Flag indicating nighttime interval based on SW_IN_POT. 0 = daytime, 1 = nighttime",code,"Air, radiation","Meteo, air",icos
+NEE_CUT_REF,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, most representative realization across up to 40 NEE_CUT versions, selected on the basis of the model efficiency approach (MEF)",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_VUT_REF,"Net Ecosystem Exchange of CO2, using Variable Ustar Threshold (VUT) for each year, most representative realization across up to 40 NEE_VUT versions, selected on the basis of the model efficiency (MEF)",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_CUT_REF_QC,Quality flag for NEE_CUT_REF. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag,icos
+NEE_VUT_REF_QC,Quality flag for NEE_VUT_REF. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag,icos
+NEE_CUT_REF_RANDUNC,"Random uncertainty for NEE_CUT_REF, based only on data points where NEE_CUT_REF_QC is 0 and two hierarchical methods - see documentation and NEE_CUT_REF_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_VUT_REF_RANDUNC,"Random uncertainty for NEE_VUT_REF, based only on data points where NEE_VUT_REF_QC is 0 and two hierarchical methods - see documentation and NEE_VUT_REF_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_CUT_REF_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_CUT_REF. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting,icos
+NEE_VUT_REF_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_VUT_REF.1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting,icos
+NEE_CUT_REF_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_CUT_REF,count,CO2,Record count,icos
+NEE_VUT_REF_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_VUT_REF,count,CO2,Record count,icos
+NEE_CUT_REF_JOINTUNC,"Joint uncertainty estimation for NEE_CUT_REF, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_CUT_REF_RANDUNC^2 + ((NEE_CUT_84 - NEE_CUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_VUT_REF_JOINTUNC,"Joint uncertainty estimation for NEE_VUT_REF, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_VUT_REF_RANDUNC^2 + ((NEE_VUT_84 - NEE_VUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_CUT_USTAR50,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, obtained from the 50th percentile of USTAR thresholds",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_VUT_USTAR50,"Net Ecosystem Exchange of CO2, using Variable Ustar Threshold (VUT) for each year, obtained from the 50th percentile of USTAR thresholds",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_CUT_USTAR50_QC,Quality flag for NEE_CUT_USTAR50. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag,icos
+NEE_VUT_USTAR50_QC,Quality flag for NEE_VUT_USTAR50. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor,code,CO2,Gap-fill flag,icos
+NEE_CUT_USTAR50_RANDUNC,"Random uncertainty for NEE_CUT_USTAR50, based only on data points where NEE_CUT_USTAR50_QC is 0 and two hierarchical methods - see header and NEE_CUT_USTAR50_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_VUT_USTAR50_RANDUNC,"Random uncertainty for NEE_VUT_USTAR50, based only on data points where NEE_VUT_USTAR50_QC is 0 and two hierarchical methods see header and NEE_VUT_USTAR50_RANDUNC_METHOD",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_CUT_USTAR50_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_CUT_USTAR50. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting,icos
+NEE_VUT_USTAR50_RANDUNC_METHOD,"Method used to estimate the random uncertainty of NEE_VUT_USTAR50. 1 = RANDUNC Method 1 (direct SD method), 2 = RANDUNC Method 2 (median SD method)",code,CO2,Setting,icos
+NEE_CUT_USTAR50_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_CUT_USTAR50,count,CO2,Record count,icos
+NEE_VUT_USTAR50_RANDUNC_N,Number of half-hourly data points used to estimate the random uncertainty of NEE_VUT_USTAR50,count,CO2,Record count,icos
+NEE_CUT_USTAR50_JOINTUNC,"Joint uncertainty estimation for NEE_CUT_USTAR50, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_CUT_USTAR50_RANDUNC^2 + ((NEE_CUT_84 - NEE_CUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_VUT_USTAR50_JOINTUNC,"Joint uncertainty estimation for NEE_VUT_USTAR50, including random uncertainty and USTAR filtering uncertainty. [SQRT(NEE_VUT_USTAR50_RANDUNC^2 + ((NEE_VUT_84 - NEE_VUT_16) / 2)^2)] for each half-hour",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_CUT_MEAN,"Net Ecosystem Exchange of CO2, using Constant Ustar Threshold (CUT) across years, calculated as average of the up to 40 NEE_CUT versions",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_VUT_MEAN,"Net Ecosystem Exchange, using Variable Ustar Threshold (VUT) for each year, calculated as average of the up to 40 NEE_VUT versions",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_CUT_MEAN_QC,"Quality flag for NEE_CUT_MEAN, fraction between 0-1 indicating percentage of good quality data from 40 half-hourly NEE_CUT used",dimensionless (fraction),CO2,Gap-fill flag,icos
+NEE_VUT_MEAN_QC,"Quality flag for NEE_VUT_MEAN, fraction between 0-1 indicating percentage of good quality data from 40 half-hourly NEE_VUT used",dimensionless (fraction),CO2,Gap-fill flag,icos
+NEE_CUT_SE,"Standard Error for NEE_CUT, calculated as SD(NEE_CUT) / SQRT(40) using the up to 40 half-hourly NEE_CUT versions",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_VUT_SE,"Standard Error for NEE_VUT, calculated as SD(NEE_VUT) / SQRT(40) using the up to 40 half-hourly NEE_VUT versions",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+NEE_CUT_XX,"XXth percentile from the up to 40 half-hourly NEE_CUT percentiles (approx. percentile indicated by XX, see doc.) -- XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_VUT_XX,"XXth percentile from the up to 40 half-hourly NEE_VUT percentiles (approx. percentile indicated by XX, see doc.) -- XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Flux,icos
+NEE_CUT_XX_QC,"Quality flag for NEE_CUT_XX -- XX = 05, 16, 25, 50, 75, 84, 95. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,CO2,Gap-fill flag,icos
+NEE_VUT_XX_QC,"Quality flag for NEE_VUT_XX -- XX = 05, 16, 25, 50, 75, 84, 95. 0 = measured; 1 = good quality gapfill; 2 = medium; 3 = poor",code,CO2,Gap-fill flag,icos
+RECO_NT_VUT_REF,"Ecosystem Respiration, from Nighttime partitioning method, most representative realization across up to 40 RECO_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_VUT_USTAR50,"Ecosystem Respiration, from Nighttime partitioning method, based on NEE_VUT_USTAR50.",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_VUT_MEAN,"Ecosystem Respiration, from Nighttime partitioning method, average from up to 40 half-hourly RECO_NT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_VUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_NT_VUT versions as (SD(RECO_NT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+RECO_NT_VUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Nighttime partitioning method (RECO_NT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_CUT_REF,"Ecosystem Respiration, from Nighttime partitioning method, most representative realization across up to 40 RECO_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_CUT_USTAR50,"Ecosystem Respiration, from Nighttime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_CUT_MEAN,"Ecosystem Respiration, from Nighttime partitioning method, average from up to 40 half-hourly RECO_NT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_NT_CUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_NT_CUT versions as (SD(RECO_NT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+RECO_NT_CUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Nighttime partitioning method (RECO_NT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_VUT_REF,"Gross Primary Production, from Nighttime partitioning method, most representative realization across up to 40 GPP_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_VUT_USTAR50,"Gross Primary Production, from Nighttime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_VUT_MEAN,"Gross Primary Production, from Nighttime partitioning method, average from up to 40 half-hourly GPP_NT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_VUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_NT_VUT versions as (SD(GPP_NT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+GPP_NT_VUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Nighttime partitioning method (GPP_NT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_CUT_REF,"Gross Primary Production, from Nighttime partitioning method, most representative realization across up to 40 GPP_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_CUT_USTAR50,"Gross Primary Production, from Nighttime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_CUT_MEAN,"Gross Primary Production, from Nighttime partitioning method, average from up to 40 half-hourly GPP_NT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_NT_CUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_NT_CUT versions as (SD(GPP_NT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+GPP_NT_CUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Nighttime partitioning method (GPP_NT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_VUT_REF,"Ecosystem Respiration, from Daytime partitioning method, most representative realization across up to 40 RECO_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_VUT_USTAR50,"Ecosystem Respiration, from Daytime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_VUT_MEAN,"Ecosystem Respiration, from Daytime partitioning method, average from up to 40 half-hourly RECO_DT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_VUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_DT_VUT versions as (SD(RECO_DT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+RECO_DT_VUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Daytime partitioning method (RECO_DT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_CUT_REF,"Ecosystem Respiration, from Daytime partitioning method, most representative realization across up to 40 RECO_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_CUT_USTAR50,"Ecosystem Respiration, from Daytime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_CUT_MEAN,"Ecosystem Respiration, from Daytime partitioning method, average from up to 40 half-hourly RECO_DT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+RECO_DT_CUT_SE,"Standard Error for Ecosystem Respiration, calculated from up to 40 half-hourly RECO_DT_CUT versions as (SD(RECO_DT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+RECO_DT_CUT_XX,"XXth percentile from up to 40 half-hourly Ecosystem Respiration versions, from Daytime partitioning method (RECO_DT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_VUT_REF,"Gross Primary Production, from Daytime partitioning method, most representative realization across up to 40 GPP_VUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_VUT_USTAR50,"Gross Primary Production, from Daytime partitioning method, based on NEE_VUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_VUT_MEAN,"Gross Primary Production, from Daytime partitioning method, average from up to 40 half-hourly GPP_DT_VUT versions, each from corresponding NEE_VUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_VUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_DT_VUT versions as (SD(GPP_DT_VUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+GPP_DT_VUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Daytime partitioning method (GPP_DT_VUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_CUT_REF,"Gross Primary Production, from Daytime partitioning method, most representative realization across up to 40 GPP_CUT versions using model efficiency approach (MEF).",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_CUT_USTAR50,"Gross Primary Production, from Daytime partitioning method, based on NEE_CUT_USTAR50",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_CUT_MEAN,"Gross Primary Production, from Daytime partitioning method, average from up to 40 half-hourly GPP_DT_CUT versions, each from corresponding NEE_CUT version",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos
+GPP_DT_CUT_SE,"Standard Error for Gross Primary Production, calculated from up to 40 half-hourly GPP_DT_CUT versions as (SD(GPP_DT_CUT) / SQRT(40))",µmol CO2 m-2 s-1,CO2,Uncertainty,icos
+GPP_DT_CUT_XX,"XXth percentile from up to 40 half-hourly Gross Primary Production versions, from Daytime partitioning method (GPP_DT_CUT) with XX = 05, 16, 25, 50, 75, 84, 95",µmol CO2 m-2 s-1,CO2,Partitioned flux,icos

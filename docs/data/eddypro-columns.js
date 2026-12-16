@@ -1,4 +1,4 @@
-// Table of the variable names of FLUXNET, EddyPro (FLUXNET file and full_output), ONEFlux, REddyProc and diive
+// Table of the variable names of FLUXNET, ICOS, EddyPro (FLUXNET file and full_output), REddyProc and diive
 // (data/EddyPro_FLUXNET_Columns.qmd).
 // Reads one CSV per source (data-sources on #epc) and builds the table, the source and quantity
 // filters, the search, copy and CSV export. The filters are kept in the query string of the page.
@@ -55,8 +55,14 @@
     catch { note('The browser did not permit the copy'); }
   }
 
-  Promise.all(SOURCES.map(s => fetch(s.file).then(r => r.text()).then(t =>
-    parseCsv(t).map(d => ({ ...d, source: s.key, sourceLabel: s.label })))))
+  // A source without a file has no rows of its own: a row joins it with the column also_in of its CSV,
+  // e.g. ICOS for the names of the FLUXNET product that ICOS products use too
+  const LABEL = Object.fromEntries(SOURCES.map(s => [s.key, s.label]));
+  Promise.all(SOURCES.filter(s => s.file).map(s => fetch(s.file).then(r => r.text()).then(t =>
+    parseCsv(t).map(d => {
+      const srcs = [s.key, ...(d.also_in || '').split('; ').filter(k => LABEL[k])];
+      return { ...d, source: s.key, srcs, sourceLabel: srcs.map(k => LABEL[k]).join(', ') };
+    }))))
   .then(parts => {
     const data = parts.flat();
     const tbody = $('epc-rows'), srcBox = $('epc-src'), chips = $('epc-chips'), kindSel = $('epc-kind'), search = $('epc-q');
@@ -74,13 +80,13 @@
         el('td', { class: 'u', 'data-l': 'Unit' }, d.unit),
         el('td', { class: 'g', 'data-l': 'Quantity' }, ...qs.map(q => el('span', { class: 'tag q-' + KEY[q] }, q))),
         el('td', { class: 'k', 'data-l': 'Kind' }, d.kind),
-        el('td', { class: 's', 'data-l': 'Source' }, el('span', { class: 'src s-' + d.source }, d.sourceLabel)));
+        el('td', { class: 's', 'data-l': 'Source' }, ...d.srcs.map(k => el('span', { class: 'src s-' + k }, LABEL[k]))));
       return tr;
     });
     tbody.replaceChildren(...rows);
 
     // Filters
-    const count = key => data.filter(d => !key || d.source === key).length;
+    const count = key => data.filter(d => !key || d.srcs.includes(key)).length;
     [{ key: '', label: 'All' }, ...SOURCES].forEach(s => srcBox.append(
       el('button', { type: 'button', 'data-s': s.key, class: s.key ? 's-' + s.key : 's-all', 'aria-pressed': 'false' },
         s.label, el('span', { class: 'n' }, String(count(s.key))))));
@@ -111,7 +117,7 @@
       const P = ['05', '16', '25', '50', '75', '84', '95'];
       const V = {
         S: d.source === 'reddyproc' ? ['uStar', 'U05', 'U50', 'U95'] : ['CUT', 'VUT'].flatMap(t => P.map(p => t + '_' + p)),
-        FLUX: ['FC', 'FH2O', 'LE', 'ET', 'H', 'TAU', 'FCH4', 'FN2O'], GAS: ['CO2', 'H2O', 'CH4', 'N2O'],
+        FLUX: ['NEE', 'FC', 'FH2O', 'LE', 'ET', 'H', 'TAU', 'FCH4', 'FN2O'], GAS: ['CO2', 'H2O', 'CH4', 'N2O'],
         GF: ['gfRF', 'gfXG', 'gfXGWN', 'gfMDS'], M: ['DV', 'OF', 'RP'],
         TEST: ['ABSLIM', 'HAMPEL', 'NEGNIGHT', 'LOCALSD', 'ZSCORE', 'ZSCOREROLLING', 'INCRZ', 'LOF', 'TRIMLOW', 'MANUAL', 'NEGNIGHTS'],
       };
@@ -175,7 +181,7 @@
     function apply() {
       // Kinds of the selected source and quantity only, with their number of names. A kind that
       // does not fit the new source or quantity is dropped, so these filters never give an empty table.
-      const inSrcQuant = d => (!state.src || d.source === state.src) &&
+      const inSrcQuant = d => (!state.src || d.srcs.includes(state.src)) &&
         (!state.quant || d.quantity.split('; ').some(q => KEY[q] === state.quant));
       const kinds = allKinds.map(k => [k, data.filter(d => d.kind === k && inSrcQuant(d)).length]).filter(([, n]) => n);
       if (state.kind && !kinds.some(([k]) => k === state.kind)) state.kind = '';
@@ -186,7 +192,7 @@
       rows.forEach((r, i) => {
         const d = r._d;
         const sc = state.q ? score(d, state.q) : [0];
-        const ok = !!sc && (!state.src || d.source === state.src) &&
+        const ok = !!sc && (!state.src || d.srcs.includes(state.src)) &&
           (!state.quant || r.dataset.q.split(' ').includes(state.quant)) &&
           (!state.kind || d.kind === state.kind);
         r.hidden = !ok; n += ok;
@@ -201,7 +207,7 @@
       chips.querySelectorAll('button').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.q === state.quant));
         // Quantities that the selected source does not have are dimmed
-        b.disabled = !data.some(d => (!state.src || d.source === state.src) && d.quantity.split('; ').some(q => KEY[q] === b.dataset.q));
+        b.disabled = !data.some(d => (!state.src || d.srcs.includes(state.src)) && d.quantity.split('; ').some(q => KEY[q] === b.dataset.q));
       });
       showParts();
       $('epc-count').textContent = n === rows.length ? `${n} names` : `${n} of ${rows.length} names`;

@@ -4,6 +4,8 @@ Changes to the Flux Processing Guide, newest first. Every push to `main` publish
 
 ## 2026-12-16
 
+- **Variable names, FLUXNET and ICOS:** the source ONEFlux is now called FLUXNET (the data product), and a row shows the source ICOS too where ICOS products use the same name (checked with the `BIFVARINFO_HH` files of CH-Dav and CH-Lae, v1.3). A row can now have several sources. The CSV is renamed to `fluxnet_product_hh_columns.csv`.
+- **Variable names, diive:** the L3.1 to L3.3 names are given for all fluxes (`<FLUX>`), not only NEE: diive writes them also for e.g. CH4 and N2O (`FCH4_L3.1_L3.2_QCF`). Only FC is renamed to NEE.
 - **Variable names, EddyPro full_output:** a sixth source with the 146 columns of the `_full_output_` file. Each meaning names the matching column of the FLUXNET file and its unit where it differs (e.g. `ch4_flux` in µmol, `FCH4` in nmol). The EddyPro section compares the two files.
 - **Variable names, units:** one style in all sources: the gas in the unit (`µmol CO2 m-2 s-1`, `nmol N2O m-2 s-1`), `dimensionless`, `code` and `count` instead of `unitless`, `adimensional`, `nondimensional` and `-`; °C, ° and d.
 - **Variable names, search:** a part of a name finds its rows (`CUT_50`, `U50`, `gfXG`), and name parts in the search such as `CUT` are explained above the table, from the Name parts table.

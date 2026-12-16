@@ -192,7 +192,7 @@ Source: information from the EFDC database staff, by email.
 
 ## Processing at FLUXNET
 
-FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of its half-hourly product are listed in [Output columns](data/EddyPro_FLUXNET_Columns.qmd#oneflux).
+FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of its half-hourly product, the same in FLUXNET and ICOS products, are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products).
 
 1. **Level-3:**
    - NEE from the storage correction (Papale et al., 2006).
