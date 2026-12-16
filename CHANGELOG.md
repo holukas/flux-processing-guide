@@ -4,6 +4,7 @@ Changes to the Flux Processing Guide, newest first. Every push to `main` publish
 
 ## 2026-12-16
 
+- **QCF, corrected against the diive code:** one to three soft flags give QCF `1`, four or more give QCF `2` (the page said two and three). Hard and soft now name the flag value (`2` and `1`), not the test. The day and night rule is now the two settings `daytime_accept_qcf_below` and `nighttime_accept_qcf_below`, with the values that the diive notebook and functions use, instead of a fixed rule for NEE. A setting of `1` changes QCF `1` to `2`. L4.1 links to these settings.
 - **Language:** all pages except `data/Raw_Data_EC.md` were edited sentence by sentence to Simplified Technical English: shorter sentences, one term per meaning, no perfect tenses, nouns instead of unclear "it" and "they". Facts, headings and links are unchanged.
 - **Variable names, FLUXNET and ICOS:** the source ONEFlux is now called FLUXNET (the data product), and a row shows the source ICOS too where ICOS products use the same name (checked with the `BIFVARINFO_HH` files of CH-Dav and CH-Lae, v1.3). A row can now have several sources. The CSV is renamed to `fluxnet_product_hh_columns.csv`.
 - **Variable names, diive:** the L3.1 to L3.3 names are given for all fluxes (`<FLUX>`), not only NEE: diive writes them also for e.g. CH4 and N2O (`FCH4_L3.1_L3.2_QCF`). Only FC is renamed to NEE.
