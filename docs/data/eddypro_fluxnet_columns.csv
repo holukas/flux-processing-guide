@@ -1,8 +1,8 @@
 position,column,meaning,unit,quantity,kind
 1,TIMESTAMP_START,start of the averaging period,YYYYMMDDHHMM,"Time, file, records","Time, file"
 2,TIMESTAMP_END,"end of the averaging period, used as timestamp",YYYYMMDDHHMM,"Time, file, records","Time, file"
-3,DOY_START,decimal day of year at the start (1.0 = 1 Jan 00:00),days,"Time, file, records","Time, file"
-4,DOY_END,decimal day of year at the end,days,"Time, file, records","Time, file"
+3,DOY_START,decimal day of year at the start (1.0 = 1 Jan 00:00),d,"Time, file, records","Time, file"
+4,DOY_END,decimal day of year at the end,d,"Time, file, records","Time, file"
 5,FILENAME_HF,name of the raw (high frequency) file,text,"Time, file, records","Time, file"
 6,SW_IN_POT,"potential (top of atmosphere) shortwave radiation, no longitude correction",W m-2,"Air, radiation","Meteo, air"
 7,NIGHT,"1 = night, 0 = day (biomet Rg > 12 or PPFD > 100, else SW_IN_POT > 10)",code,"Air, radiation","Meteo, air"
@@ -28,33 +28,33 @@ position,column,meaning,unit,quantity,kind
 25,H,"sensible heat flux, final",W m-2,"Heat, H, T_SONIC",Flux
 26,LE,"latent heat flux, final",W m-2,"H2O, LE, ET",Flux
 27,ET,"evapotranspiration, final",mm h-1,"H2O, LE, ET",Flux
-28,FC,"CO2 flux, final",µmol m-2 s-1,CO2,Flux
-29,FH2O,"H2O flux, final",mmol m-2 s-1,"H2O, LE, ET",Flux
-30,FCH4,"CH4 flux, final",nmol m-2 s-1,CH4,Flux
-31,FN2O,"N2O flux, final",nmol m-2 s-1,N2O,Flux
-31,FCOS,"COS flux, final",nmol m-2 s-1,COS,Flux
+28,FC,"CO2 flux, final",µmol CO2 m-2 s-1,CO2,Flux
+29,FH2O,"H2O flux, final",mmol H2O m-2 s-1,"H2O, LE, ET",Flux
+30,FCH4,"CH4 flux, final",nmol CH4 m-2 s-1,CH4,Flux
+31,FN2O,"N2O flux, final",nmol N2O m-2 s-1,N2O,Flux
+31,FCOS,"COS flux, final",nmol COS m-2 s-1,COS,Flux
 32,TAU_RANDUNC_HF,random uncertainty of the level 0 TAU,kg m-1 s-2,"Wind, momentum",Uncertainty
 33,H_RANDUNC_HF,random uncertainty of the level 0 H,W m-2,"Heat, H, T_SONIC",Uncertainty
 34,LE_RANDUNC_HF,random uncertainty of the level 0 LE,W m-2,"H2O, LE, ET",Uncertainty
 35,ET_RANDUNC_HF,random uncertainty of the level 0 ET,mm h-1,"H2O, LE, ET",Uncertainty
-36,FC_RANDUNC_HF,random uncertainty of the level 0 FC,µmol m-2 s-1,CO2,Uncertainty
-37,FH2O_RANDUNC_HF,random uncertainty of the level 0 FH2O,mmol m-2 s-1,"H2O, LE, ET",Uncertainty
-38,FCH4_RANDUNC_HF,random uncertainty of the level 0 FCH4,nmol m-2 s-1,CH4,Uncertainty
-39,FN2O_RANDUNC_HF,random uncertainty of the level 0 FN2O,nmol m-2 s-1,N2O,Uncertainty
-39,FCOS_RANDUNC_HF,random uncertainty of the level 0 FCOS,nmol m-2 s-1,COS,Uncertainty
+36,FC_RANDUNC_HF,random uncertainty of the level 0 FC,µmol CO2 m-2 s-1,CO2,Uncertainty
+37,FH2O_RANDUNC_HF,random uncertainty of the level 0 FH2O,mmol H2O m-2 s-1,"H2O, LE, ET",Uncertainty
+38,FCH4_RANDUNC_HF,random uncertainty of the level 0 FCH4,nmol CH4 m-2 s-1,CH4,Uncertainty
+39,FN2O_RANDUNC_HF,random uncertainty of the level 0 FN2O,nmol N2O m-2 s-1,N2O,Uncertainty
+39,FCOS_RANDUNC_HF,random uncertainty of the level 0 FCOS,nmol COS m-2 s-1,COS,Uncertainty
 40,SH_SINGLE,"storage of H, from the change of the air temperature at the instrument height (one point)",W m-2,"Heat, H, T_SONIC",Storage
 41,SLE_SINGLE,"storage of LE, from the change of the H2O concentration at the instrument height (one point)",W m-2,"H2O, LE, ET",Storage
 42,SET_SINGLE,"storage of ET, from the change of the H2O concentration at the instrument height (one point)",mm h-1,"H2O, LE, ET",Storage
-43,SC_SINGLE,"storage of FC, from the change of the CO2 concentration at the instrument height (one point)",µmol m-2 s-1,CO2,Storage
-44,SH2O_SINGLE,"storage of FH2O, from the change of the H2O concentration at the instrument height (one point)",mmol m-2 s-1,"H2O, LE, ET",Storage
-45,SCH4_SINGLE,"storage of FCH4, from the change of the CH4 concentration at the instrument height (one point)",nmol m-2 s-1,CH4,Storage
-46,SN2O_SINGLE,"storage of FN2O, from the change of the N2O concentration at the instrument height (one point)",nmol m-2 s-1,N2O,Storage
-46,SCOS_SINGLE,"storage of FCOS, from the change of the COS concentration at the instrument height (one point)",nmol m-2 s-1,COS,Storage
-47,FC_VADV,vertical advection term of FC,µmol m-2 s-1,CO2,Correction term
-48,FH2O_VADV,vertical advection term of FH2O,mmol m-2 s-1,"H2O, LE, ET",Correction term
-49,FCH4_VADV,vertical advection term of FCH4,nmol m-2 s-1,CH4,Correction term
-50,FN2O_VADV,vertical advection term of FN2O,nmol m-2 s-1,N2O,Correction term
-50,FCOS_VADV,vertical advection term of FCOS,nmol m-2 s-1,COS,Correction term
+43,SC_SINGLE,"storage of FC, from the change of the CO2 concentration at the instrument height (one point)",µmol CO2 m-2 s-1,CO2,Storage
+44,SH2O_SINGLE,"storage of FH2O, from the change of the H2O concentration at the instrument height (one point)",mmol H2O m-2 s-1,"H2O, LE, ET",Storage
+45,SCH4_SINGLE,"storage of FCH4, from the change of the CH4 concentration at the instrument height (one point)",nmol CH4 m-2 s-1,CH4,Storage
+46,SN2O_SINGLE,"storage of FN2O, from the change of the N2O concentration at the instrument height (one point)",nmol N2O m-2 s-1,N2O,Storage
+46,SCOS_SINGLE,"storage of FCOS, from the change of the COS concentration at the instrument height (one point)",nmol COS m-2 s-1,COS,Storage
+47,FC_VADV,vertical advection term of FC,µmol CO2 m-2 s-1,CO2,Correction term
+48,FH2O_VADV,vertical advection term of FH2O,mmol H2O m-2 s-1,"H2O, LE, ET",Correction term
+49,FCH4_VADV,vertical advection term of FCH4,nmol CH4 m-2 s-1,CH4,Correction term
+50,FN2O_VADV,vertical advection term of FN2O,nmol N2O m-2 s-1,N2O,Correction term
+50,FCOS_VADV,vertical advection term of FCOS,nmol COS m-2 s-1,COS,Correction term
 51,U_UNROT,mean u before the tilt correction,m s-1,"Wind, momentum",Wind
 52,V_UNROT,mean v before the tilt correction,m s-1,"Wind, momentum",Wind
 53,W_UNROT,mean w before the tilt correction,m s-1,"Wind, momentum",Wind
@@ -63,16 +63,16 @@ position,column,meaning,unit,quantity,kind
 56,W,mean w after the tilt correction (approximately 0),m s-1,"Wind, momentum",Wind
 57,WS,mean wind speed,m s-1,"Wind, momentum",Wind
 58,WS_MAX,largest instantaneous 3D wind speed (0 if no valid record),m s-1,"Wind, momentum",Wind
-59,WD,"mean wind direction (sonic, north offset and declination applied)",deg (from north),"Wind, momentum",Wind
-60,WD_SIGMA,standard deviation of the wind direction (Yamartino),deg,"Wind, momentum",Wind
+59,WD,"mean wind direction (sonic, north offset and declination applied)",° from north,"Wind, momentum",Wind
+60,WD_SIGMA,standard deviation of the wind direction (Yamartino),°,"Wind, momentum",Wind
 61,USTAR,"friction velocity, final (after spectral correction)",m s-1,"Wind, momentum",Turbulence
 62,TKE,turbulent kinetic energy,m2 s-2,"Wind, momentum",Turbulence
 63,MO_LENGTH,"Obukhov length, final",m,"Stability, footprint",Turbulence
-64,ZL,"stability parameter (z-d)/L, final",unitless,"Stability, footprint",Turbulence
-65,BOWEN,Bowen ratio H/LE,unitless,"H2O, LE, ET; Heat, H, T_SONIC",Turbulence
+64,ZL,"stability parameter (z-d)/L, final",dimensionless,"Stability, footprint",Turbulence
+65,BOWEN,Bowen ratio H/LE,dimensionless,"H2O, LE, ET; Heat, H, T_SONIC",Turbulence
 66,TSTAR,"scaling temperature T* = H/(rho cp u*): positive when H > 0 (sign opposite to the usual -cov(w,T)/u*)",K,"Heat, H, T_SONIC; Stability, footprint",Turbulence
-67,T_SONIC,mean sonic temperature,degC,"Heat, H, T_SONIC","Meteo, air"
-68,TA_EP,"air temperature used by EddyPro (biomet, else fast air_t, else from T_SONIC)",degC,"Air, radiation","Meteo, air"
+67,T_SONIC,mean sonic temperature,°C,"Heat, H, T_SONIC","Meteo, air"
+68,TA_EP,"air temperature used by EddyPro (biomet, else fast air_t, else from T_SONIC)",°C,"Air, radiation","Meteo, air"
 69,PA_EP,"air pressure used by EddyPro (biomet, else fast air_p, else from the altitude: constant)",kPa,"Air, radiation","Meteo, air"
 70,RH_EP,"relative humidity used by EddyPro (biomet, else from H2O)",%,"H2O, LE, ET; Air, radiation","Meteo, air"
 71,AIR_MV,molar volume of air,m3 mol-1,"Air, radiation","Meteo, air"
@@ -84,32 +84,32 @@ position,column,meaning,unit,quantity,kind
 77,VAPOR_PARTIAL_PRESSURE_SAT,saturation vapour pressure,hPa,"H2O, LE, ET; Air, radiation","Meteo, air"
 78,SPECIFIC_HUMIDITY,specific humidity,kg kg-1,"H2O, LE, ET; Air, radiation","Meteo, air"
 79,VPD_EP,vapour pressure deficit,hPa,"H2O, LE, ET; Air, radiation","Meteo, air"
-80,TDEW,dew point temperature,degC,"H2O, LE, ET; Air, radiation","Meteo, air"
+80,TDEW,dew point temperature,°C,"H2O, LE, ET; Air, radiation","Meteo, air"
 81,DRYAIR_PARTIAL_PRESSURE,dry air partial pressure,kPa,"Air, radiation","Meteo, air"
 82,DRYAIR_DENSITY,dry air density,kg m-3,"Air, radiation","Meteo, air"
 83,DRYAIR_MV,molar volume of dry air,m3 mol-1,"Air, radiation","Meteo, air"
 84,SPECIFIC_HEAT_EVAP,latent heat of vaporisation (the name says specific heat),J kg-1,"H2O, LE, ET; Air, radiation","Meteo, air"
 85,VAPOR_DRYAIR_RATIO,water vapour to dry air mass ratio,kg kg-1,"H2O, LE, ET; Air, radiation","Meteo, air"
 86,CO2_MEAS_TYPE,"what the analyser measures for CO2: 0 mixing ratio, 1 mole fraction, 2 molar density",code,CO2,Concentration
-87,CO2_MOLAR_DENSITY,mean CO2 molar density,mmol m-3,CO2,Concentration
-88,CO2_MIXING_RATIO,mean CO2 mixing ratio (dry air),µmol mol-1,CO2,Concentration
-89,CO2,mean CO2 mole fraction (wet air),µmol mol-1,CO2,Concentration
+87,CO2_MOLAR_DENSITY,mean CO2 molar density,mmol CO2 m-3,CO2,Concentration
+88,CO2_MIXING_RATIO,mean CO2 mixing ratio (dry air),µmol CO2 mol-1,CO2,Concentration
+89,CO2,mean CO2 mole fraction (wet air),µmol CO2 mol-1,CO2,Concentration
 90,H2O_MEAS_TYPE,"what the analyser measures for H2O: 0 mixing ratio, 1 mole fraction, 2 molar density",code,"H2O, LE, ET",Concentration
-91,H2O_MOLAR_DENSITY,mean H2O molar density,mmol m-3,"H2O, LE, ET",Concentration
-92,H2O_MIXING_RATIO,mean H2O mixing ratio (dry air),mmol mol-1,"H2O, LE, ET",Concentration
-93,H2O,mean H2O mole fraction (wet air),mmol mol-1,"H2O, LE, ET",Concentration
+91,H2O_MOLAR_DENSITY,mean H2O molar density,mmol H2O m-3,"H2O, LE, ET",Concentration
+92,H2O_MIXING_RATIO,mean H2O mixing ratio (dry air),mmol H2O mol-1,"H2O, LE, ET",Concentration
+93,H2O,mean H2O mole fraction (wet air),mmol H2O mol-1,"H2O, LE, ET",Concentration
 94,CH4_MEAS_TYPE,"what the analyser measures for CH4: 0 mixing ratio, 1 mole fraction, 2 molar density",code,CH4,Concentration
-95,CH4_MOLAR_DENSITY,mean CH4 molar density,mmol m-3,CH4,Concentration
-96,CH4_MIXING_RATIO,mean CH4 mixing ratio (dry air),nmol mol-1,CH4,Concentration
-97,CH4,mean CH4 mole fraction (wet air),nmol mol-1,CH4,Concentration
+95,CH4_MOLAR_DENSITY,mean CH4 molar density,mmol CH4 m-3,CH4,Concentration
+96,CH4_MIXING_RATIO,mean CH4 mixing ratio (dry air),nmol CH4 mol-1,CH4,Concentration
+97,CH4,mean CH4 mole fraction (wet air),nmol CH4 mol-1,CH4,Concentration
 98,N2O_MEAS_TYPE,"what the analyser measures for N2O: 0 mixing ratio, 1 mole fraction, 2 molar density",code,N2O,Concentration
 98,COS_MEAS_TYPE,"what the analyser measures for COS: 0 mixing ratio, 1 mole fraction, 2 molar density",code,COS,Concentration
-99,N2O_MOLAR_DENSITY,mean N2O molar density,mmol m-3,N2O,Concentration
-99,COS_MOLAR_DENSITY,mean COS molar density,mmol m-3,COS,Concentration
-100,N2O_MIXING_RATIO,mean N2O mixing ratio (dry air),nmol mol-1,N2O,Concentration
-100,COS_MIXING_RATIO,mean COS mixing ratio (dry air),nmol mol-1,COS,Concentration
-101,N2O,mean N2O mole fraction (wet air),nmol mol-1,N2O,Concentration
-101,COS,mean COS mole fraction (wet air),nmol mol-1,COS,Concentration
+99,N2O_MOLAR_DENSITY,mean N2O molar density,mmol N2O m-3,N2O,Concentration
+99,COS_MOLAR_DENSITY,mean COS molar density,mmol COS m-3,COS,Concentration
+100,N2O_MIXING_RATIO,mean N2O mixing ratio (dry air),nmol N2O mol-1,N2O,Concentration
+100,COS_MIXING_RATIO,mean COS mixing ratio (dry air),nmol COS mol-1,COS,Concentration
+101,N2O,mean N2O mole fraction (wet air),nmol N2O mol-1,N2O,Concentration
+101,COS,mean COS mole fraction (wet air),nmol COS mol-1,COS,Concentration
 102,CO2_TLAG_ACTUAL,CO2 time lag: actual,s,CO2,Time lag
 103,CO2_TLAG_USED,CO2 time lag: used,s,CO2,Time lag
 104,CO2_TLAG_NOMINAL,CO2 time lag: nominal,s,CO2,Time lag
@@ -138,64 +138,64 @@ position,column,meaning,unit,quantity,kind
 122,U_MEDIAN,"median of U (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 123,V_MEDIAN,"median of V (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 124,W_MEDIAN,"median of W (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
-125,T_SONIC_MEDIAN,"median of T_SONIC (raw after filters, rotation, lag)",degC,"Heat, H, T_SONIC",Statistic
-126,CO2_MEAS_MEDIAN,"median of CO2_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CO2,Statistic
-127,H2O_MEAS_MEDIAN,"median of H2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or mmol mol-1,"H2O, LE, ET",Statistic
-128,CH4_MEAS_MEDIAN,"median of CH4_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CH4,Statistic
-129,N2O_MEAS_MEDIAN,"median of N2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,N2O,Statistic
-129,COS_MEAS_MEDIAN,"median of COS_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,COS,Statistic
+125,T_SONIC_MEDIAN,"median of T_SONIC (raw after filters, rotation, lag)",°C,"Heat, H, T_SONIC",Statistic
+126,CO2_MEAS_MEDIAN,"median of CO2_MEAS (raw after filters, rotation, lag)",mmol CO2 m-3 or µmol CO2 mol-1,CO2,Statistic
+127,H2O_MEAS_MEDIAN,"median of H2O_MEAS (raw after filters, rotation, lag)",mmol H2O m-3 or mmol H2O mol-1,"H2O, LE, ET",Statistic
+128,CH4_MEAS_MEDIAN,"median of CH4_MEAS (raw after filters, rotation, lag)",mmol CH4 m-3 or µmol CH4 mol-1,CH4,Statistic
+129,N2O_MEAS_MEDIAN,"median of N2O_MEAS (raw after filters, rotation, lag)",mmol N2O m-3 or µmol N2O mol-1,N2O,Statistic
+129,COS_MEAS_MEDIAN,"median of COS_MEAS (raw after filters, rotation, lag)",mmol COS m-3 or µmol COS mol-1,COS,Statistic
 130,U_P25,"25th percentile of U (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 131,V_P25,"25th percentile of V (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 132,W_P25,"25th percentile of W (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
-133,T_SONIC_P25,"25th percentile of T_SONIC (raw after filters, rotation, lag)",degC,"Heat, H, T_SONIC",Statistic
-134,CO2_MEAS_P25,"25th percentile of CO2_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CO2,Statistic
-135,H2O_MEAS_P25,"25th percentile of H2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or mmol mol-1,"H2O, LE, ET",Statistic
-136,CH4_MEAS_P25,"25th percentile of CH4_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CH4,Statistic
-137,N2O_MEAS_P25,"25th percentile of N2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,N2O,Statistic
-137,COS_MEAS_P25,"25th percentile of COS_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,COS,Statistic
+133,T_SONIC_P25,"25th percentile of T_SONIC (raw after filters, rotation, lag)",°C,"Heat, H, T_SONIC",Statistic
+134,CO2_MEAS_P25,"25th percentile of CO2_MEAS (raw after filters, rotation, lag)",mmol CO2 m-3 or µmol CO2 mol-1,CO2,Statistic
+135,H2O_MEAS_P25,"25th percentile of H2O_MEAS (raw after filters, rotation, lag)",mmol H2O m-3 or mmol H2O mol-1,"H2O, LE, ET",Statistic
+136,CH4_MEAS_P25,"25th percentile of CH4_MEAS (raw after filters, rotation, lag)",mmol CH4 m-3 or µmol CH4 mol-1,CH4,Statistic
+137,N2O_MEAS_P25,"25th percentile of N2O_MEAS (raw after filters, rotation, lag)",mmol N2O m-3 or µmol N2O mol-1,N2O,Statistic
+137,COS_MEAS_P25,"25th percentile of COS_MEAS (raw after filters, rotation, lag)",mmol COS m-3 or µmol COS mol-1,COS,Statistic
 138,U_P75,"75th percentile of U (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 139,V_P75,"75th percentile of V (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 140,W_P75,"75th percentile of W (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
-141,T_SONIC_P75,"75th percentile of T_SONIC (raw after filters, rotation, lag)",degC,"Heat, H, T_SONIC",Statistic
-142,CO2_MEAS_P75,"75th percentile of CO2_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CO2,Statistic
-143,H2O_MEAS_P75,"75th percentile of H2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or mmol mol-1,"H2O, LE, ET",Statistic
-144,CH4_MEAS_P75,"75th percentile of CH4_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CH4,Statistic
-145,N2O_MEAS_P75,"75th percentile of N2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,N2O,Statistic
-145,COS_MEAS_P75,"75th percentile of COS_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,COS,Statistic
+141,T_SONIC_P75,"75th percentile of T_SONIC (raw after filters, rotation, lag)",°C,"Heat, H, T_SONIC",Statistic
+142,CO2_MEAS_P75,"75th percentile of CO2_MEAS (raw after filters, rotation, lag)",mmol CO2 m-3 or µmol CO2 mol-1,CO2,Statistic
+143,H2O_MEAS_P75,"75th percentile of H2O_MEAS (raw after filters, rotation, lag)",mmol H2O m-3 or mmol H2O mol-1,"H2O, LE, ET",Statistic
+144,CH4_MEAS_P75,"75th percentile of CH4_MEAS (raw after filters, rotation, lag)",mmol CH4 m-3 or µmol CH4 mol-1,CH4,Statistic
+145,N2O_MEAS_P75,"75th percentile of N2O_MEAS (raw after filters, rotation, lag)",mmol N2O m-3 or µmol N2O mol-1,N2O,Statistic
+145,COS_MEAS_P75,"75th percentile of COS_MEAS (raw after filters, rotation, lag)",mmol COS m-3 or µmol COS mol-1,COS,Statistic
 146,U_SIGMA,"standard deviation of U (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 147,V_SIGMA,"standard deviation of V (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 148,W_SIGMA,"standard deviation of W (raw after filters, rotation, lag)",m s-1,"Wind, momentum",Statistic
 149,T_SONIC_SIGMA,"standard deviation of T_SONIC (raw after filters, rotation, lag)",K,"Heat, H, T_SONIC",Statistic
-150,CO2_MEAS_SIGMA,"standard deviation of CO2_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CO2,Statistic
-151,H2O_MEAS_SIGMA,"standard deviation of H2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or mmol mol-1,"H2O, LE, ET",Statistic
-152,CH4_MEAS_SIGMA,"standard deviation of CH4_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,CH4,Statistic
-153,N2O_MEAS_SIGMA,"standard deviation of N2O_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,N2O,Statistic
-153,COS_MEAS_SIGMA,"standard deviation of COS_MEAS (raw after filters, rotation, lag)",mmol m-3 or µmol mol-1,COS,Statistic
-154,U_SKW,"skewness of U (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-155,V_SKW,"skewness of V (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-156,W_SKW,"skewness of W (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-157,T_SONIC_SKW,"skewness of T_SONIC (raw after filters, rotation, lag)",unitless,"Heat, H, T_SONIC",Statistic
-158,CO2_MEAS_SKW,"skewness of CO2_MEAS (raw after filters, rotation, lag)",unitless,CO2,Statistic
-159,H2O_MEAS_SKW,"skewness of H2O_MEAS (raw after filters, rotation, lag)",unitless,"H2O, LE, ET",Statistic
-160,CH4_MEAS_SKW,"skewness of CH4_MEAS (raw after filters, rotation, lag)",unitless,CH4,Statistic
-161,N2O_MEAS_SKW,"skewness of N2O_MEAS (raw after filters, rotation, lag)",unitless,N2O,Statistic
-161,COS_MEAS_SKW,"skewness of COS_MEAS (raw after filters, rotation, lag)",unitless,COS,Statistic
-162,U_KUR,"kurtosis (not excess, 3 for a normal distribution) of U (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-163,V_KUR,"kurtosis (not excess, 3 for a normal distribution) of V (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-164,W_KUR,"kurtosis (not excess, 3 for a normal distribution) of W (raw after filters, rotation, lag)",unitless,"Wind, momentum",Statistic
-165,T_SONIC_KUR,"kurtosis (not excess, 3 for a normal distribution) of T_SONIC (raw after filters, rotation, lag)",unitless,"Heat, H, T_SONIC",Statistic
-166,CO2_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of CO2_MEAS (raw after filters, rotation, lag)",unitless,CO2,Statistic
-167,H2O_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of H2O_MEAS (raw after filters, rotation, lag)",unitless,"H2O, LE, ET",Statistic
-168,CH4_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of CH4_MEAS (raw after filters, rotation, lag)",unitless,CH4,Statistic
-169,N2O_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of N2O_MEAS (raw after filters, rotation, lag)",unitless,N2O,Statistic
-169,COS_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of COS_MEAS (raw after filters, rotation, lag)",unitless,COS,Statistic
+150,CO2_MEAS_SIGMA,"standard deviation of CO2_MEAS (raw after filters, rotation, lag)",mmol CO2 m-3 or µmol CO2 mol-1,CO2,Statistic
+151,H2O_MEAS_SIGMA,"standard deviation of H2O_MEAS (raw after filters, rotation, lag)",mmol H2O m-3 or mmol H2O mol-1,"H2O, LE, ET",Statistic
+152,CH4_MEAS_SIGMA,"standard deviation of CH4_MEAS (raw after filters, rotation, lag)",mmol CH4 m-3 or µmol CH4 mol-1,CH4,Statistic
+153,N2O_MEAS_SIGMA,"standard deviation of N2O_MEAS (raw after filters, rotation, lag)",mmol N2O m-3 or µmol N2O mol-1,N2O,Statistic
+153,COS_MEAS_SIGMA,"standard deviation of COS_MEAS (raw after filters, rotation, lag)",mmol COS m-3 or µmol COS mol-1,COS,Statistic
+154,U_SKW,"skewness of U (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+155,V_SKW,"skewness of V (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+156,W_SKW,"skewness of W (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+157,T_SONIC_SKW,"skewness of T_SONIC (raw after filters, rotation, lag)",dimensionless,"Heat, H, T_SONIC",Statistic
+158,CO2_MEAS_SKW,"skewness of CO2_MEAS (raw after filters, rotation, lag)",dimensionless,CO2,Statistic
+159,H2O_MEAS_SKW,"skewness of H2O_MEAS (raw after filters, rotation, lag)",dimensionless,"H2O, LE, ET",Statistic
+160,CH4_MEAS_SKW,"skewness of CH4_MEAS (raw after filters, rotation, lag)",dimensionless,CH4,Statistic
+161,N2O_MEAS_SKW,"skewness of N2O_MEAS (raw after filters, rotation, lag)",dimensionless,N2O,Statistic
+161,COS_MEAS_SKW,"skewness of COS_MEAS (raw after filters, rotation, lag)",dimensionless,COS,Statistic
+162,U_KUR,"kurtosis (not excess, 3 for a normal distribution) of U (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+163,V_KUR,"kurtosis (not excess, 3 for a normal distribution) of V (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+164,W_KUR,"kurtosis (not excess, 3 for a normal distribution) of W (raw after filters, rotation, lag)",dimensionless,"Wind, momentum",Statistic
+165,T_SONIC_KUR,"kurtosis (not excess, 3 for a normal distribution) of T_SONIC (raw after filters, rotation, lag)",dimensionless,"Heat, H, T_SONIC",Statistic
+166,CO2_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of CO2_MEAS (raw after filters, rotation, lag)",dimensionless,CO2,Statistic
+167,H2O_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of H2O_MEAS (raw after filters, rotation, lag)",dimensionless,"H2O, LE, ET",Statistic
+168,CH4_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of CH4_MEAS (raw after filters, rotation, lag)",dimensionless,CH4,Statistic
+169,N2O_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of N2O_MEAS (raw after filters, rotation, lag)",dimensionless,N2O,Statistic
+169,COS_MEAS_KUR,"kurtosis (not excess, 3 for a normal distribution) of COS_MEAS (raw after filters, rotation, lag)",dimensionless,COS,Statistic
 170,W_U_COV,"covariance w u (detrended, rotated)",m2 s-2,"Wind, momentum",Covariance
 171,W_T_SONIC_COV,covariance w T_SONIC,K m s-1,"Heat, H, T_SONIC",Covariance
-172,W_CO2_MEAS_COV,"covariance w CO2 (raw, no corrections)",mmol m-2 s-1 or m s-1 × µmol mol-1,CO2,Covariance
-173,W_H2O_MEAS_COV,"covariance w H2O (raw, no corrections)",mmol m-2 s-1 or m s-1 × mmol mol-1,"H2O, LE, ET",Covariance
-174,W_CH4_MEAS_COV,"covariance w CH4 (raw, no corrections)",mmol m-2 s-1 or m s-1 × µmol mol-1,CH4,Covariance
-175,W_N2O_MEAS_COV,"covariance w N2O (raw, no corrections)",mmol m-2 s-1 or m s-1 × µmol mol-1,N2O,Covariance
-175,W_COS_MEAS_COV,"covariance w COS (raw, no corrections)",mmol m-2 s-1 or m s-1 × µmol mol-1,COS,Covariance
+172,W_CO2_MEAS_COV,"covariance w CO2 (raw, no corrections)",mmol CO2 m-2 s-1 or m s-1 × µmol CO2 mol-1,CO2,Covariance
+173,W_H2O_MEAS_COV,"covariance w H2O (raw, no corrections)",mmol H2O m-2 s-1 or m s-1 × mmol H2O mol-1,"H2O, LE, ET",Covariance
+174,W_CH4_MEAS_COV,"covariance w CH4 (raw, no corrections)",mmol CH4 m-2 s-1 or m s-1 × µmol CH4 mol-1,CH4,Covariance
+175,W_N2O_MEAS_COV,"covariance w N2O (raw, no corrections)",mmol N2O m-2 s-1 or m s-1 × µmol N2O mol-1,N2O,Covariance
+175,W_COS_MEAS_COV,"covariance w COS (raw, no corrections)",mmol COS m-2 s-1 or m s-1 × µmol COS mol-1,COS,Covariance
 176,CO2_MEAS_H2O_MEAS_COV,covariance CO2 H2O,unit of the first gas × unit of the second gas,"CO2; H2O, LE, ET",Covariance
 177,CO2_MEAS_CH4_MEAS_COV,covariance CO2 CH4,unit of the first gas × unit of the second gas,CO2; CH4,Covariance
 178,CO2_MEAS_N2O_MEAS_COV,covariance CO2 N2O,unit of the first gas × unit of the second gas,CO2; N2O,Covariance
@@ -215,35 +215,35 @@ position,column,meaning,unit,quantity,kind
 189,FETCH_90,distance with 90 % of the footprint,m,"Stability, footprint",Footprint
 190,USTAR_UNCORR,"friction velocity, level 0",m s-1,"Wind, momentum",Turbulence
 191,MO_LENGTH_UNCORR,"Obukhov length, level 0",m,"Stability, footprint",Turbulence
-192,ZL_UNCORR,"stability parameter, level 0",unitless,"Stability, footprint",Turbulence
+192,ZL_UNCORR,"stability parameter, level 0",dimensionless,"Stability, footprint",Turbulence
 193,TAU_UNCORR,"TAU level 0 (covariance in flux units, no corrections)",kg m-1 s-2,"Wind, momentum",Flux stage
 194,H_UNCORR,"H level 0 (covariance in flux units, no corrections)",W m-2,"Heat, H, T_SONIC",Flux stage
 195,LE_UNCORR,"LE level 0 (covariance in flux units, no corrections)",W m-2,"H2O, LE, ET",Flux stage
 196,ET_UNCORR,"ET level 0 (covariance in flux units, no corrections)",mm h-1,"H2O, LE, ET",Flux stage
-197,FC_UNCORR,"FC level 0 (covariance in flux units, no corrections)",µmol m-2 s-1,CO2,Flux stage
-198,FH2O_UNCORR,"FH2O level 0 (covariance in flux units, no corrections)",mmol m-2 s-1,"H2O, LE, ET",Flux stage
-199,FCH4_UNCORR,"FCH4 level 0 (covariance in flux units, no corrections)",nmol m-2 s-1,CH4,Flux stage
-200,FN2O_UNCORR,"FN2O level 0 (covariance in flux units, no corrections)",nmol m-2 s-1,N2O,Flux stage
-200,FCOS_UNCORR,"FCOS level 0 (covariance in flux units, no corrections)",nmol m-2 s-1,COS,Flux stage
+197,FC_UNCORR,"FC level 0 (covariance in flux units, no corrections)",µmol CO2 m-2 s-1,CO2,Flux stage
+198,FH2O_UNCORR,"FH2O level 0 (covariance in flux units, no corrections)",mmol H2O m-2 s-1,"H2O, LE, ET",Flux stage
+199,FCH4_UNCORR,"FCH4 level 0 (covariance in flux units, no corrections)",nmol CH4 m-2 s-1,CH4,Flux stage
+200,FN2O_UNCORR,"FN2O level 0 (covariance in flux units, no corrections)",nmol N2O m-2 s-1,N2O,Flux stage
+200,FCOS_UNCORR,"FCOS level 0 (covariance in flux units, no corrections)",nmol COS m-2 s-1,COS,Flux stage
 201,TAU_STAGE1,TAU after stage 1 of the corrections,kg m-1 s-2,"Wind, momentum",Flux stage
 202,H_STAGE1,H after stage 1 of the corrections,W m-2,"Heat, H, T_SONIC",Flux stage
 203,LE_STAGE1,LE after stage 1 of the corrections,W m-2,"H2O, LE, ET",Flux stage
 204,ET_STAGE1,ET after stage 1 of the corrections,mm h-1,"H2O, LE, ET",Flux stage
-205,FC_STAGE1,FC after stage 1 of the corrections,µmol m-2 s-1,CO2,Flux stage
-206,FH2O_STAGE1,FH2O after stage 1 of the corrections,mmol m-2 s-1,"H2O, LE, ET",Flux stage
-207,FCH4_STAGE1,FCH4 after stage 1 of the corrections,nmol m-2 s-1,CH4,Flux stage
-208,FN2O_STAGE1,FN2O after stage 1 of the corrections,nmol m-2 s-1,N2O,Flux stage
-208,FCOS_STAGE1,FCOS after stage 1 of the corrections,nmol m-2 s-1,COS,Flux stage
+205,FC_STAGE1,FC after stage 1 of the corrections,µmol CO2 m-2 s-1,CO2,Flux stage
+206,FH2O_STAGE1,FH2O after stage 1 of the corrections,mmol H2O m-2 s-1,"H2O, LE, ET",Flux stage
+207,FCH4_STAGE1,FCH4 after stage 1 of the corrections,nmol CH4 m-2 s-1,CH4,Flux stage
+208,FN2O_STAGE1,FN2O after stage 1 of the corrections,nmol N2O m-2 s-1,N2O,Flux stage
+208,FCOS_STAGE1,FCOS after stage 1 of the corrections,nmol COS m-2 s-1,COS,Flux stage
 209,TAU_STAGE2,TAU after stage 2 (WPL / humidity correction),kg m-1 s-2,"Wind, momentum",Flux stage
 210,H_STAGE2,H after stage 2 (WPL / humidity correction),W m-2,"Heat, H, T_SONIC",Flux stage
 211,LE_STAGE2,LE after stage 2 (WPL / humidity correction),W m-2,"H2O, LE, ET",Flux stage
 212,ET_STAGE2,ET after stage 2 (WPL / humidity correction),mm h-1,"H2O, LE, ET",Flux stage
-213,FC_STAGE2,FC after stage 2 (WPL / humidity correction),µmol m-2 s-1,CO2,Flux stage
-214,FH2O_STAGE2,FH2O after stage 2 (WPL / humidity correction),mmol m-2 s-1,"H2O, LE, ET",Flux stage
-215,FCH4_STAGE2,FCH4 after stage 2 (WPL / humidity correction),nmol m-2 s-1,CH4,Flux stage
-216,FN2O_STAGE2,FN2O after stage 2 (WPL / humidity correction),nmol m-2 s-1,N2O,Flux stage
-216,FCOS_STAGE2,FCOS after stage 2 (WPL / humidity correction),nmol m-2 s-1,COS,Flux stage
-217,T_CELL,cell temperature of the closed path IRGA (ambient air temperature for open path),degC,"Site, instruments",Analyser cell
+213,FC_STAGE2,FC after stage 2 (WPL / humidity correction),µmol CO2 m-2 s-1,CO2,Flux stage
+214,FH2O_STAGE2,FH2O after stage 2 (WPL / humidity correction),mmol H2O m-2 s-1,"H2O, LE, ET",Flux stage
+215,FCH4_STAGE2,FCH4 after stage 2 (WPL / humidity correction),nmol CH4 m-2 s-1,CH4,Flux stage
+216,FN2O_STAGE2,FN2O after stage 2 (WPL / humidity correction),nmol N2O m-2 s-1,N2O,Flux stage
+216,FCOS_STAGE2,FCOS after stage 2 (WPL / humidity correction),nmol COS m-2 s-1,COS,Flux stage
+217,T_CELL,cell temperature of the closed path IRGA (ambient air temperature for open path),°C,"Site, instruments",Analyser cell
 218,PA_CELL,cell pressure of the closed path IRGA (ambient pressure for open path),kPa,"Site, instruments",Analyser cell
 219,MV_AIR_CELL_CO2,"molar volume of air in the cell, CO2 analyser",m3 mol-1,"CO2; Site, instruments",Analyser cell
 220,MV_AIR_CELL_H2O,"molar volume of air in the cell, H2O analyser",m3 mol-1,"H2O, LE, ET; Site, instruments",Analyser cell
@@ -262,18 +262,18 @@ position,column,meaning,unit,quantity,kind
 230,H_BU_BOT,"Burba correction term, bottom (LI-7500 heating)",W m-2,"Heat, H, T_SONIC",Correction term
 231,H_BU_TOP,"Burba correction term, top",W m-2,"Heat, H, T_SONIC",Correction term
 232,H_BU_SPAR,"Burba correction term, spar",W m-2,"Heat, H, T_SONIC",Correction term
-233,SPEC_CORR_LI7700_A,LI-7700 spectroscopic correction multiplier A,unitless,CH4,Correction term
-234,SPEC_CORR_LI7700_B,LI-7700 spectroscopic correction multiplier B,unitless,CH4,Correction term
-235,SPEC_CORR_LI7700_C,LI-7700 spectroscopic correction multiplier C,unitless,CH4,Correction term
-236,TAU_SCF,spectral correction factor of TAU,unitless,"Wind, momentum",Correction term
-237,H_SCF,spectral correction factor of H,unitless,"Heat, H, T_SONIC",Correction term
-238,LE_SCF,spectral correction factor of LE,unitless,"H2O, LE, ET",Correction term
-239,ET_SCF,spectral correction factor of ET,unitless,"H2O, LE, ET",Correction term
-240,FC_SCF,spectral correction factor of FC,unitless,CO2,Correction term
-241,FH2O_SCF,spectral correction factor of FH2O,unitless,"H2O, LE, ET",Correction term
-242,FCH4_SCF,spectral correction factor of FCH4,unitless,CH4,Correction term
-243,FN2O_SCF,spectral correction factor of FN2O,unitless,N2O,Correction term
-243,FCOS_SCF,spectral correction factor of FCOS,unitless,COS,Correction term
+233,SPEC_CORR_LI7700_A,LI-7700 spectroscopic correction multiplier A,dimensionless,CH4,Correction term
+234,SPEC_CORR_LI7700_B,LI-7700 spectroscopic correction multiplier B,dimensionless,CH4,Correction term
+235,SPEC_CORR_LI7700_C,LI-7700 spectroscopic correction multiplier C,dimensionless,CH4,Correction term
+236,TAU_SCF,spectral correction factor of TAU,dimensionless,"Wind, momentum",Correction term
+237,H_SCF,spectral correction factor of H,dimensionless,"Heat, H, T_SONIC",Correction term
+238,LE_SCF,spectral correction factor of LE,dimensionless,"H2O, LE, ET",Correction term
+239,ET_SCF,spectral correction factor of ET,dimensionless,"H2O, LE, ET",Correction term
+240,FC_SCF,spectral correction factor of FC,dimensionless,CO2,Correction term
+241,FH2O_SCF,spectral correction factor of FH2O,dimensionless,"H2O, LE, ET",Correction term
+242,FCH4_SCF,spectral correction factor of FCH4,dimensionless,CH4,Correction term
+243,FN2O_SCF,spectral correction factor of FN2O,dimensionless,N2O,Correction term
+243,FCOS_SCF,spectral correction factor of FCOS,dimensionless,COS,Correction term
 244,W_T_SONIC_COV_IBROM,covariance w T_SONIC of the spectral subset (Ibrom 2007),K m s-1,"Heat, H, T_SONIC",Correction term
 245,W_T_SONIC_COV_IBROM_N1626,w T_SONIC covariance degraded with cutoff 1.626 Hz (Ibrom 2007),K m s-1,"Heat, H, T_SONIC",Correction term
 246,W_T_SONIC_COV_IBROM_N0614,w T_SONIC covariance degraded with cutoff 0.614 Hz (Ibrom 2007),K m s-1,"Heat, H, T_SONIC",Correction term
@@ -319,15 +319,15 @@ position,column,meaning,unit,quantity,kind
 283,CH4_ABSLIM_NREX,CH4 values outside the absolute limits (0 when that filter is on),count,CH4,Record count
 284,N2O_ABSLIM_NREX,N2O values outside the absolute limits (0 when that filter is on),count,N2O,Record count
 284,COS_ABSLIM_NREX,COS values outside the absolute limits (0 when that filter is on),count,COS,Record count
-285,U_VM97_TEST,"Vickers and Mahrt 1997 tests of U: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
-286,V_VM97_TEST,"Vickers and Mahrt 1997 tests of V: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
-287,W_VM97_TEST,"Vickers and Mahrt 1997 tests of W: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
-288,T_SONIC_VM97_TEST,"Vickers and Mahrt 1997 tests of T_SONIC: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Heat, H, T_SONIC",Quality test
-289,CO2_VM97_TEST,"Vickers and Mahrt 1997 tests of CO2: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,CO2,Quality test
-290,H2O_VM97_TEST,"Vickers and Mahrt 1997 tests of H2O: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"H2O, LE, ET",Quality test
-291,CH4_VM97_TEST,"Vickers and Mahrt 1997 tests of CH4: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,CH4,Quality test
-292,N2O_VM97_TEST,"Vickers and Mahrt 1997 tests of N2O: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,N2O,Quality test
-292,COS_VM97_TEST,"Vickers and Mahrt 1997 tests of COS: 8 + 8 digits (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,COS,Quality test
+285,U_VM97_TEST,"Vickers and Mahrt 1997 tests of U: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
+286,V_VM97_TEST,"Vickers and Mahrt 1997 tests of V: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
+287,W_VM97_TEST,"Vickers and Mahrt 1997 tests of W: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Wind, momentum",Quality test
+288,T_SONIC_VM97_TEST,"Vickers and Mahrt 1997 tests of T_SONIC: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"Heat, H, T_SONIC",Quality test
+289,CO2_VM97_TEST,"Vickers and Mahrt 1997 tests of CO2: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,CO2,Quality test
+290,H2O_VM97_TEST,"Vickers and Mahrt 1997 tests of H2O: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,"H2O, LE, ET",Quality test
+291,CH4_VM97_TEST,"Vickers and Mahrt 1997 tests of CH4: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,CH4,Quality test
+292,N2O_VM97_TEST,"Vickers and Mahrt 1997 tests of N2O: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,N2O,Quality test
+292,COS_VM97_TEST,"Vickers and Mahrt 1997 tests of COS: 8, then one digit per test (spikes, resolution, dropouts, abs. limits, skew/kurt hard, soft, discontinuities hard, soft), 0 pass, 1 flag, 9 not tested",code,COS,Quality test
 293,VM97_TLAG_HF,"time lag test (Vickers and Mahrt 1997), hard flags: 8 + one digit per gas CO2 H2O CH4 4th gas",code,"CO2; H2O, LE, ET; CH4; N2O; COS",Quality test
 294,VM97_TLAG_SF,"time lag test, soft flags, code as VM97_TLAG_HF",code,"CO2; H2O, LE, ET; CH4; N2O; COS",Quality test
 295,VM97_AOA_HF,"angle of attack test, hard flag: 80 pass, 81 flag, 89 not tested",code,"Wind, momentum",Quality test
@@ -341,15 +341,15 @@ position,column,meaning,unit,quantity,kind
 303,CH4_LGD,longest gap in CH4 (EddyPro 7.0.7 on),s,CH4,Quality test
 304,N2O_LGD,longest gap in N2O (EddyPro 7.0.7 on),s,N2O,Quality test
 304,COS_LGD,longest gap in COS (EddyPro 7.0.7 on),s,COS,Quality test
-305,U_KID,kurtosis of the differenced U (Vitale),unitless,"Wind, momentum",Quality test
-306,V_KID,kurtosis of the differenced V (Vitale),unitless,"Wind, momentum",Quality test
-307,W_KID,kurtosis of the differenced W (Vitale),unitless,"Wind, momentum",Quality test
-308,T_SONIC_KID,kurtosis of the differenced T_SONIC (Vitale),unitless,"Heat, H, T_SONIC",Quality test
-309,CO2_KID,kurtosis of the differenced CO2 (Vitale),unitless,CO2,Quality test
-310,H2O_KID,kurtosis of the differenced H2O (Vitale),unitless,"H2O, LE, ET",Quality test
-311,CH4_KID,kurtosis of the differenced CH4 (Vitale),unitless,CH4,Quality test
-312,N2O_KID,kurtosis of the differenced N2O (Vitale),unitless,N2O,Quality test
-312,COS_KID,kurtosis of the differenced COS (Vitale),unitless,COS,Quality test
+305,U_KID,kurtosis of the differenced U (Vitale),dimensionless,"Wind, momentum",Quality test
+306,V_KID,kurtosis of the differenced V (Vitale),dimensionless,"Wind, momentum",Quality test
+307,W_KID,kurtosis of the differenced W (Vitale),dimensionless,"Wind, momentum",Quality test
+308,T_SONIC_KID,kurtosis of the differenced T_SONIC (Vitale),dimensionless,"Heat, H, T_SONIC",Quality test
+309,CO2_KID,kurtosis of the differenced CO2 (Vitale),dimensionless,CO2,Quality test
+310,H2O_KID,kurtosis of the differenced H2O (Vitale),dimensionless,"H2O, LE, ET",Quality test
+311,CH4_KID,kurtosis of the differenced CH4 (Vitale),dimensionless,CH4,Quality test
+312,N2O_KID,kurtosis of the differenced N2O (Vitale),dimensionless,N2O,Quality test
+312,COS_KID,kurtosis of the differenced COS (Vitale),dimensionless,COS,Quality test
 313,U_ZCD,number of repeated U values (difference < 1e-6),count,"Wind, momentum",Record count
 314,V_ZCD,number of repeated V values (difference < 1e-6),count,"Wind, momentum",Record count
 315,W_ZCD,number of repeated W values (difference < 1e-6),count,"Wind, momentum",Record count
@@ -359,22 +359,22 @@ position,column,meaning,unit,quantity,kind
 319,CH4_ZCD,number of repeated CH4 values (difference < 1e-6),count,CH4,Record count
 320,N2O_ZCD,number of repeated N2O values (difference < 1e-6),count,N2O,Record count
 320,COS_ZCD,number of repeated COS values (difference < 1e-6),count,COS,Record count
-321,TAU_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,"Wind, momentum",Quality test
-322,H_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,"Heat, H, T_SONIC",Quality test
-323,LE_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,"H2O, LE, ET",Quality test
-324,ET_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,"H2O, LE, ET",Quality test
-325,FC_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,CO2,Quality test
-326,FH2O_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,"H2O, LE, ET",Quality test
-327,FCH4_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,CH4,Quality test
-328,FN2O_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,N2O,Quality test
-328,FCOS_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",unitless,COS,Quality test
-329,TAU_NSR,non-stationarity ratio of TAU (Mahrt 1998),unitless,"Wind, momentum",Quality test
-330,H_NSR,non-stationarity ratio of H (Mahrt 1998),unitless,"Heat, H, T_SONIC",Quality test
-331,FC_NSR,non-stationarity ratio of FC (Mahrt 1998),unitless,CO2,Quality test
-332,FH2O_NSR,non-stationarity ratio of FH2O (Mahrt 1998),unitless,"H2O, LE, ET",Quality test
-333,FCH4_NSR,non-stationarity ratio of FCH4 (Mahrt 1998),unitless,CH4,Quality test
-334,FN2O_NSR,non-stationarity ratio of FN2O (Mahrt 1998),unitless,N2O,Quality test
-334,FCOS_NSR,non-stationarity ratio of FCOS (Mahrt 1998),unitless,COS,Quality test
+321,TAU_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,"Wind, momentum",Quality test
+322,H_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,"Heat, H, T_SONIC",Quality test
+323,LE_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,"H2O, LE, ET",Quality test
+324,ET_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,"H2O, LE, ET",Quality test
+325,FC_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,CO2,Quality test
+326,FH2O_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,"H2O, LE, ET",Quality test
+327,FCH4_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,CH4,Quality test
+328,FN2O_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,N2O,Quality test
+328,FCOS_CORRDIFF,"difference of the correlation with and without repeated values (EddyPro uses u, not w)",dimensionless,COS,Quality test
+329,TAU_NSR,non-stationarity ratio of TAU (Mahrt 1998),dimensionless,"Wind, momentum",Quality test
+330,H_NSR,non-stationarity ratio of H (Mahrt 1998),dimensionless,"Heat, H, T_SONIC",Quality test
+331,FC_NSR,non-stationarity ratio of FC (Mahrt 1998),dimensionless,CO2,Quality test
+332,FH2O_NSR,non-stationarity ratio of FH2O (Mahrt 1998),dimensionless,"H2O, LE, ET",Quality test
+333,FCH4_NSR,non-stationarity ratio of FCH4 (Mahrt 1998),dimensionless,CH4,Quality test
+334,FN2O_NSR,non-stationarity ratio of FN2O (Mahrt 1998),dimensionless,N2O,Quality test
+334,FCOS_NSR,non-stationarity ratio of FCOS (Mahrt 1998),dimensionless,COS,Quality test
 335,TAU_SS,steady state test of TAU: deviation of the sub-period covariances,%,"Wind, momentum",Quality test
 336,H_SS,steady state test of H: deviation of the sub-period covariances,%,"Heat, H, T_SONIC",Quality test
 337,FC_SS,steady state test of FC: deviation of the sub-period covariances,%,CO2,Quality test
@@ -395,15 +395,15 @@ position,column,meaning,unit,quantity,kind
 350,U_ITC_TEST,ITC test class 1-9 of U,code,"Wind, momentum",Quality test
 351,W_ITC_TEST,ITC test class 1-9 of W,code,"Wind, momentum",Quality test
 352,T_SONIC_ITC_TEST,ITC test class 1-9 of T_SONIC,code,"Heat, H, T_SONIC",Quality test
-353,TAU_SSITC_TEST,"combined quality flag of TAU (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"Wind, momentum",Quality test
-354,H_SSITC_TEST,"combined quality flag of H (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"Heat, H, T_SONIC",Quality test
-355,LE_SSITC_TEST,"combined quality flag of LE (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality test
-356,ET_SSITC_TEST,"combined quality flag of ET (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality test
-357,FC_SSITC_TEST,"combined quality flag of FC (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,CO2,Quality test
-358,FH2O_SSITC_TEST,"combined quality flag of FH2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality test
-359,FCH4_SSITC_TEST,"combined quality flag of FCH4 (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,CH4,Quality test
-360,FN2O_SSITC_TEST,"combined quality flag of FN2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,N2O,Quality test
-360,FCOS_SSITC_TEST,"combined quality flag of FCOS (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,COS,Quality test
+353,TAU_SSITC_TEST,"combined quality flag of TAU (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"Wind, momentum",Quality flag
+354,H_SSITC_TEST,"combined quality flag of H (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"Heat, H, T_SONIC",Quality flag
+355,LE_SSITC_TEST,"combined quality flag of LE (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality flag
+356,ET_SSITC_TEST,"combined quality flag of ET (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality flag
+357,FC_SSITC_TEST,"combined quality flag of FC (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,CO2,Quality flag
+358,FH2O_SSITC_TEST,"combined quality flag of FH2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,"H2O, LE, ET",Quality flag
+359,FCH4_SSITC_TEST,"combined quality flag of FCH4 (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,CH4,Quality flag
+360,FN2O_SSITC_TEST,"combined quality flag of FN2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,N2O,Quality flag
+360,FCOS_SSITC_TEST,"combined quality flag of FCOS (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro)",code,COS,Quality flag
 361,INST_LI7200_HEAD_DETECT,LI-7200 diagnostics: number of records with HEAD_DETECT not OK,count,"Site, instruments",Instrument diagnostic
 362,INST_LI7200_T_OUT,LI-7200 diagnostics: number of records with T_OUT not OK,count,"Site, instruments",Instrument diagnostic
 363,INST_LI7200_T_IN,LI-7200 diagnostics: number of records with T_IN not OK,count,"Site, instruments",Instrument diagnostic
@@ -439,9 +439,9 @@ position,column,meaning,unit,quantity,kind
 393,WBOOST_APPLIED,"Gill w-boost correction applied: 1 yes, 0 no",code,"Wind, momentum; Processing settings",Setting
 394,AOA_METHOD,"angle of attack correction: -1 automatic, 0 none, 1 Nakai06, 2 Nakai12",code,"Wind, momentum; Processing settings",Setting
 395,AXES_ROTATION_METHOD,"tilt correction: 0 none, 1 double, 2 triple, 3 planar fit, 4 planar fit without bias",code,"Wind, momentum; Processing settings",Setting
-396,ROT_YAW,first rotation angle,deg,"Wind, momentum; Processing settings",Setting
-397,ROT_PITCH,second rotation angle,deg,"Wind, momentum; Processing settings",Setting
-398,ROT_ROLL,third rotation angle (only triple rotation),deg,"Wind, momentum; Processing settings",Setting
+396,ROT_YAW,first rotation angle,°,"Wind, momentum; Processing settings",Setting
+397,ROT_PITCH,second rotation angle,°,"Wind, momentum; Processing settings",Setting
+398,ROT_ROLL,third rotation angle (only triple rotation),°,"Wind, momentum; Processing settings",Setting
 399,DETRENDING_METHOD,"detrending: 0 block average, 1 linear, 2 running mean, 3 exponentially weighted",code,Processing settings,Setting
 400,DENTRENDING_TIME_CONSTANT,time constant of the detrending (EddyPro spelling),s,Processing settings,Setting
 401,TIMELAG_DETECTION_METHOD,"time lag: 0 none, 1 constant, 2 maxcov&default, 3 maxcov, 4 automatic optimisation",code,Processing settings,Setting
@@ -452,8 +452,8 @@ position,column,meaning,unit,quantity,kind
 406,LOGGER_SWVER_MAJOR,"software version of the CO2 analyser (not the logger), major",count,"Site, instruments","Site, instrument"
 407,LOGGER_SWVER_MINOR,"software version of the CO2 analyser, minor",count,"Site, instruments","Site, instrument"
 408,LOGGER_SWVER_REVISION,"software version of the CO2 analyser, revision",count,"Site, instruments","Site, instrument"
-409,BADM_LOCATION_LAT,site latitude,deg,"Site, instruments","Site, instrument"
-410,BADM_LOCATION_LONG,site longitude,deg,"Site, instruments","Site, instrument"
+409,BADM_LOCATION_LAT,site latitude,°,"Site, instruments","Site, instrument"
+410,BADM_LOCATION_LONG,site longitude,°,"Site, instruments","Site, instrument"
 411,BADM_LOCATION_ELEV,site altitude,m,"Site, instruments","Site, instrument"
 412,BADM_HEIGHTC,canopy height,m,"Site, instruments","Site, instrument"
 413,DISPLACEMENT_HEIGHT,displacement height,m,"Stability, footprint","Site, instrument"
@@ -466,7 +466,7 @@ position,column,meaning,unit,quantity,kind
 420,BADM_INST_HEIGHT_SA,sonic height,m,"Site, instruments","Site, instrument"
 421,BADM_INST_SA_WIND_FORMAT,"sonic wind format (uvw, polar_w, axis)",text,"Site, instruments","Site, instrument"
 422,BADM_INST_SA_GILL_ALIGN,"Gill alignment (axis, spar)",text,"Site, instruments","Site, instrument"
-423,BADM_SA_OFFSET_NORTH,sonic north offset (adjusted by EddyPro for some models),deg,"Site, instruments","Site, instrument"
+423,BADM_SA_OFFSET_NORTH,sonic north offset (adjusted by EddyPro for some models),°,"Site, instruments","Site, instrument"
 424,HPATH_SA,sonic horizontal path length,cm,"Site, instruments","Site, instrument"
 425,VPATH_SA,sonic vertical path length,cm,"Site, instruments","Site, instrument"
 426,RESPONSE_TIME_SA,sonic response time,s,"Site, instruments","Site, instrument"
@@ -530,12 +530,12 @@ position,column,meaning,unit,quantity,kind
 473,NUM_CUSTOM_VARS,number of custom variables,count,Custom,Custom
 ,CUSTOM_<label>_MEAN,"mean of a custom raw column of the project (label, meaning and unit depend on the site)",site specific,Custom,Custom
 ,NUM_BIOMET_VARS,number of biomet variables,count,Biomet,Biomet
-,TA_1_1_1,biomet TA (FLUXNET units when fluxnet_standardize_biomet is on),degC,Biomet,Biomet
+,TA_1_1_1,biomet TA (FLUXNET units when fluxnet_standardize_biomet is on),°C,Biomet,Biomet
 ,PA_1_1_1,biomet PA (FLUXNET units when fluxnet_standardize_biomet is on),kPa,Biomet,Biomet
 ,RH_1_1_1,biomet RH (FLUXNET units when fluxnet_standardize_biomet is on),%,Biomet,Biomet
 ,SW_IN_1_1_1,biomet SW_IN (FLUXNET units when fluxnet_standardize_biomet is on),W m-2,Biomet,Biomet
 ,SW_OUT_1_1_1,biomet SW_OUT (FLUXNET units when fluxnet_standardize_biomet is on),W m-2,Biomet,Biomet
 ,LW_IN_1_1_1,biomet LW_IN (FLUXNET units when fluxnet_standardize_biomet is on),W m-2,Biomet,Biomet
 ,LW_OUT_1_1_1,biomet LW_OUT (FLUXNET units when fluxnet_standardize_biomet is on),W m-2,Biomet,Biomet
-,PPFD_IN_1_1_1,biomet PPFD_IN (FLUXNET units when fluxnet_standardize_biomet is on),µmol m-2 s-1,Biomet,Biomet
+,PPFD_IN_1_1_1,biomet PPFD_IN (FLUXNET units when fluxnet_standardize_biomet is on),µmol photon m-2 s-1,Biomet,Biomet
 ,P_1_1_1,biomet P (FLUXNET units when fluxnet_standardize_biomet is on),mm,Biomet,Biomet

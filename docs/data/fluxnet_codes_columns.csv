@@ -1,80 +1,80 @@
 column,meaning,unit,quantity,kind
 ALB,Albedo,%,"Air, radiation","Meteo, air"
-APAR,Absorbed PAR (400-700 nm),µmolPhoton m-2 s-1,Vegetation,Vegetation
-CH4,Methane concentration,ppb (nmolCH4 mol-1),CH4,Concentration
-CO2,CO2 concentration,ppm (µmolCO2 mol-1),CO2,Concentration
+APAR,Absorbed PAR (400-700 nm),µmol photon m-2 s-1,Vegetation,Vegetation
+CH4,Methane concentration,nmol CH4 mol-1 (ppb),CH4,Concentration
+CO2,CO2 concentration,µmol CO2 mol-1 (ppm),CO2,Concentration
 CO2C13,"Stable isotopic composition of CO2 - C13 (i.e., d13C of CO2)",‰,CO2,Concentration
 DBH,Diameter at breast height (1.3m) from dendrometer,cm,Vegetation,Vegetation
 D_SNOW,Snow depth,cm,"Air, radiation","Meteo, air"
-EVI,Enhanced Vegetation Index,nondimensional,Vegetation,Vegetation
-FC,CO2 flux,µmolCO2 m-2 s-1,CO2,Flux
-FCH4,Methane (CH4) flux,nmolCH4 m-2 s-1,CH4,Flux
-FCH4_CMB,Methane flux measured using chambers,nmolCH4 m-2 s-1,CH4,Chamber flux
-FCH4_PI,Methane (CH4) flux (PI processed version),nmolCH4 m-2 s-1,CH4,Flux
-FC_CMB,NEE measured using transparent chambers,µmolCO2 m-2 s-1,CO2,Chamber flux
-FC_SSITC_TEST,Quality check - CO2 flux,nondimensional,CO2,Quality test
+EVI,Enhanced Vegetation Index,dimensionless,Vegetation,Vegetation
+FC,CO2 flux,µmol CO2 m-2 s-1,CO2,Flux
+FCH4,Methane (CH4) flux,nmol CH4 m-2 s-1,CH4,Flux
+FCH4_CMB,Methane flux measured using chambers,nmol CH4 m-2 s-1,CH4,Chamber flux
+FCH4_PI,Methane (CH4) flux (PI processed version),nmol CH4 m-2 s-1,CH4,Flux
+FC_CMB,NEE measured using transparent chambers,µmol CO2 m-2 s-1,CO2,Chamber flux
+FC_SSITC_TEST,"Quality check - CO2 flux: 0 high quality, 1 good, 2 not to be used (Mauder and Foken 2004)",code,CO2,Quality flag
 FETCH_70,Fetch at which footprint cumulated probability is 70%,m,"Stability, footprint",Footprint
 FETCH_80,Fetch at which footprint cumulated probability is 80%,m,"Stability, footprint",Footprint
 FETCH_90,Fetch at which footprint cumulated probability is 90%,m,"Stability, footprint",Footprint
-FETCH_FILTER,"Footprint quality check: 0 if Fetch70 is outside the fetch or however to be discarded due to footprint issues, 1 if the data are ok",nondimensional,"Stability, footprint",Quality test
+FETCH_FILTER,"Footprint quality check: 0 if Fetch70 is outside the fetch or however to be discarded due to footprint issues, 1 if the data are ok",code,"Stability, footprint",Quality test
 FETCH_MAX,Fetch at which footprint cumulated probability is maximum,m,"Stability, footprint",Footprint
-FH2O,Water vapor (H2O) turbulent flux (no storage correction),mmolH2O m-2 s-1,"H2O, LE, ET",Flux
-FN2O,Nitrous oxide (N2O) flux,nmolN2O m-2 s-1,N2O,Flux
-FN2O_CMB,N2O flux measured using chambers,nmolN2O m-2 s-1,N2O,Chamber flux
-FNO,NO flux,nmolNO m-2 s-1,Other gases,Flux
-FNO2,NO2 flux,nmolNO2 m-2 s-1,Other gases,Flux
-FNO2_CMB,NO2 flux measured using chambers,nmolNO2 m-2 s-1,Other gases,Chamber flux
-FNO_CMB,NO flux measured using chambers,nmolNO m-2 s-1,Other gases,Chamber flux
-FO3,O3 flux,nmolO3 m-2 s-1,Other gases,Flux
-FO3_SSITC_TEST,Quality check - Ozone flux,nondimensional,Other gases,Quality test
+FH2O,Water vapor (H2O) turbulent flux (no storage correction),mmol H2O m-2 s-1,"H2O, LE, ET",Flux
+FN2O,Nitrous oxide (N2O) flux,nmol N2O m-2 s-1,N2O,Flux
+FN2O_CMB,N2O flux measured using chambers,nmol N2O m-2 s-1,N2O,Chamber flux
+FNO,NO flux,nmol NO m-2 s-1,Other gases,Flux
+FNO2,NO2 flux,nmol NO2 m-2 s-1,Other gases,Flux
+FNO2_CMB,NO2 flux measured using chambers,nmol NO2 m-2 s-1,Other gases,Chamber flux
+FNO_CMB,NO flux measured using chambers,nmol NO m-2 s-1,Other gases,Chamber flux
+FO3,O3 flux,nmol O3 m-2 s-1,Other gases,Flux
+FO3_SSITC_TEST,"Quality check - Ozone flux: 0 high quality, 1 good, 2 not to be used (Mauder and Foken 2004)",code,Other gases,Quality flag
 G,Soil heat flux,W m-2,Soil,Flux
-GPP,Gross primary production (product variable from the partitioning; not in the EFDC upload list),µmolCO2 m-2 s-1,CO2,Partitioned flux
-GPP_PI,Gross Primary Production (submitted by PI),µmolCO2 m-2 s-1,CO2,Partitioned flux
+GPP,Gross primary production (product variable from the partitioning; not in the EFDC upload list),µmol CO2 m-2 s-1,CO2,Partitioned flux
+GPP_PI,Gross Primary Production (submitted by PI),µmol CO2 m-2 s-1,CO2,Partitioned flux
 H,Sensible heat flux,W m-2,"Heat, H, T_SONIC",Flux
-H2O,Water (H2O) vapor mole fraction,ppt (mmolH2O mol-1),"H2O, LE, ET",Concentration
+H2O,Water (H2O) vapor mole fraction,mmol H2O mol-1 (ppt),"H2O, LE, ET",Concentration
 H_PI,Sensible Heat (PI processed version),W m-2,"Heat, H, T_SONIC",Flux
-H_SSITC_TEST,Quality check - sensible heat flux,nondimensional,"Heat, H, T_SONIC",Quality test
+H_SSITC_TEST,"Quality check - sensible heat flux: 0 high quality, 1 good, 2 not to be used (Mauder and Foken 2004)",code,"Heat, H, T_SONIC",Quality flag
 LE,Latent heat flux,W m-2,"H2O, LE, ET",Flux
 LEAF_WET,Leaf wetness,%,Vegetation,Vegetation
 LE_PI,Latent heat (PI processed version),W m-2,"H2O, LE, ET",Flux
-LE_SSITC_TEST,Quality check - latent heat flux,nondimensional,"H2O, LE, ET",Quality test
+LE_SSITC_TEST,"Quality check - latent heat flux: 0 high quality, 1 good, 2 not to be used (Mauder and Foken 2004)",code,"H2O, LE, ET",Quality flag
 LW_IN,Incoming Longwave radiation (in the range from 4 to 50 micron),W m-2,"Air, radiation","Meteo, air"
 LW_OUT,Outgoing Longwave radiation (in the range from 4 to 50 micron),W m-2,"Air, radiation","Meteo, air"
-MCRI,"Carotenoid Reflectance Index (Gitelson et al., 2002)",nondimensional,Vegetation,Vegetation
+MCRI,"Carotenoid Reflectance Index (Gitelson et al., 2002)",dimensionless,Vegetation,Vegetation
 MO_LENGTH,Monin-Obukhov length,m,"Stability, footprint",Turbulence
-MTCI,"Meris Terrestrial Chlorophyll Index (Dash and Curran, 2004)",nondimensional,Vegetation,Vegetation
-N2O,Nitrous oxide (N2O) mole fraction,nmolN2O mol-1,N2O,Concentration
-NDVI,Normalized Difference Vegetation Index,nondimensional,Vegetation,Vegetation
-NEE,Net ecosystem exchange of CO2: CO2 flux plus storage (product variable; not in the EFDC upload list),µmolCO2 m-2 s-1,CO2,Flux
-NEE_PI,Net Ecosystem Exchange (PI processed version),µmolCO2 m-2 s-1,CO2,Flux
+MTCI,"Meris Terrestrial Chlorophyll Index (Dash and Curran, 2004)",dimensionless,Vegetation,Vegetation
+N2O,Nitrous oxide (N2O) mole fraction,nmol N2O mol-1,N2O,Concentration
+NDVI,Normalized Difference Vegetation Index,dimensionless,Vegetation,Vegetation
+NEE,Net ecosystem exchange of CO2: CO2 flux plus storage (product variable; not in the EFDC upload list),µmol CO2 m-2 s-1,CO2,Flux
+NEE_PI,Net Ecosystem Exchange (PI processed version),µmol CO2 m-2 s-1,CO2,Flux
 NETRAD,Net radiation (including SW and LW components),W m-2,"Air, radiation","Meteo, air"
 NIRV,"Near Infrared Vegetation Index (Badgley et al., 2017)",W m-2 sr-1 nm-1,Vegetation,Vegetation
-NO,NO concentration,ppb (nmolNO mol-1),Other gases,Concentration
-NO2,NO2 concentration,ppb (nmolNO2 mol-1),Other gases,Concentration
-O3,O3 concentration,ppb (nmolO3 mol-1),Other gases,Concentration
+NO,NO concentration,nmol NO mol-1 (ppb),Other gases,Concentration
+NO2,NO2 concentration,nmol NO2 mol-1 (ppb),Other gases,Concentration
+O3,O3 concentration,nmol O3 mol-1 (ppb),Other gases,Concentration
 P,Precipitation,mm,"Air, radiation","Meteo, air"
 PA,Atmospheric pressure,kPa,"Air, radiation","Meteo, air"
 PBLH,Planetary boundary layer height,m,"Stability, footprint",Turbulence
-PPFD_BC_IN,Below canopy PPFD (400-700 nm),µmolPhoton m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_DIF,Diffuse PPFD (400-700 nm),µmolPhoton m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_DIR,"Photosynthetic photon flux density, direct incoming",µmolPhoton m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_IN,Photosynthetic Photon Flux Density (400-700 nm),µmolPhoton m-2 s-1,"Air, radiation","Meteo, air"
-PPFD_OUT,Reflected PPFD (400-700 nm),µmolPhoton m-2 s-1,"Air, radiation","Meteo, air"
-PRI,Photochemical reflectance index,nondimensional,Vegetation,Vegetation
+PPFD_BC_IN,Below canopy PPFD (400-700 nm),µmol photon m-2 s-1,"Air, radiation","Meteo, air"
+PPFD_DIF,Diffuse PPFD (400-700 nm),µmol photon m-2 s-1,"Air, radiation","Meteo, air"
+PPFD_DIR,"Photosynthetic photon flux density, direct incoming",µmol photon m-2 s-1,"Air, radiation","Meteo, air"
+PPFD_IN,Photosynthetic Photon Flux Density (400-700 nm),µmol photon m-2 s-1,"Air, radiation","Meteo, air"
+PPFD_OUT,Reflected PPFD (400-700 nm),µmol photon m-2 s-1,"Air, radiation","Meteo, air"
+PRI,Photochemical reflectance index,dimensionless,Vegetation,Vegetation
 P_RAIN,Rainfall,mm,"Air, radiation","Meteo, air"
 P_SNOW,Snowfall – snow precipitation,mm (or water),"Air, radiation","Meteo, air"
-RECO,Ecosystem respiration (product variable from the partitioning; not in the EFDC upload list),µmolCO2 m-2 s-1,CO2,Partitioned flux
-RECO_PI,Ecosystem Respiration (submitted by PI),µmolCO2 m-2 s-1,CO2,Partitioned flux
+RECO,Ecosystem respiration (product variable from the partitioning; not in the EFDC upload list),µmol CO2 m-2 s-1,CO2,Partitioned flux
+RECO_PI,Ecosystem Respiration (submitted by PI),µmol CO2 m-2 s-1,CO2,Partitioned flux
 REP,"Red Edge Position (Dash and Curran, 2004)",nm,Vegetation,Vegetation
 RH,Relative humidity,%,"Air, radiation; H2O, LE, ET","Meteo, air"
 RUNOFF,Runoff,mm,Soil,Soil
 R_UVA,UVA radiation,W m-2,"Air, radiation","Meteo, air"
 R_UVB,UVB radiation,W m-2,"Air, radiation","Meteo, air"
 SAP_DT,Difference of probes temperature for sapflow measurements,°C,Vegetation,Vegetation
-SAP_FLOW,Sapflow,mmolH2O m-2 s-1,Vegetation,Vegetation
+SAP_FLOW,Sapflow,mmol H2O m-2 s-1,Vegetation,Vegetation
 SB,Heat storage in biomass,W m-2,Vegetation,Storage
-SC,CO2 storage in air below flux measurement level,µmolCO2 m-2 s-1,CO2,Storage
-SCH4,Methane (CH4) storage flux,nmolCH4 m-2 s-1,CH4,Storage
+SC,CO2 storage in air below flux measurement level,µmol CO2 m-2 s-1,CO2,Storage
+SCH4,Methane (CH4) storage flux,nmol CH4 m-2 s-1,CH4,Storage
 SG,Heat storage in the soil above the soil heat fluxes measurement,W m-2,Soil,Storage
 SH,Heat storage in air below flux measurement level,W m-2,"Heat, H, T_SONIC",Storage
 SLE,Latent heat storage below flux measurement level,W m-2,"H2O, LE, ET",Storage
@@ -86,7 +86,7 @@ SPEC_PRI_TGT_IN,Incoming radiation at 529 nm,W m-2 nm-1,Vegetation,Vegetation
 SPEC_PRI_TGT_OUT,Outgoing radiation at 529 nm,W m-2 sr-1 nm-1,Vegetation,Vegetation
 SPEC_RED_IN,Incoming radiation (red band),W m-2 nm-1,Vegetation,Vegetation
 SPEC_RED_OUT,Outgoing radiation (red band),W m-2 sr-1 nm-1,Vegetation,Vegetation
-SR,Simple Ratio,nondimensional,Vegetation,Vegetation
+SR,Simple Ratio,dimensionless,Vegetation,Vegetation
 STEMFLOW,Stem flow,mm,Vegetation,Vegetation
 SWC,Soil water content,%,Soil,Soil
 SW_BC_IN,Below canopy incoming short wave radiation,W m-2,"Air, radiation","Meteo, air"
@@ -95,8 +95,8 @@ SW_IN,Incoming Shortwave radiation (in the range from 0.3 to 4.5 micron),W m-2,"
 SW_OUT,Outgoing Shortwave radiation (in the range from 0.3 to 4.5 micron),W m-2,"Air, radiation","Meteo, air"
 TA,Air temperature,°C,"Air, radiation","Meteo, air"
 TAU,Momentum flux,kg m-1 s-2,"Wind, momentum",Flux
-TAU_SSITC_TEST,Quality check - momentum flux,nondimensional,"Wind, momentum",Quality test
-TCARI,Transformed Chlorophyll Absorption in Reflectance Index,nondimensional,Vegetation,Vegetation
+TAU_SSITC_TEST,"Quality check - momentum flux: 0 high quality, 1 good, 2 not to be used (Mauder and Foken 2004)",code,"Wind, momentum",Quality flag
+TCARI,Transformed Chlorophyll Absorption in Reflectance Index,dimensionless,Vegetation,Vegetation
 THROUGHFALL,Throughfall,mm,Vegetation,Vegetation
 TS,Soil temperature,°C,Soil,Soil
 T_BOLE,Bole temperature,°C,Vegetation,Vegetation
@@ -109,10 +109,10 @@ U_SIGMA,Standard deviation of velocity fluctuations (towards main-wind direction
 VPD,Vapour pressure deficit (product variable; not in the EFDC upload list),hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
 VPD_PI,Vapour pressure deficit (PI processed version),hPa,"Air, radiation; H2O, LE, ET","Meteo, air"
 V_SIGMA,Standard deviation of lateral velocity fluctuations (cross main-wind direction after coordinates rotation),m s-1,"Wind, momentum",Turbulence
-WD,Wind direction,Decimal degrees,"Wind, momentum",Wind
-WD_SIGMA,"Standard deviation of wind direction (Yamartino, 1984)",decimal degree,"Wind, momentum",Wind
+WD,Wind direction,°,"Wind, momentum",Wind
+WD_SIGMA,"Standard deviation of wind direction (Yamartino, 1984)",°,"Wind, momentum",Wind
 WS,Wind speed,m s-1,"Wind, momentum",Wind
 WS_MAX,Maximum wind speed,m s-1,"Wind, momentum",Wind
 WTD,Water table depth,m,Soil,Soil
 W_SIGMA,Standard deviation of vertical velocity fluctuations,m s-1,"Wind, momentum",Turbulence
-ZL,Stability parameter,nondimensional,"Stability, footprint",Turbulence
+ZL,Stability parameter,dimensionless,"Stability, footprint",Turbulence

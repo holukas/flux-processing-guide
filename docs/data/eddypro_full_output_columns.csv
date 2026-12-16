@@ -1,0 +1,147 @@
+column,meaning,unit,quantity,kind
+filename,name of the raw (high frequency) file; FLUXNET file: FILENAME_HF,text,"Time, file, records","Time, file"
+date,date at the end of the averaging period; FLUXNET file: TIMESTAMP_END (in YYYYMMDDHHMM),yyyy-mm-dd,"Time, file, records","Time, file"
+time,time at the end of the averaging period; FLUXNET file: TIMESTAMP_END (in YYYYMMDDHHMM),HH:MM,"Time, file, records","Time, file"
+DOY,decimal day of year at the end of the averaging period; FLUXNET file: DOY_END,d,"Time, file, records","Time, file"
+daytime,"1 daytime, 0 nighttime; FLUXNET file: NIGHT, with 1 for nighttime",code,"Air, radiation","Meteo, air"
+file_records,records in the raw file; FLUXNET file: FILE_NR,count,"Time, file, records",Record count
+used_records,records used for the flux calculation,count,"Time, file, records",Record count
+Tau,"momentum flux, final; FLUXNET file: TAU",kg m-1 s-2,"Wind, momentum",Flux
+qc_Tau,"combined quality flag of TAU (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: TAU_SSITC_TEST",code,"Wind, momentum",Quality flag
+rand_err_Tau,random uncertainty of the level 0 TAU; FLUXNET file: TAU_RANDUNC_HF,kg m-1 s-2,"Wind, momentum",Uncertainty
+H,"sensible heat flux, final; FLUXNET file: H",W m-2,"Heat, H, T_SONIC",Flux
+qc_H,"combined quality flag of H (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: H_SSITC_TEST",code,"Heat, H, T_SONIC",Quality flag
+rand_err_H,random uncertainty of the level 0 H; FLUXNET file: H_RANDUNC_HF,W m-2,"Heat, H, T_SONIC",Uncertainty
+LE,"latent heat flux, final; FLUXNET file: LE",W m-2,"H2O, LE, ET",Flux
+qc_LE,"combined quality flag of LE (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: LE_SSITC_TEST",code,"H2O, LE, ET",Quality flag
+rand_err_LE,random uncertainty of the level 0 LE; FLUXNET file: LE_RANDUNC_HF,W m-2,"H2O, LE, ET",Uncertainty
+co2_flux,"CO2 flux, final; FLUXNET file: FC",µmol CO2 m-2 s-1,CO2,Flux
+qc_co2_flux,"combined quality flag of FC (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: FC_SSITC_TEST",code,CO2,Quality flag
+rand_err_co2_flux,random uncertainty of the level 0 FC; FLUXNET file: FC_RANDUNC_HF,µmol CO2 m-2 s-1,CO2,Uncertainty
+h2o_flux,"H2O flux, final; FLUXNET file: FH2O",mmol H2O m-2 s-1,"H2O, LE, ET",Flux
+qc_h2o_flux,"combined quality flag of FH2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: FH2O_SSITC_TEST",code,"H2O, LE, ET",Quality flag
+rand_err_h2o_flux,random uncertainty of the level 0 FH2O; FLUXNET file: FH2O_RANDUNC_HF,mmol H2O m-2 s-1,"H2O, LE, ET",Uncertainty
+ch4_flux,"CH4 flux, final; FLUXNET file: FCH4 (in nmol CH4 m-2 s-1)",µmol CH4 m-2 s-1,CH4,Flux
+qc_ch4_flux,"combined quality flag of FCH4 (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: FCH4_SSITC_TEST",code,CH4,Quality flag
+rand_err_ch4_flux,random uncertainty of the level 0 FCH4; FLUXNET file: FCH4_RANDUNC_HF (in nmol CH4 m-2 s-1),µmol CH4 m-2 s-1,CH4,Uncertainty
+n2o_flux,"N2O flux, final; FLUXNET file: FN2O (in nmol N2O m-2 s-1)",µmol N2O m-2 s-1,N2O,Flux
+qc_n2o_flux,"combined quality flag of FN2O (0/1/2 after Mauder and Foken 2004, or 1-9 after Foken 2003, depending on the flagging system set in EddyPro); FLUXNET file: FN2O_SSITC_TEST",code,N2O,Quality flag
+rand_err_n2o_flux,random uncertainty of the level 0 FN2O; FLUXNET file: FN2O_RANDUNC_HF (in nmol N2O m-2 s-1),µmol N2O m-2 s-1,N2O,Uncertainty
+H_strg,"storage of H, from the change of the air temperature at the instrument height (one point); FLUXNET file: SH_SINGLE",W m-2,"Heat, H, T_SONIC",Storage
+LE_strg,"storage of LE, from the change of the H2O concentration at the instrument height (one point); FLUXNET file: SLE_SINGLE",W m-2,"H2O, LE, ET",Storage
+co2_strg,"storage of FC, from the change of the CO2 concentration at the instrument height (one point); FLUXNET file: SC_SINGLE",µmol CO2 m-2 s-1,CO2,Storage
+h2o_strg,"storage of FH2O, from the change of the H2O concentration at the instrument height (one point); FLUXNET file: SH2O_SINGLE",mmol H2O m-2 s-1,"H2O, LE, ET",Storage
+ch4_strg,"storage of FCH4, from the change of the CH4 concentration at the instrument height (one point); FLUXNET file: SCH4_SINGLE (in nmol CH4 m-2 s-1)",µmol CH4 m-2 s-1,CH4,Storage
+n2o_strg,"storage of FN2O, from the change of the N2O concentration at the instrument height (one point); FLUXNET file: SN2O_SINGLE (in nmol N2O m-2 s-1)",µmol N2O m-2 s-1,N2O,Storage
+co2_v-adv,vertical advection term of FC; FLUXNET file: FC_VADV,µmol CO2 m-2 s-1,CO2,Correction term
+h2o_v-adv,vertical advection term of FH2O; FLUXNET file: FH2O_VADV,mmol H2O m-2 s-1,"H2O, LE, ET",Correction term
+ch4_v-adv,vertical advection term of FCH4; FLUXNET file: FCH4_VADV (in nmol CH4 m-2 s-1),µmol CH4 m-2 s-1,CH4,Correction term
+n2o_v-adv,vertical advection term of FN2O; FLUXNET file: FN2O_VADV (in nmol N2O m-2 s-1),µmol N2O m-2 s-1,N2O,Correction term
+co2_molar_density,mean CO2 molar density; FLUXNET file: CO2_MOLAR_DENSITY,mmol CO2 m-3,CO2,Concentration
+co2_mole_fraction,mean CO2 mole fraction (wet air); FLUXNET file: CO2 (in µmol CO2 mol-1),µmol CO2 mol-1 (wet air),CO2,Concentration
+co2_mixing_ratio,mean CO2 mixing ratio (dry air); FLUXNET file: CO2_MIXING_RATIO (in µmol CO2 mol-1),µmol CO2 mol-1 (dry air),CO2,Concentration
+co2_time_lag,CO2 time lag: used; FLUXNET file: CO2_TLAG_USED,s,CO2,Time lag
+co2_def_timelag,CO2 time lag: 1 the default time lag was used (the detection failed),code,CO2,Time lag
+h2o_molar_density,mean H2O molar density; FLUXNET file: H2O_MOLAR_DENSITY,mmol H2O m-3,"H2O, LE, ET",Concentration
+h2o_mole_fraction,mean H2O mole fraction (wet air); FLUXNET file: H2O (in mmol H2O mol-1),mmol H2O mol-1 (wet air),"H2O, LE, ET",Concentration
+h2o_mixing_ratio,mean H2O mixing ratio (dry air); FLUXNET file: H2O_MIXING_RATIO (in mmol H2O mol-1),mmol H2O mol-1 (dry air),"H2O, LE, ET",Concentration
+h2o_time_lag,H2O time lag: used; FLUXNET file: H2O_TLAG_USED,s,"H2O, LE, ET",Time lag
+h2o_def_timelag,H2O time lag: 1 the default time lag was used (the detection failed),code,H2O,Time lag
+ch4_molar_density,mean CH4 molar density; FLUXNET file: CH4_MOLAR_DENSITY,mmol CH4 m-3,CH4,Concentration
+ch4_mole_fraction,mean CH4 mole fraction (wet air); FLUXNET file: CH4 (in nmol CH4 mol-1),µmol CH4 mol-1 (wet air),CH4,Concentration
+ch4_mixing_ratio,mean CH4 mixing ratio (dry air); FLUXNET file: CH4_MIXING_RATIO (in nmol CH4 mol-1),µmol CH4 mol-1 (dry air),CH4,Concentration
+ch4_time_lag,CH4 time lag: used; FLUXNET file: CH4_TLAG_USED,s,CH4,Time lag
+ch4_def_timelag,CH4 time lag: 1 the default time lag was used (the detection failed),code,CH4,Time lag
+n2o_molar_density,mean N2O molar density; FLUXNET file: N2O_MOLAR_DENSITY,mmol N2O m-3,N2O,Concentration
+n2o_mole_fraction,mean N2O mole fraction (wet air); FLUXNET file: N2O (in nmol N2O mol-1),µmol N2O mol-1 (wet air),N2O,Concentration
+n2o_mixing_ratio,mean N2O mixing ratio (dry air); FLUXNET file: N2O_MIXING_RATIO (in nmol N2O mol-1),µmol N2O mol-1 (dry air),N2O,Concentration
+n2o_time_lag,N2O time lag: used; FLUXNET file: N2O_TLAG_USED,s,N2O,Time lag
+n2o_def_timelag,N2O time lag: 1 the default time lag was used (the detection failed),code,N2O,Time lag
+sonic_temperature,mean sonic temperature; FLUXNET file: T_SONIC (in °C),K,"Heat, H, T_SONIC","Meteo, air"
+air_temperature,"air temperature used by EddyPro (biomet, else fast air_t, else from T_SONIC); FLUXNET file: TA_EP (in °C)",K,"Air, radiation","Meteo, air"
+air_pressure,"air pressure used by EddyPro (biomet, else fast air_p, else from the altitude: constant); FLUXNET file: PA_EP (in kPa)",Pa,"Air, radiation","Meteo, air"
+air_density,density of moist air; FLUXNET file: AIR_DENSITY,kg m-3,"Air, radiation","Meteo, air"
+air_heat_capacity,specific heat of moist air at constant pressure (EddyPro 7.0.7 on); FLUXNET file: AIR_CP,J kg-1 K-1,"Air, radiation","Meteo, air"
+air_molar_volume,molar volume of air; FLUXNET file: AIR_MV,m3 mol-1,"Air, radiation","Meteo, air"
+ET,"evapotranspiration, final; FLUXNET file: ET",mm h-1,"H2O, LE, ET",Flux
+water_vapor_density,water vapour density; FLUXNET file: VAPOR_DENSITY,kg m-3,"H2O, LE, ET; Air, radiation","Meteo, air"
+e,water vapour partial pressure; FLUXNET file: VAPOR_PARTIAL_PRESSURE (in hPa),Pa,"H2O, LE, ET; Air, radiation","Meteo, air"
+es,saturation vapour pressure; FLUXNET file: VAPOR_PARTIAL_PRESSURE_SAT (in hPa),Pa,"H2O, LE, ET; Air, radiation","Meteo, air"
+specific_humidity,specific humidity; FLUXNET file: SPECIFIC_HUMIDITY,kg kg-1,"H2O, LE, ET; Air, radiation","Meteo, air"
+RH,"relative humidity used by EddyPro (biomet, else from H2O); FLUXNET file: RH_EP",%,"H2O, LE, ET; Air, radiation","Meteo, air"
+VPD,vapour pressure deficit; FLUXNET file: VPD_EP (in hPa),Pa,"H2O, LE, ET; Air, radiation","Meteo, air"
+Tdew,dew point temperature; FLUXNET file: TDEW (in °C),K,"H2O, LE, ET; Air, radiation","Meteo, air"
+u_unrot,mean u before the tilt correction; FLUXNET file: U_UNROT,m s-1,"Wind, momentum",Wind
+v_unrot,mean v before the tilt correction; FLUXNET file: V_UNROT,m s-1,"Wind, momentum",Wind
+w_unrot,mean w before the tilt correction; FLUXNET file: W_UNROT,m s-1,"Wind, momentum",Wind
+u_rot,mean u after the tilt correction; FLUXNET file: U,m s-1,"Wind, momentum",Wind
+v_rot,mean v after the tilt correction (approximately 0); FLUXNET file: V,m s-1,"Wind, momentum",Wind
+w_rot,mean w after the tilt correction (approximately 0); FLUXNET file: W,m s-1,"Wind, momentum",Wind
+wind_speed,mean wind speed; FLUXNET file: WS,m s-1,"Wind, momentum",Wind
+max_wind_speed,largest instantaneous 3D wind speed (0 if no valid record); FLUXNET file: WS_MAX,m s-1,"Wind, momentum",Wind
+wind_dir,"mean wind direction (sonic, north offset and declination applied); FLUXNET file: WD",° from north,"Wind, momentum",Wind
+yaw,first rotation angle; FLUXNET file: ROT_YAW,°,"Wind, momentum; Processing settings",Setting
+pitch,second rotation angle; FLUXNET file: ROT_PITCH,°,"Wind, momentum; Processing settings",Setting
+roll,third rotation angle (only triple rotation); FLUXNET file: ROT_ROLL,°,"Wind, momentum; Processing settings",Setting
+u*,"friction velocity, final (after spectral correction); FLUXNET file: USTAR",m s-1,"Wind, momentum",Turbulence
+TKE,turbulent kinetic energy; FLUXNET file: TKE,m2 s-2,"Wind, momentum",Turbulence
+L,"Obukhov length, final; FLUXNET file: MO_LENGTH",m,"Stability, footprint",Turbulence
+(z-d)/L,"stability parameter (z-d)/L, final; FLUXNET file: ZL",dimensionless,"Stability, footprint",Turbulence
+bowen_ratio,Bowen ratio H/LE; FLUXNET file: BOWEN,dimensionless,"H2O, LE, ET; Heat, H, T_SONIC",Turbulence
+T*,"scaling temperature T* = H/(rho cp u*): positive when H > 0 (sign opposite to the usual -cov(w,T)/u*); FLUXNET file: TSTAR",K,"Heat, H, T_SONIC; Stability, footprint",Turbulence
+model,"footprint model: 0 Kljun04, 1 Kormann-Meixner01, 2 Hsieh00; FLUXNET file: FOOTPRINT_MODEL",code,"Stability, footprint",Footprint
+x_peak,distance of the footprint peak; FLUXNET file: FETCH_MAX,m,"Stability, footprint",Footprint
+x_offset,distance where the footprint reaches 1 %; FLUXNET file: FETCH_OFFSET,m,"Stability, footprint",Footprint
+x_10%,distance with 10 % of the footprint; FLUXNET file: FETCH_10,m,"Stability, footprint",Footprint
+x_30%,distance with 30 % of the footprint; FLUXNET file: FETCH_30,m,"Stability, footprint",Footprint
+x_50%,distance with 50 % of the footprint; FLUXNET file: FETCH_50,m,"Stability, footprint",Footprint
+x_70%,distance with 70 % of the footprint; FLUXNET file: FETCH_70,m,"Stability, footprint",Footprint
+x_90%,distance with 90 % of the footprint; FLUXNET file: FETCH_90,m,"Stability, footprint",Footprint
+un_Tau,"TAU level 0 (covariance in flux units, no corrections); FLUXNET file: TAU_UNCORR",kg m-1 s-2,"Wind, momentum",Flux stage
+Tau_scf,spectral correction factor of TAU; FLUXNET file: TAU_SCF,dimensionless,"Wind, momentum",Correction term
+un_H,"H level 0 (covariance in flux units, no corrections); FLUXNET file: H_UNCORR",W m-2,"Heat, H, T_SONIC",Flux stage
+H_scf,spectral correction factor of H; FLUXNET file: H_SCF,dimensionless,"Heat, H, T_SONIC",Correction term
+un_LE,"LE level 0 (covariance in flux units, no corrections); FLUXNET file: LE_UNCORR",W m-2,"H2O, LE, ET",Flux stage
+LE_scf,spectral correction factor of LE; FLUXNET file: LE_SCF,dimensionless,"H2O, LE, ET",Correction term
+un_co2_flux,"FC level 0 (covariance in flux units, no corrections); FLUXNET file: FC_UNCORR",µmol CO2 m-2 s-1,CO2,Flux stage
+co2_scf,spectral correction factor of FC; FLUXNET file: FC_SCF,dimensionless,CO2,Correction term
+un_h2o_flux,"FH2O level 0 (covariance in flux units, no corrections); FLUXNET file: FH2O_UNCORR",mmol H2O m-2 s-1,"H2O, LE, ET",Flux stage
+h2o_scf,spectral correction factor of FH2O; FLUXNET file: FH2O_SCF,dimensionless,"H2O, LE, ET",Correction term
+un_ch4_flux,"FCH4 level 0 (covariance in flux units, no corrections); FLUXNET file: FCH4_UNCORR (in nmol CH4 m-2 s-1)",µmol CH4 m-2 s-1,CH4,Flux stage
+ch4_scf,spectral correction factor of FCH4; FLUXNET file: FCH4_SCF,dimensionless,CH4,Correction term
+un_n2o_flux,"FN2O level 0 (covariance in flux units, no corrections); FLUXNET file: FN2O_UNCORR (in nmol N2O m-2 s-1)",µmol N2O m-2 s-1,N2O,Flux stage
+n2o_scf,spectral correction factor of FN2O; FLUXNET file: FN2O_SCF,dimensionless,N2O,Correction term
+spikes_hf,"Vickers and Mahrt 1997 test, spikes: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+amplitude_resolution_hf,"Vickers and Mahrt 1997 test, amplitude resolution: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+drop_out_hf,"Vickers and Mahrt 1997 test, dropouts: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+absolute_limits_hf,"Vickers and Mahrt 1997 test, absolute limits: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+skewness_kurtosis_hf,"Vickers and Mahrt 1997 test, skewness and kurtosis, hard flag: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+skewness_kurtosis_sf,"Vickers and Mahrt 1997 test, skewness and kurtosis, soft flag: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+discontinuities_hf,"Vickers and Mahrt 1997 test, discontinuities, hard flag: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+discontinuities_sf,"Vickers and Mahrt 1997 test, discontinuities, soft flag: 8 followed by one digit per variable (u, v, w, ts, co2, h2o, ch4, 4th gas); 0 pass, 1 flag, 9 not done; FLUXNET file: one column per variable with one digit per test, e.g. U_VM97_TEST",code,"Wind, momentum; CO2; H2O, LE, ET; CH4",Quality test
+timelag_hf,"time lag test (Vickers and Mahrt 1997), hard flags: 8 + one digit per gas CO2 H2O CH4 4th gas; FLUXNET file: VM97_TLAG_HF",code,"CO2; H2O, LE, ET; CH4; N2O; COS",Quality test
+timelag_sf,"time lag test, soft flags, code as VM97_TLAG_HF; FLUXNET file: VM97_TLAG_SF",code,"CO2; H2O, LE, ET; CH4; N2O; COS",Quality test
+attack_angle_hf,"angle of attack test, hard flag: 80 pass, 81 flag, 89 not tested; FLUXNET file: VM97_AOA_HF",code,"Wind, momentum",Quality test
+non_steady_wind_hf,"non-steady horizontal wind test, hard flag: 80 / 81 / 89; FLUXNET file: VM97_NSHW_HF",code,"Wind, momentum",Quality test
+u_spikes,number of U spike events; FLUXNET file: U_NUM_SPIKES,count,"Wind, momentum",Record count
+v_spikes,number of V spike events; FLUXNET file: V_NUM_SPIKES,count,"Wind, momentum",Record count
+w_spikes,number of W spike events; FLUXNET file: W_NUM_SPIKES,count,"Wind, momentum",Record count
+ts_spikes,number of T_SONIC spike events; FLUXNET file: T_SONIC_NUM_SPIKES,count,"Heat, H, T_SONIC",Record count
+co2_spikes,number of CO2 spike events; FLUXNET file: CO2_NUM_SPIKES,count,CO2,Record count
+h2o_spikes,number of H2O spike events; FLUXNET file: H2O_NUM_SPIKES,count,"H2O, LE, ET",Record count
+ch4_spikes,number of CH4 spike events; FLUXNET file: CH4_NUM_SPIKES,count,CH4,Record count
+n2o_spikes,number of N2O spike events; FLUXNET file: N2O_NUM_SPIKES,count,N2O,Record count
+u_var,variance of U; FLUXNET file: standard deviation U_SIGMA,m2 s-2,"Wind, momentum",Statistic
+v_var,variance of V; FLUXNET file: standard deviation V_SIGMA,m2 s-2,"Wind, momentum",Statistic
+w_var,variance of W; FLUXNET file: standard deviation W_SIGMA,m2 s-2,"Wind, momentum",Statistic
+ts_var,variance of T_SONIC; FLUXNET file: standard deviation T_SONIC_SIGMA,K2,"Heat, H, T_SONIC",Statistic
+co2_var,variance of CO2; FLUXNET file: standard deviation CO2_MEAS_SIGMA,not given in the file,CO2,Statistic
+h2o_var,variance of H2O; FLUXNET file: standard deviation H2O_MEAS_SIGMA,not given in the file,H2O,Statistic
+ch4_var,variance of CH4; FLUXNET file: standard deviation CH4_MEAS_SIGMA,not given in the file,CH4,Statistic
+n2o_var,variance of N2O; FLUXNET file: standard deviation N2O_MEAS_SIGMA,not given in the file,N2O,Statistic
+w/ts_cov,covariance w T_SONIC; FLUXNET file: W_T_SONIC_COV (in K m s-1),m K s-1,"Heat, H, T_SONIC",Covariance
+w/co2_cov,"covariance w CO2 (raw, no corrections); FLUXNET file: W_CO2_MEAS_COV (in mmol CO2 m-2 s-1 or m s-1 × µmol CO2 mol-1)",not given in the file,CO2,Covariance
+w/h2o_cov,"covariance w H2O (raw, no corrections); FLUXNET file: W_H2O_MEAS_COV (in mmol H2O m-2 s-1 or m s-1 × mmol H2O mol-1)",not given in the file,"H2O, LE, ET",Covariance
+w/ch4_cov,"covariance w CH4 (raw, no corrections); FLUXNET file: W_CH4_MEAS_COV (in mmol CH4 m-2 s-1 or m s-1 × µmol CH4 mol-1)",not given in the file,CH4,Covariance
+w/n2o_cov,"covariance w N2O (raw, no corrections); FLUXNET file: W_N2O_MEAS_COV (in mmol N2O m-2 s-1 or m s-1 × µmol N2O mol-1)",not given in the file,N2O,Covariance
+<label>_mean,"mean of a custom raw column of the project, e.g. data_size_75_mean or agc_mean; FLUXNET file: CUSTOM_<label>_MEAN",site specific,Custom,Custom
