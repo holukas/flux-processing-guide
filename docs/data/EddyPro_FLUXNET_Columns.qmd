@@ -51,12 +51,11 @@ The table can be filtered by source, by quantity (a click on a pill), by kind an
   </div>
   <table>
     <thead><tr>
-      <th title="Position of the column in an EddyPro file without custom and biomet columns">Col.</th>
       <th>Column</th><th>Meaning</th><th>Unit</th><th>Quantity</th><th>Kind</th><th>Source</th>
     </tr></thead>
     <tbody id="epc-rows"></tbody>
   </table>
-  <p class="epc-none" id="epc-none" hidden>No column fits the filters.</p>
+  <p class="epc-none" id="epc-none" hidden>No column fits the filters.<span id="epc-none-why"></span> <button type="button" id="epc-none-reset">Reset the filters</button></p>
   <div class="epc-note" id="epc-note" role="status" hidden></div>
 </div>
 <script src="eddypro-columns.js" defer></script>
@@ -75,8 +74,6 @@ The table can be filtered by source, by quantity (a click on a pill), by kind an
 - **File:** `eddypro_<project>_fluxnet_<date>_adv.csv`, one row per averaging period, written by the [L0](../L0.md) and [L1](../L1.md) runs of [fluxrun](../scripts/fluxrun.md).
 - **Header:** one row of column names, no units. The units come from the EddyPro source code.
 - **Not for upload as it is:** the file is not in the format for the FLUXNET upload. See [Sharing with FLUXNET](../Sharing_FLUXNET.md).
-
-**Col.:** the position in a file with the 4th gas and without custom and biomet columns. With custom or biomet columns, the later columns move. The rows of N2O and COS share their positions, because a file has one 4th gas.
 
 ### Read first {#read-first}
 

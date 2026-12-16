@@ -117,10 +117,9 @@ main table.table {
 .epc-acts button:hover { background: var(--epc-soft); border-color: var(--epc-muted); }
 
 .epc table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; margin: 0; }
-.epc th:nth-child(1) { width: 3.2rem; text-align: right; } .epc th:nth-child(2) { width: 18%; } .epc th:nth-child(3) { width: 30%; }
-.epc th:nth-child(4) { width: 12%; } .epc th:nth-child(5) { width: 14%; } .epc th:nth-child(6) { width: 11%; }
-.epc th:nth-child(7) { width: 7.5rem; }
-.epc.epc-nopos th:nth-child(1), .epc.epc-nopos td.n { display: none; }
+.epc th:nth-child(1) { width: 19%; } .epc th:nth-child(2) { width: 32%; }
+.epc th:nth-child(3) { width: 12%; } .epc th:nth-child(4) { width: 15%; } .epc th:nth-child(5) { width: 11%; }
+.epc th:nth-child(6) { width: 7.5rem; }
 .epc thead th {
   position: sticky; top: var(--epc-toolsh, 0px); z-index: 2; background: var(--epc-soft);
   font-size: 0.8rem; font-weight: 600; text-align: left; padding: 0.5rem 0.6rem; cursor: pointer; user-select: none;
@@ -131,7 +130,6 @@ main table.table {
 .epc thead th[aria-sort="descending"]::after { content: " ▼"; font-size: 0.65rem; }
 .epc td { padding: 0.45rem 0.6rem; vertical-align: top; border-bottom: 1px solid var(--epc-rule); overflow-wrap: anywhere; }
 .epc tbody tr:hover td { background: color-mix(in oklab, var(--bs-link-color) 7%, var(--epc-bg)); }
-.epc td.n { text-align: right; color: var(--epc-muted); font-variant-numeric: tabular-nums; }
 .epc td.c button {
   font: 600 0.8rem/1.5 var(--bs-font-monospace); color: var(--epc-fg); background: none; border: 0; padding: 0 0.2rem;
   margin-left: -0.2rem; border-radius: 0.25rem; text-align: left; cursor: copy;
@@ -144,6 +142,8 @@ main table.table {
   color: color-mix(in oklab, var(--k) 80%, var(--epc-fg)); background: color-mix(in oklab, var(--k) 12%, var(--epc-bg));
   border-left: 3px solid var(--k); }
 .epc-none { padding: 1rem 0.6rem; color: var(--epc-muted); }
+.epc-none button { margin-left: 0.5rem; font-size: 0.8rem; padding: 0.1rem 0.6rem; cursor: pointer; color: var(--epc-fg);
+  background: var(--epc-bg); border: 1px solid var(--epc-rule); border-radius: 0.35rem; }
 .epc-note {
   position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); z-index: 10;
   background: var(--epc-fg); color: var(--epc-bg); font-size: 0.85rem; padding: 0.4rem 0.9rem; border-radius: 0.4rem;
@@ -156,7 +156,7 @@ main table.table {
   .epc tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 1rem;
     padding: 0.6rem 0.2rem; border-bottom: 1px solid var(--epc-rule); }
   .epc td { border: 0; padding: 0; }
-  .epc td.c, .epc td.m { grid-column: 1 / -1; } .epc td.c { order: -2; } .epc td.n { order: -1; text-align: left; }
+  .epc td.c, .epc td.m { grid-column: 1 / -1; } .epc td.c { order: -1; }
   .epc td[data-l]::before { content: attr(data-l) ": "; color: var(--epc-muted); font-size: 0.78rem; }
   .epc-acts { margin-left: 0; }
   .epc-tools { position: static; }

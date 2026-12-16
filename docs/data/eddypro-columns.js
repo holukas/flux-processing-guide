@@ -14,7 +14,7 @@
     ['air', 'Air, radiation'], ['soil', 'Soil'], ['veg', 'Vegetation'], ['other', 'Other gases'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
     ['set', 'Processing settings'], ['custom', 'Custom'], ['bio', 'Biomet']];
   const KEY = Object.fromEntries(QUANT.map(([k, l]) => [l, k]));
-  const HEAD = ['Col.', 'Column', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
+  const HEAD = ['Column', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
 
   // CSV with quoted fields (RFC 4180)
   function parseCsv(text) {
@@ -55,7 +55,7 @@
   }
 
   Promise.all(SOURCES.map(s => fetch(s.file).then(r => r.text()).then(t =>
-    parseCsv(t).map(d => ({ position: '', ...d, source: s.key, sourceLabel: s.label })))))
+    parseCsv(t).map(d => ({ ...d, source: s.key, sourceLabel: s.label })))))
   .then(parts => {
     const data = parts.flat();
     const tbody = $('epc-rows'), srcBox = $('epc-src'), chips = $('epc-chips'), kindSel = $('epc-kind'), search = $('epc-q');
@@ -67,7 +67,6 @@
       const tr = el('tr', { 'data-q': qs.map(q => KEY[q]).join(' '), 'data-k': d.kind, 'data-s': d.source });
       tr._d = d;
       tr.append(
-        el('td', { class: 'n', 'data-l': 'Col.' }, d.position),
         el('td', { class: 'c' }, el('button', { type: 'button', title: 'Copy the name' }, ...d.column.split('_').flatMap((p, i) => i ? ['_', el('wbr'), p] : [p]))),
         el('td', { class: 'm' }, d.meaning),
         el('td', { class: 'u', 'data-l': 'Unit' }, d.unit),
@@ -88,10 +87,13 @@
 
     const visible = () => rows.filter(r => !r.hidden);
     function apply() {
-      // Kinds of the selected source only
-      const kinds = allKinds.filter(k => data.some(d => d.kind === k && (!state.src || d.source === state.src)));
-      if (state.kind && !kinds.includes(state.kind)) state.kind = '';
-      kindSel.replaceChildren(el('option', { value: '' }, 'All kinds'), ...kinds.map(k => el('option', { value: k }, k)));
+      // Kinds of the selected source and quantity only, with their number of columns. A kind that
+      // does not fit the new source or quantity is dropped, so these filters never give an empty table.
+      const inSrcQuant = d => (!state.src || d.source === state.src) &&
+        (!state.quant || d.quantity.split('; ').some(q => KEY[q] === state.quant));
+      const kinds = allKinds.map(k => [k, data.filter(d => d.kind === k && inSrcQuant(d)).length]).filter(([, n]) => n);
+      if (state.kind && !kinds.some(([k]) => k === state.kind)) state.kind = '';
+      kindSel.replaceChildren(el('option', { value: '' }, 'All kinds'), ...kinds.map(([k, n]) => el('option', { value: k }, `${k} (${n})`)));
       kindSel.value = state.kind;
       let n = 0;
       for (const r of rows) {
@@ -108,9 +110,15 @@
         // Quantities that the selected source does not have are dimmed
         b.disabled = !data.some(d => (!state.src || d.source === state.src) && d.quantity.split('; ').some(q => KEY[q] === b.dataset.q));
       });
-      root.classList.toggle('epc-nopos', state.src !== '' && !data.some(d => d.source === state.src && d.position));
       $('epc-count').textContent = n === rows.length ? `${n} columns` : `${n} of ${rows.length} columns`;
       $('epc-none').hidden = n > 0;
+      if (!n) {
+        // Name the filters that are set, so it is clear which one to change
+        const set = [state.src && 'source ' + SOURCES.find(s => s.key === state.src)?.label,
+          state.quant && 'quantity ' + QUANT.find(([k]) => k === state.quant)?.[1],
+          state.kind && 'kind ' + state.kind, state.q && `search "${state.q}"`].filter(Boolean);
+        $('epc-none-why').textContent = set.length ? ' Filters set: ' + set.join(', ') + '.' : '';
+      }
       const p = new URLSearchParams(Object.entries(state).filter(([, v]) => v));
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
@@ -124,25 +132,27 @@
     });
     kindSel.onchange = () => { state.kind = kindSel.value; apply(); };
     search.oninput = () => { state.q = search.value.trim().toLowerCase(); apply(); };
-    $('epc-reset').onclick = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; apply(); };
+    const reset = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; apply(); };
+    $('epc-reset').onclick = reset; $('epc-none-reset').onclick = reset;
 
     // Sorting: by column name at the start; a click on a header sorts by that column, a second click reverses
-    const fields = ['position', 'column', 'meaning', 'unit', 'quantity', 'kind', 'sourceLabel'];
+    const fields = ['column', 'meaning', 'unit', 'quantity', 'kind', 'sourceLabel'];
     let sortBy = -1, asc = true;
     const ths = [...root.querySelectorAll('thead th')];
     function sortRows(i) {
       asc = sortBy === i ? !asc : true; sortBy = i;
       const f = fields[i];
-      const val = d => f === 'position' ? (d.position === '' ? Infinity : +d.position) : d[f].toLowerCase();
+      // Placeholders such as <FLUX> sort by their name, not before all letters
+      const val = d => d[f].toLowerCase().replace(/[<>]/g, '');
       rows.sort((a, b) => (val(a._d) < val(b._d) ? -1 : val(a._d) > val(b._d) ? 1 : 0) * (asc ? 1 : -1));
       tbody.replaceChildren(...rows);
       ths.forEach((h, j) => h.setAttribute('aria-sort', j === i ? (asc ? 'ascending' : 'descending') : 'none'));
     }
     ths.forEach((th, i) => th.addEventListener('click', () => sortRows(i)));
-    sortRows(1);
+    sortRows(0);
 
     // Copy and export the rows that the filters show
-    const cells = r => { const d = r._d; return [d.position, d.column, d.meaning, d.unit, d.quantity, d.kind, d.sourceLabel]; };
+    const cells = r => { const d = r._d; return [d.column, d.meaning, d.unit, d.quantity, d.kind, d.sourceLabel]; };
     const toCsv = R => R.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(',')).join('\n') + '\n';
     $('epc-copy').onclick = () => copy([HEAD, ...visible().map(cells)].map(r => r.join('\t')).join('\n'), `${visible().length} rows, for a spreadsheet`);
     $('epc-csv').onclick = () => {
