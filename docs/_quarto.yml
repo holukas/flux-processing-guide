@@ -57,7 +57,8 @@ website:
           - data/Raw_and_Processed.md
           - data/Raw_Data_EC.md
           - data/Raw_Data_EC_rECord.md
-          - data/EddyPro_FLUXNET_Columns.qmd
+          - text: "Variable names"
+            href: data/EddyPro_FLUXNET_Columns.qmd
           - Abbreviations.md
       - section: scripts/index.md
         contents:

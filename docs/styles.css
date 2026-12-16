@@ -61,9 +61,10 @@ main table.table {
 .q-wind { --k: oklch(50% 0.06 250); } .q-stab { --k: oklch(55% 0.10 100); } .q-air { --k: oklch(56% 0.07 210); }
 .q-time { --k: oklch(55% 0.01 250); } .q-meta { --k: oklch(50% 0.04 280); } .q-set { --k: oklch(50% 0.04 280); }
 .q-custom { --k: oklch(55% 0.11 65); } .q-bio { --k: oklch(55% 0.12 150); } .q-soil { --k: oklch(48% 0.09 50); }
+.q-veg { --k: oklch(52% 0.14 135); } .q-other { --k: oklch(52% 0.10 330); }
 /* Sources of the column names */
 .s-all { --k: oklch(50% 0.02 250); } .s-eddypro { --k: oklch(52% 0.14 265); } .s-oneflux { --k: oklch(52% 0.13 165); }
-.s-reddyproc { --k: oklch(54% 0.15 20); }
+.s-reddyproc { --k: oklch(54% 0.15 20); } .s-fluxnet { --k: oklch(50% 0.12 230); } .s-diive { --k: oklch(60% 0.14 75); }
 
 .epc {
   --epc-bg: var(--bs-body-bg); --epc-fg: var(--bs-body-color);

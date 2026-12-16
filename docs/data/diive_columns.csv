@@ -1,0 +1,70 @@
+column,meaning,unit,quantity,kind
+SW_IN_POT,"potential incoming shortwave radiation, calculated from the site coordinates",W m-2,"Air, radiation","Meteo, air"
+DAYTIME,"daytime flag from SW_IN_POT: 1 day, 0 night",code,"Air, radiation","Meteo, air"
+NIGHTTIME,"nighttime flag from SW_IN_POT: 1 night, 0 day",code,"Air, radiation","Meteo, air"
+FLAG_L2_<FLUX>_MISSING_TEST,"Level 2 test flag: missing values of the flux; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_SSITC_TEST,"Level 2 test flag: steady state and developed turbulence, from the EddyPro output; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_COMPLETENESS_TEST,"Level 2 test flag: completeness of the 20 Hz gas data: 0 above 99 %, 1 97 to 99 %, 2 below 97 %; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_SCF_TEST,"Level 2 test flag: spectral correction factor: 0 below 2, 1 from 2 to 4, 2 from 4; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_SIGNAL_STRENGTH_TEST,"Level 2 test flag: signal strength (AGC or RSSI) of the gas analyzer, above or below a set value; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_VM97_AOA_HF_TEST,"Level 2 test flag: angle of attack (Vickers and Mahrt 1997), in set periods; 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_VM97_NSHW_HF_TEST,"Level 2 test flag: non-steady horizontal wind (Vickers and Mahrt 1997); 0 pass, 1 moderate, 2 fail",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_SPIKE_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), spikes",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_AMPLITUDE_RESOLUTION_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), amplitude resolution",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_DROPOUT_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), dropouts",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_ABSOLUTE_LIMITS_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), absolute limits",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_SKEWKURT_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), skewness and kurtosis, hard flag",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_SKEWKURT_SF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), skewness and kurtosis, soft flag",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_DISCONTINUITIES_HF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), discontinuities, hard flag",-,CO2,Quality test
+FLAG_L2_<FLUX>_<GAS>_VM97_DISCONTINUITIES_SF_TEST,"Level 2 test flag: raw data test of the gas signal (Vickers and Mahrt 1997), discontinuities, soft flag",-,CO2,Quality test
+SUM_L2_<FLUX>_HARDFLAGS,sum of the hard flags at L2: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
+SUM_L2_<FLUX>_SOFTFLAGS,sum of the soft flags at L2: 1 per soft flag,count,CO2,Quality flag
+SUM_L2_<FLUX>_FLAGS,sum of all test flags at L2: hard and soft,count,CO2,Quality flag
+FLAG_L2_<FLUX>_QCF,"overall quality flag of Level 2; QCF: 0 best, 1 OK, 2 bad",-,CO2,Quality flag
+<FLUX>_L2_QCF,"flux with the records of QCF 2 removed (by night also QCF 1, if set)",µmol m-2 s-1,CO2,Flux
+<FLUX>_L2_QCF0,flux of the highest quality only (QCF 0),µmol m-2 s-1,CO2,Flux
+SC_SINGLE_gfRMED_L3.1,"one-point storage term, screened and gap-filled with a rolling median",µmol m-2 s-1,CO2,Storage
+FLAG_SC_SINGLE_gfRMED_L3.1_ISFILLED,"flag of the storage term: 0 measured, 1 filled because missing, 2 replaced by a spike block mean, 3 discarded and filled",code,CO2,Quality flag
+NEE_L3.1,"storage-corrected flux: FC plus storage term; other fluxes keep their name with the suffix _L3.1, e.g. LE_L3.1",µmol m-2 s-1,CO2,Flux
+SUM_L3.1_NEE_HARDFLAGS,sum of the hard flags at L3.1: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
+SUM_L3.1_NEE_SOFTFLAGS,sum of the soft flags at L3.1: 1 per soft flag,count,CO2,Quality flag
+SUM_L3.1_NEE_FLAGS,sum of all test flags at L3.1: hard and soft,count,CO2,Quality flag
+FLAG_L3.1_NEE_QCF,"overall quality flag after Level 3.1 (Level 2 flags); QCF: 0 best, 1 OK, 2 bad",-,CO2,Quality flag
+NEE_L3.1_QCF,"storage-corrected flux, filtered with FLAG_L3.1_NEE_QCF",µmol m-2 s-1,CO2,Flux
+NEE_L3.1_QCF0,storage-corrected flux of the highest quality only,µmol m-2 s-1,CO2,Flux
+FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_ABSLIM_TEST,"Level 3.2 outlier flag: absolute limits; 0 ok, 2 outlier",-,CO2,Quality test
+FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_HAMPEL_TEST,"Level 3.2 outlier flag: Hampel filter; 0 ok, 2 outlier",-,CO2,Quality test
+FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_NEGNIGHT_TEST,"Level 3.2 outlier flag: negative values at night; 0 ok, 2 outlier",-,CO2,Quality test
+FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_<TEST>_TEST,"Level 3.2 outlier flag: other outlier tests: LOCALSD, ZSCORE, ZSCOREROLLING, INCRZ, LOF, TRIMLOW, MANUAL, NEGNIGHTS; 0 ok, 2 outlier",-,CO2,Quality test
+SUM_L3.2_NEE_L3.1_HARDFLAGS,sum of the hard flags at L3.2: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
+SUM_L3.2_NEE_L3.1_SOFTFLAGS,sum of the soft flags at L3.2: 1 per soft flag,count,CO2,Quality flag
+SUM_L3.2_NEE_L3.1_FLAGS,sum of all test flags at L3.2: hard and soft,count,CO2,Quality flag
+FLAG_L3.2_NEE_L3.1_QCF,"overall quality flag after Level 3.2; QCF: 0 best, 1 OK, 2 bad",-,CO2,Quality flag
+NEE_L3.1_L3.2_QCF,flux after the outlier removal,µmol m-2 s-1,CO2,Flux
+NEE_L3.1_L3.2_QCF0,"flux after the outlier removal, highest quality only",µmol m-2 s-1,CO2,Flux
+FLAG_L3.3_<S>_NEE_L3.1_USTAR_TEST,"USTAR filter flag of scenario <S>: 0 ok, 2 USTAR below the threshold or missing",-,"CO2; Wind, momentum",Quality test
+SUM_L3.3_<S>_NEE_L3.1_HARDFLAGS,sum of the hard flags at L3.3: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
+SUM_L3.3_<S>_NEE_L3.1_SOFTFLAGS,sum of the soft flags at L3.3: 1 per soft flag,count,CO2,Quality flag
+SUM_L3.3_<S>_NEE_L3.1_FLAGS,sum of all test flags at L3.3: hard and soft,count,CO2,Quality flag
+FLAG_L3.3_<S>_NEE_L3.1_QCF,"final overall quality flag of scenario <S> (L3.4); QCF: 0 best, 1 OK, 2 bad",-,CO2,Quality flag
+NEE_L3.1_L3.3_<S>_QCF,"measured flux of scenario <S>, filtered with the final QCF: the input of the gap-filling",µmol m-2 s-1,CO2,Flux
+NEE_L3.1_L3.3_<S>_QCF0,"measured flux of scenario <S>, highest quality only (QCF 0)",µmol m-2 s-1,CO2,Flux
+NEE_L3.1_L3.3_<S>_QCF_<GF>,"gap-filled flux of scenario <S>; <GF> is the method: gfRF random forest, gfXG XGBoost, gfXGWN XGBoost with wet nights, gfMDS MDS",µmol m-2 s-1,CO2,Flux
+FLAG_NEE_L3.1_L3.3_<S>_QCF_<GF>_ISFILLED,"fill flag: 0 measured; machine learning 1 model, 2 fallback model, 3 wet night (gfXGWN); MDS method x 1000 + window days",code,CO2,Quality flag
+<FLUX>_RANDUNC,random uncertainty after Pastorello et al. (2020),µmol m-2 s-1,CO2,Uncertainty
+<FLUX>_JOINTUNC,joint uncertainty: random and USTAR uncertainty combined,µmol m-2 s-1,CO2,Uncertainty
+NEE_NIGHT_<M>_<S>,nighttime NEE used for the nighttime partitioning,µmol m-2 s-1,CO2,Partitioning input
+RECO_NT_<M>_<S>,"ecosystem respiration, nighttime method",µmol m-2 s-1,CO2,Partitioned flux
+RECO_NT_<M>_ROB_<S>,"ecosystem respiration, nighttime method, outlier-robust fit",µmol m-2 s-1,CO2,Partitioned flux
+GPP_NT_<M>_<S>,"gross primary production, nighttime method",µmol m-2 s-1,CO2,Partitioned flux
+GPP_NT_<M>_ROB_<S>,"gross primary production, nighttime method, outlier-robust fit",µmol m-2 s-1,CO2,Partitioned flux
+RREF_NT_<M>_<S>,"reference respiration, interpolated, nighttime method",µmol m-2 s-1,CO2,Partitioning parameter
+E0_NT_<M>_<S>,"temperature sensitivity per year, nighttime method",K,CO2,Partitioning parameter
+RECO_DT_<M>_<S>,"ecosystem respiration, daytime method",µmol m-2 s-1,CO2,Partitioned flux
+GPP_DT_<M>_<S>,"gross primary production, daytime method",µmol m-2 s-1,CO2,Partitioned flux
+SE_GPP_DT_<M>_<S>,"standard error of GPP, daytime method",µmol m-2 s-1,CO2,Uncertainty
+ALPHA_DT_<M>_<S>,"light response curve: initial slope, at the central record of each window",µmol J-1,CO2,Partitioning parameter
+BETA_DT_<M>_<S>,"light response curve: maximum uptake, at the central record of each window",µmol m-2 s-1,CO2,Partitioning parameter
+K_DT_<M>_<S>,"light response curve: VPD effect, at the central record of each window",hPa-1,CO2,Partitioning parameter
+RREF_DT_<M>_<S>,"light response curve: reference respiration, at the central record of each window",µmol m-2 s-1,CO2,Partitioning parameter
+E0_DT_<M>_<S>,"light response curve: temperature sensitivity, at the central record of each window",K,CO2,Partitioning parameter

@@ -1,4 +1,4 @@
-// Table of the output columns of EddyPro, ONEFlux and REddyProc (data/EddyPro_FLUXNET_Columns.qmd).
+// Table of the variable names of FLUXNET, EddyPro, ONEFlux, REddyProc and diive (data/EddyPro_FLUXNET_Columns.qmd).
 // Reads one CSV per source (data-sources on #epc) and builds the table, the source and quantity
 // filters, the search, copy and CSV export. The filters are kept in the query string of the page.
 (() => {
@@ -11,7 +11,7 @@
   // Quantities in a fixed order, each with its colour class (styles.css, .q-*)
   const QUANT = [['co2', 'CO2'], ['h2o', 'H2O, LE, ET'], ['ch4', 'CH4'], ['n2o', 'N2O'], ['cos', 'COS'],
     ['heat', 'Heat, H, T_SONIC'], ['wind', 'Wind, momentum'], ['stab', 'Stability, footprint'],
-    ['air', 'Air, radiation'], ['soil', 'Soil'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
+    ['air', 'Air, radiation'], ['soil', 'Soil'], ['veg', 'Vegetation'], ['other', 'Other gases'], ['time', 'Time, file, records'], ['meta', 'Site, instruments'],
     ['set', 'Processing settings'], ['custom', 'Custom'], ['bio', 'Biomet']];
   const KEY = Object.fromEntries(QUANT.map(([k, l]) => [l, k]));
   const HEAD = ['Col.', 'Column', 'Meaning', 'Unit', 'Quantity', 'Kind', 'Source'];
@@ -126,18 +126,20 @@
     search.oninput = () => { state.q = search.value.trim().toLowerCase(); apply(); };
     $('epc-reset').onclick = () => { Object.assign(state, { src: '', quant: '', kind: '', q: '' }); search.value = ''; apply(); };
 
-    // Sorting: a click on a header sorts by that column, a second click reverses
+    // Sorting: by column name at the start; a click on a header sorts by that column, a second click reverses
     const fields = ['position', 'column', 'meaning', 'unit', 'quantity', 'kind', 'sourceLabel'];
     let sortBy = -1, asc = true;
     const ths = [...root.querySelectorAll('thead th')];
-    ths.forEach((th, i) => th.addEventListener('click', () => {
+    function sortRows(i) {
       asc = sortBy === i ? !asc : true; sortBy = i;
       const f = fields[i];
       const val = d => f === 'position' ? (d.position === '' ? Infinity : +d.position) : d[f].toLowerCase();
       rows.sort((a, b) => (val(a._d) < val(b._d) ? -1 : val(a._d) > val(b._d) ? 1 : 0) * (asc ? 1 : -1));
       tbody.replaceChildren(...rows);
       ths.forEach((h, j) => h.setAttribute('aria-sort', j === i ? (asc ? 'ascending' : 'descending') : 'none'));
-    }));
+    }
+    ths.forEach((th, i) => th.addEventListener('click', () => sortRows(i)));
+    sortRows(1);
 
     // Copy and export the rows that the filters show
     const cells = r => { const d = r._d; return [d.position, d.column, d.meaning, d.unit, d.quantity, d.kind, d.sourceLabel]; };
