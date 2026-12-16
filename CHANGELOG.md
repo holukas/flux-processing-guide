@@ -4,7 +4,9 @@ Changes to the Flux Processing Guide, newest first. Every push to `main` publish
 
 ## 2026-12-16
 
-- **Output columns of three sources:** the page EddyPro FLUXNET output: columns is now Output columns: EddyPro, ONEFlux, REddyProc. New CSVs `oneflux_fullset_hh_columns.csv` (153 half-hourly FULLSET variables from the ONEFlux 1.3.7 definitions) and `reddyproc_columns.csv` (102 rows from the REddyProc 1.3.4 code, checked against a run of its example). Source filter, Source column, new quantity Soil, notes and credits per source, ONEFlux license next to its CSV. Links from L1, Sharing with FLUXNET and the chain page.
+- **Abbreviations:** 15 general terms of variable names (AVG, BC, DIF, DT, FP, IN, IU, MAX, MEAS, MIN, NT, OUT, REF, RF, SIGMA); terms with more than one meaning give each meaning with its context.
+- **FLUXNET codes and diive in the table:** the page is now Variable names: FLUXNET, EddyPro, ONEFlux, REddyProc, diive. New CSVs `fluxnet_codes_columns.csv` (116 EFDC codes plus NEE, GPP, RECO, VPD) and `diive_columns.csv` (69 rows, from a run of the diive v0.93.0 chain). New quantities Vegetation and Other gases; notes and sources for both.
+- **Output columns of three sources:** the page EddyPro FLUXNET output: columns is now Output columns: EddyPro, ONEFlux, REddyProc. New CSVs `oneflux_fullset_hh_columns.csv` (153 half-hourly FULLSET variables from the ONEFlux 1.3.7 definitions) and `reddyproc_columns.csv` (102 rows from the REddyProc 1.3.4 code, checked against a run of its example). Source filter, Source column, sorted by column name at the start, new quantity Soil, notes and credits per source, ONEFlux license next to its CSV. Links from L1, Sharing with FLUXNET and the chain page.
 - **Internal metadata:** `CLAUDE.md` describes which facts belong in the guide and which stay in the group's internal metadata repository, and that the internal repository reads `docs/data/eddypro_fluxnet_columns.csv`.
 - **Changelog:** this file.
 
