@@ -25,32 +25,32 @@ FLAG_L2_<FLUX>_QCF,"overall quality flag of Level 2; QCF: 0 best, 1 OK, 2 bad",c
 <FLUX>_L2_QCF0,flux of the highest quality only (QCF 0),"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
 SC_SINGLE_gfRMED_L3.1,"one-point storage term, screened and gap-filled with a rolling median",µmol CO2 m-2 s-1,CO2,Storage
 FLAG_SC_SINGLE_gfRMED_L3.1_ISFILLED,"flag of the storage term: 0 measured, 1 filled because missing, 2 replaced by a spike block mean, 3 discarded and filled",code,CO2,Gap-fill flag
-NEE_L3.1,"storage-corrected flux: FC plus storage term; other fluxes keep their name with the suffix _L3.1, e.g. LE_L3.1",µmol CO2 m-2 s-1,CO2,Flux
-SUM_L3.1_NEE_HARDFLAGS,sum of the hard flags at L3.1: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
-SUM_L3.1_NEE_SOFTFLAGS,sum of the soft flags at L3.1: 1 per soft flag,count,CO2,Quality flag
-SUM_L3.1_NEE_FLAGS,sum of all test flags at L3.1: hard and soft,count,CO2,Quality flag
-FLAG_L3.1_NEE_QCF,"overall quality flag after Level 3.1 (Level 2 flags); QCF: 0 best, 1 OK, 2 bad",code,CO2,Quality flag
-NEE_L3.1_QCF,"storage-corrected flux, filtered with FLAG_L3.1_NEE_QCF",µmol CO2 m-2 s-1,CO2,Flux
-NEE_L3.1_QCF0,storage-corrected flux of the highest quality only,µmol CO2 m-2 s-1,CO2,Flux
-FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_ABSLIM_TEST,"Level 3.2 outlier flag: absolute limits; 0 ok, 2 outlier",code,CO2,Quality test
-FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_HAMPEL_TEST,"Level 3.2 outlier flag: Hampel filter; 0 ok, 2 outlier",code,CO2,Quality test
-FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_NEGNIGHT_TEST,"Level 3.2 outlier flag: negative values at night; 0 ok, 2 outlier",code,CO2,Quality test
-FLAG_L3.2_NEE_L3.1_QCF_OUTLIER_<TEST>_TEST,"Level 3.2 outlier flag: other outlier tests: LOCALSD, ZSCORE, ZSCOREROLLING, INCRZ, LOF, TRIMLOW, MANUAL, NEGNIGHTS; 0 ok, 2 outlier",code,CO2,Quality test
-SUM_L3.2_NEE_L3.1_HARDFLAGS,sum of the hard flags at L3.2: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
-SUM_L3.2_NEE_L3.1_SOFTFLAGS,sum of the soft flags at L3.2: 1 per soft flag,count,CO2,Quality flag
-SUM_L3.2_NEE_L3.1_FLAGS,sum of all test flags at L3.2: hard and soft,count,CO2,Quality flag
-FLAG_L3.2_NEE_L3.1_QCF,"overall quality flag after Level 3.2; QCF: 0 best, 1 OK, 2 bad",code,CO2,Quality flag
-NEE_L3.1_L3.2_QCF,flux after the outlier removal,µmol CO2 m-2 s-1,CO2,Flux
-NEE_L3.1_L3.2_QCF0,"flux after the outlier removal, highest quality only",µmol CO2 m-2 s-1,CO2,Flux
-FLAG_L3.3_<S>_NEE_L3.1_USTAR_TEST,"USTAR filter flag of scenario <S>: 0 ok, 2 USTAR below the threshold or missing",code,"CO2; Wind, momentum",Quality test
-SUM_L3.3_<S>_NEE_L3.1_HARDFLAGS,sum of the hard flags at L3.3: 2 per failed hard test (tests that give only 0 or 2),count,CO2,Quality flag
-SUM_L3.3_<S>_NEE_L3.1_SOFTFLAGS,sum of the soft flags at L3.3: 1 per soft flag,count,CO2,Quality flag
-SUM_L3.3_<S>_NEE_L3.1_FLAGS,sum of all test flags at L3.3: hard and soft,count,CO2,Quality flag
-FLAG_L3.3_<S>_NEE_L3.1_QCF,"final overall quality flag of scenario <S>: built at L3.4 from the flags of L2, L3.2 and L3.3 (the name keeps L3.3); QCF: 0 best, 1 OK, 2 bad",code,CO2,Quality flag
-NEE_L3.1_L3.3_<S>_QCF,"measured flux of scenario <S>, filtered with the final QCF: the input of the gap-filling",µmol CO2 m-2 s-1,CO2,Flux
-NEE_L3.1_L3.3_<S>_QCF0,"measured flux of scenario <S>, highest quality only (QCF 0)",µmol CO2 m-2 s-1,CO2,Flux
-NEE_L3.1_L3.3_<S>_QCF_<GF>,"gap-filled flux of scenario <S>; <GF> is the method: gfRF random forest, gfXG XGBoost, gfXGWN XGBoost with wet nights, gfMDS MDS",µmol CO2 m-2 s-1,CO2,Flux
-FLAG_NEE_L3.1_L3.3_<S>_QCF_<GF>_ISFILLED,"fill flag: 0 measured; machine learning 1 model, 2 fallback model, 3 wet night (gfXGWN); MDS method x 1000 + window days",code,CO2,Gap-fill flag
+<FLUX>_L3.1,"storage-corrected flux: the flux plus its storage term. FC becomes NEE (NEE_L3.1); other fluxes keep their name, e.g. FCH4_L3.1, LE_L3.1","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+SUM_L3.1_<FLUX>_HARDFLAGS,sum of the hard flags at L3.1: 2 per failed hard test (tests that give only 0 or 2),count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.1_<FLUX>_SOFTFLAGS,sum of the soft flags at L3.1: 1 per soft flag,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.1_<FLUX>_FLAGS,sum of all test flags at L3.1: hard and soft,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+FLAG_L3.1_<FLUX>_QCF,"overall quality flag after Level 3.1 (Level 2 flags); QCF: 0 best, 1 OK, 2 bad",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+<FLUX>_L3.1_QCF,"storage-corrected flux, filtered with FLAG_L3.1_<FLUX>_QCF","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+<FLUX>_L3.1_QCF0,storage-corrected flux of the highest quality only,"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+FLAG_L3.2_<FLUX>_L3.1_QCF_OUTLIER_ABSLIM_TEST,"Level 3.2 outlier flag: absolute limits; 0 ok, 2 outlier",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality test
+FLAG_L3.2_<FLUX>_L3.1_QCF_OUTLIER_HAMPEL_TEST,"Level 3.2 outlier flag: Hampel filter; 0 ok, 2 outlier",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality test
+FLAG_L3.2_<FLUX>_L3.1_QCF_OUTLIER_NEGNIGHT_TEST,"Level 3.2 outlier flag: negative values at night; 0 ok, 2 outlier",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality test
+FLAG_L3.2_<FLUX>_L3.1_QCF_OUTLIER_<TEST>_TEST,"Level 3.2 outlier flag: other outlier tests: LOCALSD, ZSCORE, ZSCOREROLLING, INCRZ, LOF, TRIMLOW, MANUAL, NEGNIGHTS; 0 ok, 2 outlier",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality test
+SUM_L3.2_<FLUX>_L3.1_HARDFLAGS,sum of the hard flags at L3.2: 2 per failed hard test (tests that give only 0 or 2),count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.2_<FLUX>_L3.1_SOFTFLAGS,sum of the soft flags at L3.2: 1 per soft flag,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.2_<FLUX>_L3.1_FLAGS,sum of all test flags at L3.2: hard and soft,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+FLAG_L3.2_<FLUX>_L3.1_QCF,"overall quality flag after Level 3.2; QCF: 0 best, 1 OK, 2 bad",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+<FLUX>_L3.1_L3.2_QCF,flux after the outlier removal,"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+<FLUX>_L3.1_L3.2_QCF0,"flux after the outlier removal, highest quality only","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+FLAG_L3.3_<S>_<FLUX>_L3.1_USTAR_TEST,"USTAR filter flag of scenario <S>: 0 ok, 2 USTAR below the threshold or missing",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O; Wind, momentum",Quality test
+SUM_L3.3_<S>_<FLUX>_L3.1_HARDFLAGS,sum of the hard flags at L3.3: 2 per failed hard test (tests that give only 0 or 2),count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.3_<S>_<FLUX>_L3.1_SOFTFLAGS,sum of the soft flags at L3.3: 1 per soft flag,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+SUM_L3.3_<S>_<FLUX>_L3.1_FLAGS,sum of all test flags at L3.3: hard and soft,count,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+FLAG_L3.3_<S>_<FLUX>_L3.1_QCF,"final overall quality flag of scenario <S>: built at L3.4 from the flags of L2, L3.2 and L3.3 (the name keeps L3.3); QCF: 0 best, 1 OK, 2 bad",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Quality flag
+<FLUX>_L3.1_L3.3_<S>_QCF,"measured flux of scenario <S>, filtered with the final QCF: the input of the gap-filling","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+<FLUX>_L3.1_L3.3_<S>_QCF0,"measured flux of scenario <S>, highest quality only (QCF 0)","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+<FLUX>_L3.1_L3.3_<S>_QCF_<GF>,"gap-filled flux of scenario <S>; <GF> is the method: gfRF random forest, gfXG XGBoost, gfXGWN XGBoost with wet nights, gfMDS MDS","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
+FLAG_<FLUX>_L3.1_L3.3_<S>_QCF_<GF>_ISFILLED,"fill flag: 0 measured; machine learning 1 model, 2 fallback model, 3 wet night (gfXGWN); MDS method x 1000 + window days",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Gap-fill flag
 <FLUX>_RANDUNC,random uncertainty after Pastorello et al. (2020),"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Uncertainty
 <FLUX>_JOINTUNC,joint uncertainty: random and USTAR uncertainty combined,"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Uncertainty
 NEE_NIGHT_<M>_<S>,nighttime NEE used for the nighttime partitioning,µmol CO2 m-2 s-1,CO2,Partitioning input
