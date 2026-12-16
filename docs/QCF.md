@@ -3,7 +3,7 @@ title: "QCF: overall quality flag"
 ---
 
 ::: {.callout-note title="Summary"}
-The QCF combines the flags of single quality tests into one overall flag per record: `0` best, `1` OK, `2` bad. The same logic applies to flux and meteo data, and L3.4 builds the final QCF of the fluxes.
+The QCF combines the flags of single quality tests into one overall flag per record: `0` best, `1` OK, `2` bad. The same logic applies to flux and meteo data. L3.4 builds the final QCF of the fluxes.
 :::
 
 - **Same logic everywhere:** for flux and meteo data. Only the single tests differ.
@@ -13,8 +13,8 @@ The QCF combines the flags of single quality tests into one overall flag per rec
 
 Each single test gives a flag: `0` passed, `1` moderate quality, `2` failed.
 
-- **Hard flags:** tests that give only `0` or `2`. The test is so important that a failed test makes the record bad, whatever the other tests say.
-- **Soft flags:** tests that can give `1`. A record with one or two of them can still be OK for some analyses.
+- **Hard flags:** tests that give only `0` or `2`. These tests are so important that a failed test makes the record bad, whatever the other tests give.
+- **Soft flags:** tests that can give `1`. A record with one or two of these flags can still be OK for some analyses.
 
 ## Calculation
 

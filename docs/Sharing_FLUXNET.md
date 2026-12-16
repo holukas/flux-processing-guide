@@ -10,10 +10,10 @@ The L1 fluxes and the meteo data are uploaded to FLUXNET through the European Fl
 
 - **L1 fluxes:** not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
 - **Clearly wrong data:** set to `-9999` before the upload, e.g. fluxes from a defective sensor that still produced data, or periods with low signal strength ("soft QC").
-- **Flux variables:** from the EddyPro output, renamed to FLUXNET codes. Only the most relevant variables, not all of them.
+- **Flux variables:** from the EddyPro output, renamed to FLUXNET codes. Only the most relevant variables are uploaded, not all of them.
 - **The EddyPro `*_fluxnet_*` file** cannot be uploaded as it is, despite its name. Its columns: [Output columns](data/EddyPro_FLUXNET_Columns.qmd#eddypro). For older years, that file has [empty SSITC flags](L1.md#known-issues).
 - **Meteo data:** from the meteo files, not from the EddyPro output, which has meteo values only where fluxes were calculated. See [Meteo for EddyPro](Meteo_For_EddyPro.md).
-- **BADM files:** metadata about the site and the variables go with the upload.
+- **BADM files:** metadata about the site and the variables are part of the upload.
 
 FLUXNET calls the uploaded data Level-2: original data from the PI, checked or filtered only for out-of-range values or clearly wrong data. FLUXNET Level-2 is the L1 of this guide.
 
@@ -42,7 +42,7 @@ FLUXNET calls the uploaded data Level-2: original data from the PI, checked or f
 | Characters | standard ASCII only, also in the "data info" field of the upload |
 | Compression | not accepted |
 
-For 2020, e.g.:
+Example for 2020:
 
 | | First | Last |
 |---|---|---|
@@ -69,10 +69,10 @@ Each variable code gets three numbers, `VAR_x1_x2_x3`:
 | `x3` | replicate at the same position and level | `TS_1_1_1`, `TS_1_1_2` |
 
 - **Single sensor:** `_1_1_1`. Every variable needs all three numbers.
-- **Levels are numbers, not heights:** the same number can mean different depths at different locations, e.g. the fourth sensor of two soil profiles is `TS_1_4_1` at 80 cm and `TS_2_4_1` at 120 cm.
+- **Levels are numbers, not heights:** the same number can mean different depths at different locations. For example, the fourth sensor of two soil profiles is `TS_1_4_1` at 80 cm and `TS_2_4_1` at 120 cm.
 - **Heights and depths** go into the BADM files, not into the data file or the variable name. Additional information in the data file is lost on import.
-- **Swiss FluxNet names** use positions and heights instead, see [Conventions](Conventions.md#variable-names). They are renamed for the upload.
-- **Variables not in the code list** are rejected. The EFDC database staff are contacted first for a new variable.
+- **Swiss FluxNet names** use positions and heights instead. See [Conventions](Conventions.md#variable-names). The Swiss FluxNet names are renamed for the upload.
+- **Variables not in the code list** are rejected. For a new variable, the EFDC database staff are contacted first.
 
 ### Renaming before the upload
 
@@ -82,8 +82,8 @@ The EFDC accepts only its own variable codes, so all variables are renamed to th
 - **Suffix:** the three numbers `_x1_x2_x3`. A Swiss FluxNet name such as `TA_T1_35_1` (position `T1`, 35 m) becomes e.g. `TA_1_1_1`. See [Conventions](Conventions.md#variable-names).
 - **Units:** converted to the unit of the code, e.g. `PA` in kPa, `SWC` in %, `CH4` in ppb. The file itself has no units.
 - **Same numbers every year:** a new upload overwrites the variable with the same code, so a variable keeps its code and numbers in all yearly files.
-- **Positions in the BADM:** the height or depth behind each number goes into the BADM files.
-- **EddyPro output:** the flux variables are renamed to the codes too. The `*_fluxnet_*` file of EddyPro does not fit as it is.
+- **Positions in the BADM:** the height or depth for each number goes into the BADM files.
+- **EddyPro output:** the flux variables are also renamed to the codes. The `*_fluxnet_*` file of EddyPro cannot be uploaded as it is.
 - **diive notebooks:** `FormatEddyProFluxnetFileForUpload.ipynb` (fluxes) and `FormatMeteoForFluxnetUpload.ipynb` (meteo) prepare the files for the upload.
 
 Source: [EFDC, data submission, general information](https://www.europe-fluxdata.eu/home/guidelines/how-to-submit-data/general-information); codes and units: [EFDC, variable codes](https://www.europe-fluxdata.eu/home/guidelines/how-to-submit-data/variables-codes); [diive notebooks](https://github.com/holukas/diive/tree/main/notebooks)
@@ -152,14 +152,14 @@ Source: [EFDC, data submission, general information](https://www.europe-fluxdata
 ## Upload
 
 - **Upload service:** files are accepted only through "Upload data" in the EFDC PI Area. Files sent by email are not considered.
-- **Account:** the site PI adds collaborators in the PI Area. They then get their own login.
+- **Account:** the site PI adds collaborators in the PI Area. The collaborators then get their own login.
 - **Data info:** a text field of the upload, for additional variables or the changes in a new version of the data.
 - **One year per file:** a file covers at most one calendar year, e.g. 2021 from `TIMESTAMP_START` `202101010000` to `TIMESTAMP_END` `202201010000`. Shorter files within the year are possible.
 - **Each yearly file** is uploaded separately, with some information about the data.
 - **Separate files per variable group:** e.g. the fluxes first, additional meteo data later.
-- **Corrections:** a new upload of a variable replaces its earlier data and creates a new version of the products, e.g. corrected precipitation. A file can hold only the corrected variable.
+- **Corrections:** a new upload of a variable, e.g. corrected precipitation, replaces its earlier data. The new upload also creates a new version of the products. A file can hold only the corrected variable.
 - **`-9999` also overwrites:** missing values in a new upload replace the old values of that variable.
-- **Not immediate:** the EFDC imports the files later and checks the format, typically when a new FLUXNET dataset is prepared. The EFDC PI area shows whether a file was imported.
+- **Not immediate:** the EFDC imports the files later and checks the format, usually when a new FLUXNET dataset is prepared. The EFDC PI Area shows whether a file was imported.
 - **Two categories:** continuous data, e.g. fluxes and meteo, as CSV or Excel files; BADM and metadata as Excel files.
 - **Maps and photos** of the site can also be uploaded in the PI Area.
 
@@ -170,14 +170,14 @@ Source: [EFDC, data submission, general information](https://www.europe-fluxdata
 BADM (biological, ancillary, disturbance and metadata) is the template format of FLUXNET, AmeriFlux and the EFDC.
 
 - **Content:** information about the site, the instruments and the methods, and data measured at irregular intervals or at low time resolution, e.g. monthly.
-- **Either format:** some data can go as continuous data or as BADM, e.g. automatic chambers. They keep the BADM variable code.
+- **Either format:** some data can be uploaded as continuous data or as BADM, e.g. data from automatic chambers. These data keep the BADM variable code.
 - **Current templates:** the templates change over time, so the newest version is used (2026_1 in December 2026).
 - **Entries** start in column D of the first sheet. Columns A to C and the first row are not filled in.
 - **LIST variables** take only the choices on the second sheet.
 - **Numbers** in the requested units, with no letters or symbols.
-- **Submitter:** the name of whoever fills in the template.
+- **Submitter:** the name of the person who fills in the template.
 - **Variable groups:** some variables are reported together. On the Explanations sheet, `p` marks the primary variable of a group and `r` a required qualifier, e.g. `FLUX_MEASUREMENTS_DATE_START` for `FLUX_MEASUREMENTS_VARIABLE`.
-- **Common errors:** the EFDC provides a short BADM guide.
+- **Common errors:** the EFDC gives a short BADM guide.
 
 Source: [EFDC, data submission, general information](https://www.europe-fluxdata.eu/home/guidelines/how-to-submit-data/general-information)
 
@@ -186,13 +186,13 @@ Rules for the instrument information (`INSTOM`):
 - **Serial number:** `INSTOM_SN` holds the serial number only. Model and notes go into `INSTOM_COMMENT`.
 - **No serial number:** a unique text is made up instead, e.g. from the site and the variable.
 - **First entry:** an instrument added for the first time starts with `Installation` in `INSTOM_TYPE`. Later entries can map variables.
-- **Replaced or moved:** a `Removal` of the old instrument, then a new `Installation`. This also applies when an instrument changes its position or height.
+- **Replaced or moved:** a `Removal` of the old instrument, then a new `Installation`. This rule also applies when an instrument changes its position or height.
 
 Source: information from the EFDC database staff, by email.
 
 ## Processing at FLUXNET
 
-FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of its half-hourly product, the same in FLUXNET and ICOS products, are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products).
+FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of the half-hourly FLUXNET product are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products). These columns are the same in FLUXNET and ICOS products.
 
 1. **Level-3:**
    - NEE from the storage correction (Papale et al., 2006).

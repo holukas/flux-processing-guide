@@ -16,7 +16,7 @@ Raw data are used to generate processed data.
 
 Some examples:
 
-- When the air temperature time series has many gaps and is gap-filled, the gap-filled time series is processed data.
+- When the time series of air temperature has many gaps and is gap-filled, the gap-filled time series is processed data.
 - Data from the sonic anemometers and gas analyzers (raw data) are used to calculate eddy covariance fluxes (processed data).
 
-In this guide, the eddy covariance raw data are described in [EC raw data: sonicread](Raw_Data_EC.md) and [EC raw data: rECord](Raw_Data_EC_rECord.md). The meteo data are kept in the database in a raw bucket and, after screening, in a processed bucket.
+In this guide, the eddy covariance raw data are described in [EC raw data: sonicread](Raw_Data_EC.md) and [EC raw data: rECord](Raw_Data_EC_rECord.md). The database keeps the raw meteo data in a raw bucket and the screened meteo data in a processed bucket.

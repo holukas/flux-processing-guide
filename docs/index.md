@@ -19,8 +19,8 @@ Numbers in brackets refer to the boxes in the chart.
 
 The pills at the bottom of the boxes show the time resolution of the data.
 
-- **Eddy covariance raw data:** 20 Hz. The fluxes calculated from them are 30 min, from L0 on.
-- **Meteo data:** high resolution in the logger files, the upload and the raw bucket: mostly 1 min, sometimes 10 s or 30 min.
+- **Eddy covariance raw data:** 20 Hz. From L0 on, the fluxes calculated from the raw data have a time resolution of 30 min.
+- **Meteo data:** high resolution (mostly 1 min, sometimes 10 s or 30 min) in the logger files, the upload and the raw bucket.
 - **From the meteo screening on:** 30 min. The screening resamples the data.
 
 ## Eddy covariance
@@ -32,10 +32,10 @@ The pills at the bottom of the boxes show the time resolution of the data.
   - Files from [rECord](scripts/rECord.md) are already CSV files and skip this step.
 - **[L0 · Preliminary run](L0.md) (4, 5):** [fluxrun](scripts/fluxrun.md) runs EddyPro on the raw CSV files, with relaxed settings and a wide time lag window.
   - The preliminary fluxes are used for checks: complete data, plausible fluxes, time lags, wind direction.
-  - They are used to refine the settings for L1, e.g. the time lag.
+  - The preliminary fluxes are also used to refine the settings for L1, e.g. the time lag.
 - **[L1 · Final flux run](L1.md) (6, 7):** the final [fluxrun](scripts/fluxrun.md) run, with the refined settings, on the same raw data.
-  - It also uses 6 meteo variables as input (17).
-  - The result is the EddyPro output, 30 min. All later steps use it.
+  - The L1 run also uses 6 meteo variables as input (17).
+  - The result is the EddyPro output at 30 min. All later steps use this output.
 
 ## Meteo
 
@@ -44,14 +44,14 @@ The pills at the bottom of the boxes show the time resolution of the data.
 - **[Meteo screening](Meteo_Screening.md) (11, 12):** a [diive](scripts/diive.md) notebook screens the meteo data, resamples them to 30 min and uploads them to the processed bucket.
 - **[Meteo for EddyPro](Meteo_For_EddyPro.md) (17):** a [diive](scripts/diive.md) notebook formats 6 screened meteo variables for the L1 run.
 - **[Additional meteo for dataset](Meteo_For_Dataset.md) (18):** [diive](scripts/diive.md) notebooks merge the screened meteo data from both screening tools, correct them on the 30-min data and write them for the dataset.
-  - They are drivers for the [diive](scripts/diive.md) flux post-processing chain.
-  - They also go into the flux product.
+  - The merged meteo data are drivers for the [diive](scripts/diive.md) flux post-processing chain.
+  - The merged meteo data also go into the flux product.
 
 ## Management
 
 - **[Management data](Management_Data.md) (15):** field records.
-  - Used at L3.2 (outlier flagging) and L4.1 (gap-filling).
-  - Go into the flux product, if relevant.
+  - The management data are used at L3.2 (outlier flagging) and L4.1 (gap-filling).
+  - Relevant management data also go into the flux product.
 
 ## Flux processing
 

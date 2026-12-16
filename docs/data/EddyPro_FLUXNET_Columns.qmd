@@ -14,7 +14,7 @@ resources:
 ---
 
 ::: {.callout-note title="Summary"}
-Eddy covariance data use many variable names: the general FLUXNET codes, the FLUXNET and ICOS data products, and the output columns of EddyPro (two files with different names), REddyProc and diive. The table lists the half-hourly names of all of them with their meaning, unit, quantity and kind, and can be filtered by source, searched, sorted, copied and saved as CSV.
+Eddy covariance data use many variable names: the general FLUXNET codes, the FLUXNET and ICOS data products, and the output columns of EddyPro, REddyProc and diive. EddyPro writes two files with different names. The table lists the half-hourly names of all these sources with their meaning, unit, quantity and kind. The table can be filtered by source, searched, sorted, copied and saved as CSV.
 :::
 
 [Lookup table](#lookup) · [FLUXNET codes](#fluxnet-codes) · [EddyPro](#eddypro) · [FLUXNET and ICOS products](#products) · [REddyProc](#reddyproc) · [diive](#diive) · [Sources](#sources)
@@ -32,11 +32,11 @@ Eddy covariance data use many variable names: the general FLUXNET codes, the FLU
 
 ## Lookup table {#lookup}
 
-The table can be filtered by source, by quantity (a click on a pill), by kind and by text, and sorted by a click on a table header. A click on a name copies it. The filters are kept in the link of the page.
+The table can be filtered by source, by quantity (a click on a pill), by kind and by text. A click on a table header sorts the table. A click on a name copies it. The filters are kept in the link of the page.
 
-- **Search:** finds names, meanings and units, with the best matches first. Case, spaces, hyphens and underscores do not count, and `umol` finds `µmol`. A name part such as `CUT` or `U50` is explained above the table.
-- **Real names:** a name from a file also finds its row with placeholders, e.g. `NEE_U50_f` finds `NEE_<S>_f`, `RECO_DT_CUT_50` finds `RECO_DT_CUT_XX`, and `SWC_1_1_1` finds `SWC`. A part of a name finds them too: `CUT_50` finds `RECO_DT_CUT_XX` and the diive names with `<S>`.
-- **Units:** one style for all sources. The gas is part of the unit, e.g. `µmol CO2 m-2 s-1`, `nmol CH4 m-2 s-1`. `dimensionless` for ratios and statistics, `code` for flags and categories, `count` for numbers of records. The sources write e.g. `µmolCO2 m-2 s-1`, `adimensional`, `unitless` or `-`.
+- **Search:** finds names, meanings and units, with the best matches first. Case, spaces, hyphens and underscores do not count. `umol` finds `µmol`. A name part such as `CUT` or `U50` is explained above the table.
+- **Real names:** a name from a file also finds its row with placeholders, e.g. `NEE_U50_f` finds `NEE_<S>_f`, `RECO_DT_CUT_50` finds `RECO_DT_CUT_XX`, and `SWC_1_1_1` finds `SWC`. A part of a name also finds the rows with placeholders: `CUT_50` finds `RECO_DT_CUT_XX` and the diive names with `<S>`.
+- **Units:** one style for all sources. The gas is part of the unit, e.g. `µmol CO2 m-2 s-1`, `nmol CH4 m-2 s-1`. The unit is `dimensionless` for ratios and statistics, `code` for flags and categories and `count` for numbers of records. The sources write the units in other ways, e.g. `µmolCO2 m-2 s-1`, `adimensional`, `unitless` or `-`.
 - **Quality columns:** three kinds in all sources. *Quality test*: the result or statistic of one test, e.g. `FC_SS_TEST`, `FLAG_L2_FC_SCF_TEST`. *Quality flag*: a flag combined from several tests, e.g. `FC_SSITC_TEST`, `FLAG_L2_FC_QCF`. *Gap-fill flag*: measured or gap-filled, and the quality of the gap-filling, e.g. `NEE_VUT_REF_QC`, `NEE_<S>_fqc`.
 
 ::: {.callout-tip title="Name parts" collapse="true"}
@@ -106,7 +106,7 @@ Sources: the notes of each source below.
 
 ## EddyPro {#eddypro}
 
-EddyPro writes two result files in the same run, with one row per averaging period. The [L0](../L0.md) and [L1](../L1.md) runs of [fluxrun](../scripts/fluxrun.md) write both.
+EddyPro writes two result files in the same run, with one row per averaging period. The [L0](../L0.md) and [L1](../L1.md) runs of [fluxrun](../scripts/fluxrun.md) write both files.
 
 | | FLUXNET file | full_output file |
 |---|---|---|
@@ -122,17 +122,17 @@ EddyPro writes two result files in the same run, with one row per averaging peri
 - **Same value, two names:** the meaning of each full_output column names the matching column of the FLUXNET file, e.g. `co2_flux` is `FC`, `un_co2_flux` is `FC_UNCORR`. Where the units differ, the meaning gives the unit of the FLUXNET file.
 - **Header of the FLUXNET file:** column names only. The units come from the EddyPro source code.
 - **full_output, gases:** only the gases of the project have columns. The 4th gas carries its own label, e.g. `n2o_flux`.
-- **full_output, flags:** the tests of Vickers and Mahrt (1997) are one column per test, with one digit per variable (`spikes_hf`: `8` then u, v, w, ts, co2, h2o, ch4, 4th gas). The FLUXNET file has one column per variable, with one digit per test (`U_VM97_TEST`).
+- **full_output, flags:** each test of Vickers and Mahrt (1997) has one column, with one digit per variable (`spikes_hf`: `8` then u, v, w, ts, co2, h2o, ch4, 4th gas). The FLUXNET file has one column per variable, with one digit per test (`U_VM97_TEST`).
 - **full_output, custom columns:** the means of additional raw columns, e.g. `agc_mean`, come last.
 - **Not for upload as it is:** the file is not in the format for the FLUXNET upload. See [Sharing with FLUXNET](../Sharing_FLUXNET.md).
 
 ### Read first {#read-first}
 
 - **Missing values:** `-9999`. Exception: `9999` in `INST_LI7200_AGC_OR_RSSI` and `INST_LI7500_AGC_OR_RSSI` also means "not available".
-- **Gas statistics:** `<GAS>_MEAS_MEDIAN`, `_P25`, `_P75`, `_SIGMA` and the covariances with `_MEAS` are in the unit of the analyzer signal, given by `<GAS>_MEAS_TYPE`: `2` molar density in mmol m-3 (open path), `0` or `1` mixing ratio or mole fraction in µmol mol-1 (closed path). For H2O, `0` or `1` gives mmol mol-1.
+- **Gas statistics:** `<GAS>_MEAS_MEDIAN`, `_P25`, `_P75`, `_SIGMA` and the covariances with `_MEAS` are in the unit of the analyzer signal. `<GAS>_MEAS_TYPE` gives the unit: `2` molar density in mmol m-3 (open path), `0` or `1` mixing ratio or mole fraction in µmol mol-1 (closed path). For H2O, `0` or `1` gives mmol mol-1.
 - **CH4, N2O and COS (FLUXNET file):** fluxes in nmol m-2 s-1 and concentrations in nmol mol-1. Their statistics and covariances are in µmol mol-1, because EddyPro keeps these gases in ppm.
 - **Temperatures:** `T_SONIC`, `TA_EP`, `TDEW`, `T_CELL` and `T_SONIC_MEDIAN` in °C. `T_SONIC_SIGMA` and the covariances with `T_SONIC` in K. For an open-path analyzer, `T_CELL` and `PA_CELL` are the ambient values.
-- **Signs:** a positive flux goes up, away from the surface. `TAU` has the sign of cov(u, w) and is usually negative. `TSTAR` = H / (ρ cp u\*) is positive when H is positive; many books use the opposite sign.
+- **Signs:** a positive flux goes up, away from the surface. `TAU` has the sign of cov(u, w) and is usually negative. `TSTAR` = H / (ρ cp u\*) is positive when H is positive. Many books use the opposite sign.
 - **Names that do not tell the unit:** `SPECIFIC_HEAT_EVAP` is the latent heat of vaporisation (J kg-1). `FH2O_CELL_*` is in kg m-2 s-1, not mmol. `BADM_INST_SAMPLING_INT` is the acquisition frequency (Hz). `WD_SIGMA` is a standard deviation (°).
 - **Lengths:** path lengths, separations and tube lengths in cm, the tube diameter in mm, the flow rate in L min-1.
 - **Precision:** all numbers with 6 significant digits.
@@ -155,12 +155,12 @@ EddyPro writes two result files in the same run, with one row per averaging peri
 
 ### Correction stages {#correction-stages}
 
-Each flux of the EddyPro file has columns for the steps of the calculation. `FC` is the example; the other fluxes use the same suffixes.
+Each flux of the EddyPro file has columns for the steps of the calculation. `FC` is the example. The other fluxes use the same suffixes.
 
 1. `FC_UNCORR`: the covariance in flux units, without corrections (level 0).
 2. `FC_STAGE1`: after the spectral correction, for an open-path analyzer and for `TAU`. For a closed-path analyzer and for H, the same as level 0.
 3. `FC_STAGE2`: after the WPL correction. For H: after the humidity correction of the sonic temperature.
-4. `FC`: the final flux. `FC_SCF` is the spectral correction factor. For a closed-path analyzer and for H, the final flux is stage 2 times this factor.
+4. `FC`: the final flux. `FC_SCF` is the spectral correction factor. For a closed-path analyzer and for H, the final flux is stage 2 times `FC_SCF`.
 
 - `FC_RANDUNC_HF`: the random uncertainty of the level 0 flux.
 - `SC_SINGLE`: the storage from the concentration at the instrument height. See [L3.1](../L3.1.md).
@@ -168,15 +168,15 @@ Each flux of the EddyPro file has columns for the steps of the calculation. `FC`
 
 ### Columns of the project {#columns-of-the-project}
 
-- **4th gas:** its columns carry its label, e.g. `FN2O`, or `FCOS` for COS in the 4th gas. A run without a 4th gas writes the label `NONE`, and these columns are always `-9999`.
+- **4th gas:** its columns carry its label, e.g. `FN2O`, or `FCOS` for COS in the 4th gas. A run without a 4th gas writes the label `NONE`. The columns of the 4th gas are then always `-9999`.
 - **Custom columns:** `CUSTOM_<label>_MEAN` is the mean of an additional raw column, e.g. a diagnostic value or a flow rate. Label, meaning and unit come from the EddyPro project. EddyPro converts known types: air and cell temperature to K, pressures to Pa. Two raw columns with the same label give the same name twice.
-- **Biomet columns:** the means of the biomet data, e.g. `TA_1_1_1`, in FLUXNET units only if the project uses the FLUXNET labels.
+- **Biomet columns:** the means of the biomet data, e.g. `TA_1_1_1`. The units are FLUXNET units only if the project uses the FLUXNET labels.
 - **Older versions:** EddyPro 6.2 to 7.0.6 do not write `AIR_CP` and the `*_LGD` columns, and write `INST_LI7700_CLOCK_T_UNREG` instead of `INST_LI7700_BLOCK_T_UNREG`. This page is for 7.0.9.
 
 ## FLUXNET and ICOS products {#products}
 
-- **Products:** the half-hourly data files that FLUXNET and ICOS publish for a site. Both are made with the same software, ONEFlux (Pastorello et al., 2020), and use the same names.
-- **Files:** FLUXNET2015: `FLX_<site>_FLUXNET2015_FULLSET_HH_<years>_<version>.csv`. Products of 2025 on: `<network>_<site>_FLUXNET_FLUXMET_HH_<years>_<version>_<release>.csv`, e.g. `ICOS_CH-Dav_FLUXNET_FLUXMET_HH_1997-2024_v1.3_r1.csv` (network ICOS) or `EUF_CH-Lae_...` (European Fluxes Database). A `BIFVARINFO_HH` file of the same product describes each variable.
+- **Products:** the half-hourly data files that FLUXNET and ICOS publish for a site. Both products are made with the same software, ONEFlux (Pastorello et al., 2020). Both products use the same names.
+- **Files:** FLUXNET2015: `FLX_<site>_FLUXNET2015_FULLSET_HH_<years>_<version>.csv`. Products from 2025 on: `<network>_<site>_FLUXNET_FLUXMET_HH_<years>_<version>_<release>.csv`, e.g. `ICOS_CH-Dav_FLUXNET_FLUXMET_HH_1997-2024_v1.3_r1.csv` (network ICOS) or `EUF_CH-Lae_...` (European Fluxes Database). A `BIFVARINFO_HH` file of the same product describes each variable.
 - **Source FLUXNET, ICOS:** every name is listed once. The source ICOS marks the names that ICOS products use too. The columns of a file depend on what the site measures, not on the network.
 - **Placeholders:** `_XX` stands for the percentiles `05`, `16`, `25`, `50`, `75`, `84` and `95`; `_#` for the depth of a soil sensor, `1` the shallowest.
 - **USTAR:** `CUT` constant USTAR threshold across years, `VUT` variable threshold, one per year. `REF` is the most representative of the up to 40 versions, `USTAR50` the version with the 50th percentile threshold. See [L3.3](../L3.3.md).
@@ -189,22 +189,22 @@ Each flux of the EddyPro file has columns for the steps of the calculation. `FC`
 - **Inputs:** REddyProc expects its own input names, e.g. `Rg` for `SW_IN`, `Tair` for `TA`, `rH` for `RH` and `Ustar` for `USTAR`.
 - **`<S>`:** the USTAR scenario, `uStar` (threshold without bootstrap), `U05`, `U50` and `U95` (percentiles of the bootstrap). E.g. `NEE_U50_f`.
 - **Gap-filling of other variables:** each gap-filled variable gets the same nine columns (`_orig`, `_f`, `_fqc`, `_fall`, `_fall_qc`, `_fnum`, `_fsd`, `_fmeth`, `_fwin`). The table lists them for NEE, LE, H, Tair, VPD and Rg.
-- **Daytime parameters** (`FP_*`): estimated per window, for one USTAR scenario only: by default the first (`uStar`), set with `uStarScenKeep`.
-- **Units:** the units of the input data; the table gives the usual ones.
+- **Daytime parameters** (`FP_*`): estimated per window, for one USTAR scenario only. The default is the first scenario (`uStar`). `uStarScenKeep` sets the scenario.
+- **Units:** the units of the input data. The table gives the usual units.
 
 ## diive {#diive}
 
 - **Names:** the columns that the flux post-processing chain of [diive](../scripts/diive.md) v0.93.0 adds, for the CO2 flux `FC`. Other fluxes get the same names with their column, e.g. `FLAG_L2_LE_SSITC_TEST` or `LE_L3.1`.
-- **Placeholders:** `<FLUX>` the flux column, e.g. `FC`. The storage correction at L3.1 renames `FC` to `NEE`; other fluxes keep their name, e.g. `FCH4_L3.1`, `LE_L3.1_L3.2_QCF`; `<GAS>` its gas, e.g. `CO2`; `<S>` the USTAR scenario, e.g. `CUT_50` or `VUT_50`; `<GF>` the gap-filling method; `<M>` the partitioning variant, `DV` (diive), `OF` (ONEFlux) or `RP` (REddyProc).
+- **Placeholders:** `<FLUX>` the flux column, e.g. `FC`; `<GAS>` its gas, e.g. `CO2`; `<S>` the USTAR scenario, e.g. `CUT_50` or `VUT_50`; `<GF>` the gap-filling method; `<M>` the partitioning variant, `DV` (diive), `OF` (ONEFlux) or `RP` (REddyProc). The storage correction at L3.1 renames `FC` to `NEE`. Other fluxes keep their name, e.g. `FCH4_L3.1`, `LE_L3.1_L3.2_QCF`.
 - **Levels in the names:** each name carries the levels that were applied, e.g. `NEE_L3.1_L3.3_CUT_50_QCF_gfXG`: storage-corrected (L3.1), filtered with the final QCF after the USTAR filter (L3.3), gap-filled with XGBoost (L4.1). See [QCF](../QCF.md#names-in-diive).
 - **`_QCF` and `_QCF0`:** the flux filtered with the QCF, and the flux of the highest quality only.
 
 ## Sources {#sources}
 
 - **FLUXNET codes:** the [EFDC variable codes](https://www.europe-fluxdata.eu/home/guidelines/how-to-submit-data/variables-codes), December 2026; NEE, GPP, RECO and VPD from the FLUXNET products (Pastorello et al., 2020). The description of `FETCH_80` is corrected from 70 % to 80 %.
-- **EddyPro:** the source code of EddyPro 7.0.9: `init_fluxnet_file_rp.f90` (the header), `write_out_fluxnet.f90` and `write_out_fluxnet_fcc.f90` (the values). The FCC program writes the final file with the header of the RP program. In December 2026, they were compared with the headers of 4525 `_fluxnet_` files of 12 sites (2019 to 2026, EddyPro 6.2.0 to 7.0.9) and with the values of 77 files.
-- **EddyPro full_output:** names and units from the three header rows of `_full_output_` files of two sites, written in 2017 and 2024 (the 2024 file is part of the example data of diive). Meanings, quantities and kinds from the matching columns of the FLUXNET file. That `un_` fluxes are level 0 was checked with the values: `Tau` = `un_Tau` × `Tau_scf`, while `H` and `co2_flux` also contain the humidity and WPL corrections.
+- **EddyPro:** the source code of EddyPro 7.0.9: `init_fluxnet_file_rp.f90` (the header), `write_out_fluxnet.f90` and `write_out_fluxnet_fcc.f90` (the values). The FCC program writes the final file with the header of the RP program. In December 2026, the columns from these source files were compared with the headers of 4525 `_fluxnet_` files of 12 sites (2019 to 2026, EddyPro 6.2.0 to 7.0.9). The columns were also compared with the values of 77 files.
+- **EddyPro full_output:** names and units from the three header rows of `_full_output_` files of two sites, written in 2017 and 2024 (the 2024 file is part of the example data of diive). Meanings, quantities and kinds from the matching columns of the FLUXNET file. A check of the values showed that the `un_` fluxes are level 0: `Tau` = `un_Tau` × `Tau_scf`. `H` and `co2_flux` also contain the humidity and WPL corrections.
 - **Units:** written in one style for this page; the sources write them in different ways (see [Lookup table](#lookup)).
-- **FLUXNET, ICOS:** names, units and descriptions from `oneflux/metadata/var_info_definitions_hh.txt` of ONEFlux 1.3.7. The ICOS names were checked against the `BIFVARINFO_HH` files of two products of 2025/2026 (v1.3): CH-Dav (network ICOS, 248 variables) and CH-Lae (network EUF, 235 variables). Both describe their variables with the same text as ONEFlux 1.3.7, apart from spaces and four copied definitions of `_QC` flags; `SW_DIF` is in neither of the two. Copyright (c) 2014-2018, The Regents of the University of California, through Lawrence Berkeley National Laboratory; used under the [ONEFlux license](LICENSE-ONEFlux.txt). Quantity and kind added for this guide.
+- **FLUXNET, ICOS:** names, units and descriptions from `oneflux/metadata/var_info_definitions_hh.txt` of ONEFlux 1.3.7. The ICOS names were checked against the `BIFVARINFO_HH` files of two products of 2025/2026 (v1.3): CH-Dav (network ICOS, 248 variables) and CH-Lae (network EUF, 235 variables). Both products describe their variables with the same text as ONEFlux 1.3.7, apart from spaces and four copied definitions of `_QC` flags. `SW_DIF` is in neither of the two products. Copyright (c) 2014-2018, The Regents of the University of California, through Lawrence Berkeley National Laboratory; used under the [ONEFlux license](LICENSE-ONEFlux.txt). Quantity and kind were added for this guide.
 - **REddyProc:** names from the R code of REddyProc 1.3.4 (`EddyGapfilling.R`, `EddyPartitioning.R`, `PartitioningLasslop10.R`, `LRC_base.R`, `estimate_vpd_from_dew.R`), checked against the output of a run of its example data in December 2026. Meanings written for this guide from the code and its comments. The units of the light response parameters follow Lasslop et al. (2010).
-- **diive:** names from a run of the flux post-processing chain of diive v0.93.0 on its example data (all Level 2 tests, three outlier tests, USTAR detection, random forest, XGBoost and MDS, both partitioning methods), December 2026; meanings from the code and the [diive methods](https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md).
+- **diive:** names from a run of the flux post-processing chain of diive v0.93.0 on its example data (all Level 2 tests, three outlier tests, USTAR detection, random forest, XGBoost and MDS, both partitioning methods), December 2026. Meanings from the code and the [diive methods](https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md).

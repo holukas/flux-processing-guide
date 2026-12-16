@@ -4,7 +4,7 @@ tbl-colwidths: [20, 80]
 ---
 
 ::: {.callout-note title="Summary"}
-This page lists the abbreviations used in this guide and in common variable names, in alphabetical order. Each entry gives the full term and, where needed, a short explanation. Some abbreviations have more than one meaning; the entry gives each meaning with its context.
+The table lists the abbreviations of this guide and of common variable names, in alphabetical order. Each entry gives the full term and, where needed, a short explanation. Some abbreviations have more than one meaning. For these, the entry gives each meaning with its context.
 :::
 
 | Abbreviation | Meaning |

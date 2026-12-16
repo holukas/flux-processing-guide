@@ -3,7 +3,7 @@ title: "Raw data logging and conversion"
 ---
 
 ::: {.callout-note title="Summary"}
-Eddy covariance raw data from the sonic anemometer and the gas analyzers are logged on site at 20 Hz, with [sonicread](scripts/sonicread.md) (binary files, since 2004) or [rECord](scripts/rECord.md) (CSV files, since 2023). [bico](scripts/bico.md) converts the binary files to CSV files, which go to the [L0 preliminary run](L0.md) together with the [rECord](scripts/rECord.md) files.
+Eddy covariance raw data from the sonic anemometer and the gas analyzers are logged on site at 20 Hz. The logging script is [sonicread](scripts/sonicread.md) (binary files, since 2004) or [rECord](scripts/rECord.md) (CSV files, since 2023). [bico](scripts/bico.md) converts the binary files to CSV files. The converted CSV files and the [rECord](scripts/rECord.md) files go to the [L0 preliminary run](L0.md).
 :::
 
 - **Boxes:** 1 and 2 (logging), 3 and 16 (conversion) in the [processing chain](index.md).
@@ -25,8 +25,8 @@ Eddy covariance raw data from the sonic anemometer and the gas analyzers are log
 
 ## Conversion {#conversion}
 
-EddyPro cannot read the binary files from [sonicread](scripts/sonicread.md). [bico](scripts/bico.md) converts them to CSV files with a regular format. Files from [rECord](scripts/rECord.md) are already CSV files and skip this step. Details are on the [bico](scripts/bico.md) page.
+EddyPro cannot read the binary files from [sonicread](scripts/sonicread.md). [bico](scripts/bico.md) converts them to CSV files with a regular format. Files from [rECord](scripts/rECord.md) are already CSV files and do not need this conversion. The [bico](scripts/bico.md) page gives the details.
 
 ## Regular checks
 
-The data logger is checked regularly, e.g. once a week. The checks cover whether the logging script is running, whether data arrive from the sonic anemometer and each gas analyzer, whether the newest file is growing, whether there are files for each of the last 7 days, and how much disk space is left.
+The data logger is checked regularly, e.g. once a week. The checks cover whether the logging script runs and whether data arrive from the sonic anemometer and each gas analyzer. The checks also cover whether the newest file grows, whether there are files for each of the last 7 days, and how much disk space is left.

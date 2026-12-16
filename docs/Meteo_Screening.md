@@ -6,7 +6,7 @@ title: "Meteo screening"
 A [diive](scripts/diive.md) notebook screens each meteo variable from the raw bucket with outlier tests and corrections, and resamples it to 30 min. The screened data are uploaded to the processed bucket with the data version `meteoscreening_diive`.
 :::
 
-The raw data reach the database with [dataflow](scripts/dataflow.md).
+[dataflow](scripts/dataflow.md) uploads the raw data to the database.
 
 - **Boxes:** 11 and 12 in the [processing chain](index.md).
 - **Notebook:** `DatabaseInfluxStepwiseMeteoScreening.ipynb`, one variable at a time.
@@ -16,17 +16,17 @@ The raw data reach the database with [dataflow](scripts/dataflow.md).
 ## Steps
 
 1. The variable is downloaded from the raw bucket, in local time.
-2. The data are plotted. Without obvious outliers, the corrections or the resampling come next.
-3. The outlier tests the variable needs run one at a time. Each test shows a preview; `addflag()` keeps its flag.
+2. The data are plotted. If the data show no obvious outliers, the corrections or the resampling come next.
+3. The outlier tests that the variable needs run one at a time. Each test shows a preview, and `addflag()` keeps the flag of the test.
 4. The flags are combined into the overall flag QCF.
-5. Corrections are applied, if needed.
+5. If needed, corrections are applied.
 6. Optional: the radiation data are correlated with potential radiation, day by day, to find time shifts.
 7. The data are resampled to 30 min.
 8. The data are uploaded to the processed bucket, then downloaded again to check them.
 
 ## Outlier tests
 
-Each test flags a record with `0` (ok) or `2` (outlier). Some tests can run separately for day and night; day and night follow from the site coordinates.
+Each test flags a record with `0` (ok) or `2` (outlier). Some tests can run separately for day and night. Day and night are derived from the site coordinates.
 
 | Test | Flags |
 |---|---|
@@ -45,7 +45,7 @@ When the resolution of the data changes, e.g. from 10 min to 1 min, the moving-w
 
 ## Overall flag QCF
 
-- Combines the test flags: `0` good, `1` marginal, `2` bad. See [QCF](QCF.md).
+- QCF combines the test flags: `0` good, `1` marginal, `2` bad. See [QCF](QCF.md).
 - Records with QCF `2` are removed before the resampling.
 
 ## Corrections
@@ -58,12 +58,12 @@ When the resolution of the data changes, e.g. from 10 min to 1 min, the moving-w
 
 - **Target:** 30 min, with `TIMESTAMP_END`.
 - **Aggregation:** time-weighted mean, or sum for variables that add up over the interval, e.g. precipitation.
-- **Minimum coverage:** kept records must cover a set fraction of the 30 min (the notebook uses 50 %). Otherwise the value is missing.
+- **Minimum coverage:** the kept records must cover a set fraction of the 30 min (the notebook uses 50 %). If they do not, the 30-min value is missing.
 
 ## Upload
 
 - The screened data keep the variable name of the raw data, with the data version `meteoscreening_diive`.
-- **Older screened data** have the data version `meteoscreening_mst`, from the deprecated MeteoScreeningTool (MST). They are not corrected for everything, so problems can remain. Both versions are merged and checked in [additional meteo for dataset](Meteo_For_Dataset.md).
+- **Older screened data** have the data version `meteoscreening_mst`, from the deprecated MeteoScreeningTool (MST). The MST data are not corrected for everything, so problems can remain. Both versions are merged and checked in [additional meteo for dataset](Meteo_For_Dataset.md).
 - **Grafana:** the screened data also appear in the [Grafana dashboards](https://dataviews.swissfluxnet.ethz.ch), where both data versions can be shown next to each other.
 - The flags stay in the notebook and are not uploaded.
 - An upload replaces the screened data of the same variable and period. The raw data are not changed.

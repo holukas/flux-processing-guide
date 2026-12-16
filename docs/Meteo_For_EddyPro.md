@@ -3,7 +3,7 @@ title: "Meteo for EddyPro"
 ---
 
 ::: {.callout-note title="Summary"}
-A [diive](scripts/diive.md) notebook writes 6 screened meteo variables (`SW_IN`, `LW_IN`, `PPFD`, `RH`, `TA`, `PA`) to a CSV file for the [L1 final flux run](L1.md). EddyPro calls them biomet data and uses them to improve the flux calculation and corrections.
+A [diive](scripts/diive.md) notebook writes 6 screened meteo variables (`SW_IN`, `LW_IN`, `PPFD`, `RH`, `TA`, `PA`) to a CSV file for the [L1 final flux run](L1.md). EddyPro calls these variables biomet data. EddyPro uses them to improve the flux calculation and the corrections.
 :::
 
 - **Box:** 17 in the [processing chain](index.md).
@@ -28,20 +28,20 @@ The L1 final flux run of [fluxrun](scripts/fluxrun.md) gives EddyPro the 6 meteo
 
 ## Use in EddyPro {#uses}
 
-- **`SW_IN` and `LW_IN`:** the "multiple regression" version of the off-season uptake correction (Burba et al., 2008).
-- **`PPFD`:** day and night radiation load on the instrument surface. The off-season uptake correction uses it to pick its coefficients and to model the instrument surface temperature.
-- **`RH`, `TA` and `PA`:** replace the mean values that EddyPro would otherwise estimate from the eddy covariance data or from the site characteristics.
+- **`SW_IN` and `LW_IN`:** used in the "multiple regression" version of the off-season uptake correction (Burba et al., 2008).
+- **`PPFD`:** day and night radiation load on the instrument surface. The off-season uptake correction uses `PPFD` to select its coefficients and to model the instrument surface temperature.
+- **`RH`, `TA` and `PA`:** replace the mean values that EddyPro otherwise estimates from the eddy covariance data or from the site characteristics.
 - **`TA`:** also used, for example, in the WPL correction for IRGA75.
 
 Source: EddyPro v7.0 manual.
 
 ## Corrections first
 
-The 6 variables need the same corrections on the 30-min data as the [additional meteo for dataset](Meteo_For_Dataset.md#corrections-on-the-30-min-data), e.g. for logger clock errors or sensor changes, before they go to EddyPro.
+Before the 6 variables go to EddyPro, they need the same corrections on the 30-min data as the [additional meteo for dataset](Meteo_For_Dataset.md#corrections-on-the-30-min-data). Examples are the corrections for logger clock errors or sensor changes.
 
 ## The meteo file
 
-A CSV file with two header rows, variable names and units, e.g.:
+The meteo file is a CSV file with two header rows: variable names and units. Example:
 
 ```
 date,time,Lwin_1_1_1,PPFD_1_1_1,RH_1_1_1,Rg_1_1_1,Ta_1_1_1,Pa_1_1_1
@@ -50,7 +50,7 @@ yyyy-mm-dd,HH:MM,W+1m-2,umol+1m-2s-1,%,W+1m-2,C,kPa
 ```
 
 - **Quality-controlled:** all 6 variables come from the [meteo screening](Meteo_Screening.md).
-- **All 6 columns:** a column stays in the file even if the variable is missing completely, filled with `-9999`.
+- **All 6 columns:** a column stays in the file even if the variable is missing completely. The column is then filled with `-9999`.
 - **Missing values:** `-9999` (or `-9999.0`).
 - **Timestamp:** date and time without seconds.
 - **Units:** checked, especially for `PA` (Pa, hPa or kPa). See [the 6 variables](#variables) for the units EddyPro accepts.
@@ -60,14 +60,14 @@ yyyy-mm-dd,HH:MM,W+1m-2,umol+1m-2s-1,%,W+1m-2,C,kPa
 
 ## Import check in EddyPro
 
-- With a wrong format, EddyPro does not stop. It ignores the file and uses its own estimates instead, with no clear warning.
+- If the format is wrong, EddyPro does not stop. EddyPro ignores the file and uses its own estimates instead, without a clear warning.
 - The [fluxrun](scripts/fluxrun.md) log shows the line `1 biomet record(s) imported.` once per half-hour.
 
 ## Notes
 
 - **Gap-filled input:** gap-filled variables, e.g. `SW_IN`, `TA` and `PPFD`, give EddyPro a complete meteo input.
-- **Missing variables:** without data for a variable, e.g. `RH`, EddyPro estimates it from the eddy covariance data or the site characteristics. See [use in EddyPro](#uses).
-- **Missing PA:** with `PA` set to `-9999`, EddyPro calculates a constant pressure from the site altitude. Pressure measured in the IRGA box is an alternative that varies over the year. In one test, the two options gave minor differences in the cumulative CO2 and H2O fluxes.
+- **Missing variables:** if a variable has no data, e.g. `RH`, EddyPro estimates the variable from the eddy covariance data or the site characteristics. See [use in EddyPro](#uses).
+- **Missing PA:** if `PA` is set to `-9999`, EddyPro calculates a constant pressure from the site altitude. Pressure measured in the IRGA box is an alternative that varies over the year. In one test, the two options gave small differences in the cumulative CO2 and H2O fluxes.
 - **Meteo in the EddyPro output:** EddyPro writes the meteo variables only for records with flux results. Meteo data for sharing, e.g. with FLUXNET, are not taken from the EddyPro output.
 
 *To be written.*

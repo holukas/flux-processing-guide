@@ -4,7 +4,7 @@ tbl-colwidths: [15, 50, 35]
 ---
 
 ::: {.callout-note title="Summary"}
-Six scripts carry the data from the site to the flux product: two logging scripts on site ([sonicread](sonicread.md) and [rECord](rECord.md)), [bico](bico.md) for the conversion, [fluxrun](fluxrun.md) for the flux calculation, [dataflow](dataflow.md) for the meteo upload and [diive](diive.md) for the post-processing. The table gives the task and the repository of each script.
+Six scripts carry the data from the site to the flux product. The two logging scripts on site are [sonicread](sonicread.md) and [rECord](rECord.md). [bico](bico.md) is for the conversion, [fluxrun](fluxrun.md) for the flux calculation, [dataflow](dataflow.md) for the meteo upload and [diive](diive.md) for the post-processing.
 :::
 
 | Script | Task | Repository |

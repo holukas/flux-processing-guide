@@ -3,7 +3,7 @@ title: "Conventions"
 ---
 
 ::: {.callout-note title="Summary"}
-Local time in all steps is CET without daylight saving time, and the database stores timestamps in UTC, at the end of each period. Meteo variables are named `VAR_H_V_R`, each variable in the database carries a data version, and missing values in files for EddyPro and FLUXNET are `-9999`.
+Local time in all steps is CET without daylight saving time. The database stores timestamps in UTC, at the end of each averaging period. Meteo variables are named `VAR_H_V_R`. Each variable in the database carries a data version. Missing values in files for EddyPro and FLUXNET are `-9999`.
 :::
 
 ## Timestamps
@@ -11,8 +11,8 @@ Local time in all steps is CET without daylight saving time, and the database st
 - **Local time:** CET (UTC+1), all year, without daylight saving time.
 - **Database:** timestamps mark the end of the averaging period (`TIMESTAMP_END`), stored in UTC. Data are converted to UTC on upload and back to CET on download.
 - **EddyPro output:** `TIMESTAMP_END`.
-- **[diive](scripts/diive.md):** works internally with the middle of the period (`TIMESTAMP_MIDDLE`).
-- **Flux products:** `TIMESTAMP_MIDDLE`, CET. `09:15` covers 09:00 to 09:30. With end timestamps, a daily sum would count the record ending at midnight to the next day.
+- **[diive](scripts/diive.md):** works internally with the middle of the averaging period (`TIMESTAMP_MIDDLE`).
+- **Flux products:** `TIMESTAMP_MIDDLE`, CET. `09:15` covers 09:00 to 09:30. With end timestamps, a daily sum adds the record that ends at midnight to the next day.
 - **FLUXNET upload:** `TIMESTAMP_START` and `TIMESTAMP_END`, format `YYYYMMDDhhmm`, local standard time. See [Sharing with FLUXNET](Sharing_FLUXNET.md).
 
 ## Variable names
@@ -28,11 +28,11 @@ Meteo variables are named `VAR_H_V_R`:
 
 - **Examples:** `TA_T1_35_1`, `SWC_FF1_0.10_1`, `TS_GF2_0.50_1`.
 - **The position is read from the end** of the name, because some names carry extra parts.
-- **Sensor exchange:** a sensor replaced to continue a series, at the same position and height or depth, keeps the replicate number, also when it is another model. A new replicate is only for a sensor that measures in parallel or at another position. Source: data rules of the Swiss FluxNet sites, December 2026 (internal documentation).
+- **Sensor exchange:** a sensor that replaces another sensor at the same position and height or depth continues the series. The new sensor keeps the replicate number, also when it is another model. A new replicate number is only for a sensor that measures in parallel or at another position. Source: data rules of the Swiss FluxNet sites, December 2026 (internal documentation).
 - **Campbell loggers** do not allow `.` in names and use `x` instead, e.g. `0x02`.
 - **No special characters** such as umlauts in variable, site, file or folder names.
 - **Sites:** `CC-SSS`, e.g. `CH-DAV` in Swiss FluxNet. The official FLUXNET identifier is written `CH-Dav`.
-- **Other formats:** FLUXNET and EddyPro use numbers for the position, e.g. `TA_1_1_1`. There the second number is a level counted downward, not a height. See [variable names for FLUXNET](Sharing_FLUXNET.md#variable-names). [diive](scripts/diive.md) renames the variables for these formats, see [Biomet data](Meteo_For_EddyPro.md#variables).
+- **Other formats:** FLUXNET and EddyPro use numbers for the position, e.g. `TA_1_1_1`. In these formats, the second number is a level counted downward, not a height. See [variable names for FLUXNET](Sharing_FLUXNET.md#variable-names). [diive](scripts/diive.md) renames the variables for these formats. See [Biomet data](Meteo_For_EddyPro.md#variables).
 
 Source: [Swiss FluxNet naming convention](https://www.swissfluxnet.ethz.ch/index.php/data/variables/naming-convention/)
 

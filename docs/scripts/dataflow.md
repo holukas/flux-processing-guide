@@ -9,6 +9,6 @@ dataflow uploads meteo logger files to the InfluxDB database automatically, as a
 - **Steps:** scans folders for files, assigns a filetype to each file it recognizes, reads the variables in the file and uploads the data.
 - **Filetypes:** each filetype is defined in a configuration file.
 - **Database access:** the connection settings are kept separate from the configuration files, for security.
-- **Runs on:** the database server, automatically. It is never run by hand.
+- **Runs on:** the database server, automatically. dataflow is never run by hand.
 
 The source code of dataflow is not public.
