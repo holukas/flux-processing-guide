@@ -36,6 +36,7 @@ The pills at the bottom of the boxes show the time resolution of the data.
 - **[L1 · Final flux run](L1.md) (6, 7):** the final [fluxrun](scripts/fluxrun.md) run, with the refined settings, on the same raw data.
   - The L1 run also uses 6 meteo variables as input (17).
   - The result is the EddyPro output at 30 min. All later steps use this output.
+  - [L1.1](L1.md#l1.1): for an open-path IRGA, the CO2 fluxes are corrected for the self-heating of the sensor, where needed. L1.1 is not a box in the chart.
 
 ## Meteo
 

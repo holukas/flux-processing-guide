@@ -7,7 +7,7 @@ title: "Flux post-processing chain"
 :::
 
 - **Box:** 13 in the [processing chain](index.md).
-- **Input:** the EddyPro output of the [L1 final flux run](L1.md).
+- **Input:** the EddyPro output of the [L1 final flux run](L1.md). For an open-path IRGA, the CO2 fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where needed.
 - **Drivers:** screened meteo data from the [additional meteo for dataset](Meteo_For_Dataset.md), at L3.3, L4.1 and L4.2.
 - **Management data:** from the [management data](Management_Data.md). The management data were used at L4.1 in the past. At L3.2, they are so far only used as a reference.
 - **Runs on:** a local installation, on demand.
@@ -24,7 +24,7 @@ title: "Flux post-processing chain"
 | [L3.3](L3.3.md) | USTAR threshold detection, on nighttime NEE that passed the checks so far |
 | [L3.4](QCF.md#l3.4) | Overall quality flag QCF |
 | [L4.1](L4.1.md) | Gap-filling |
-| [L4.2](L4.2.md) | Partitioning (NEE and ET) |
+| [L4.2](L4.2.md) | Partitioning of NEE; of ET optional, not by default |
 
 ## Levels and flags
 
