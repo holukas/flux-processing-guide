@@ -13,6 +13,10 @@ resources:
   - eddypro-columns.js
 ---
 
+::: {.callout-important title="Units for 30-minute data only"}
+All units in the table are for half-hourly (30-minute) data. Data at other time resolutions use other units. The FLUXNET and ICOS products also come as daily, weekly, monthly and yearly files (`DD`, `WW`, `MM`, `YY`). In these files, e.g. NEE is in g C m-2 d-1 or g C m-2 y-1, not in µmol CO2 m-2 s-1.
+:::
+
 ::: {.callout-note title="Summary"}
 Eddy covariance data use many variable names: the general FLUXNET codes, the FLUXNET and ICOS data products, and the output columns of EddyPro, REddyProc and diive. EddyPro writes two files with different names. The table lists the half-hourly names of all these sources with their meaning, unit, quantity and kind. The table can be filtered by source, searched, sorted, copied and saved as CSV.
 :::
