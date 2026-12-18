@@ -3,7 +3,7 @@ title: "Flux Processing Guide"
 ---
 
 ::: {.callout-note title="Summary"}
-This guide describes the chain from raw eddy covariance and meteo data to quality-controlled fluxes and the flux product. The chart shows each step as a numbered box that links to its page.
+This guide is from the [Grassland Sciences group](https://gl.ethz.ch/) at ETH Zurich. It describes the chain from raw eddy covariance and meteo data to quality-controlled fluxes and the flux product. The chart shows each step as a numbered box that links to its page.
 :::
 
 Numbers in brackets refer to the boxes in the chart.

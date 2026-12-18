@@ -1,6 +1,6 @@
 # Flux Processing Guide
 
-Guide to processing eddy covariance and meteo data, from raw data to quality-controlled fluxes: bico, fluxrun, EddyPro, dataflow and diive.
+Guide to processing eddy covariance and meteo data, from raw data to quality-controlled fluxes: bico, fluxrun, EddyPro, dataflow and diive. From the [Grassland Sciences group](https://gl.ethz.ch/) at ETH Zurich.
 
 The guide is a Quarto website in `docs/`.
 
