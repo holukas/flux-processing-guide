@@ -90,6 +90,8 @@ Source: [EFDC, data submission, general information](https://www.europe-fluxdata
 
 ## Flux variables
 
+All FLUXNET codes, with units and meanings: [Variable names](data/EddyPro_FLUXNET_Columns.qmd#fluxnet-codes).
+
 | Variable | Unit | Description |
 |---|---|---|
 | `FC` | µmol CO2 m-2 s-1 | CO2 turbulent flux, without storage |
@@ -121,6 +123,8 @@ Source: [EFDC, data submission, general information](https://www.europe-fluxdata
 - **N2O and CH4 mole fractions:** it is not clear whether wet or dry mole fractions are expected.
 
 ## Meteo variables
+
+All FLUXNET codes, with units and meanings: [Variable names](data/EddyPro_FLUXNET_Columns.qmd#fluxnet-codes).
 
 | Variable | Unit | Description |
 |---|---|---|
@@ -192,15 +196,6 @@ Source: information from the EFDC database staff, by email.
 
 ## Processing at FLUXNET
 
-FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020). The columns of the half-hourly FLUXNET product are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products). These columns are the same in FLUXNET and ICOS products.
-
-1. **Level-3:**
-   - NEE from the storage correction (Papale et al., 2006).
-   - More quality flags and checks: spikes, and USTAR filtering flags for low turbulence, which add gaps.
-2. **Level-4:**
-   - Quality flags applied, e.g. spike removal (Papale et al., 2006).
-   - Gap-filling.
-   - Partitioning of NEE into gross primary production (GPP) and ecosystem respiration.
-   - Aggregation to other time resolutions.
-
-*To be written.*
+- **Pipeline:** FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020).
+- **Columns:** the columns of the products are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products).
+- **Same columns:** the new FLUXNET and ICOS products have the same columns. In older products, the columns were not always the same.
