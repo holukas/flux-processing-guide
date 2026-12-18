@@ -14,10 +14,10 @@ The flux product combines the fluxes from the [flux post-processing chain](Flux_
 
 ## Variables to include
 
-Variables widely used in ecosystem research, if available:
+Variables widely used in ecosystem research, if available. Units and meanings: [Variable names](data/EddyPro_FLUXNET_Columns.qmd).
 
 - **Fluxes:** NEE, GPP, RECO, LE, H, with flags that separate measured from gap-filled values.
-- **Meteo:** `TA`, `SW_IN`, `SW_OUT`, `LW_IN`, `LW_OUT`, `PPFD`, `RH`, `PA`, `PREC`, `SWC`, `TS`, `VPD`.
+- **Meteo:** `TA`, `SW_IN`, `SW_OUT`, `LW_IN`, `LW_OUT`, `PPFD_IN`, `RH`, `PA`, `P`, `SWC`, `TS`, `VPD`.
 - **Energy balance closure:** `G` and `NETRAD`.
 
 ## Sharing with FLUXNET
