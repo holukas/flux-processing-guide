@@ -150,7 +150,7 @@
       <g class="key-icon" transform="translate(756 84)"><circle cx="4" cy="5" r="3.2"/><path d="M7.2,5 H15 M12,5 V8 M14.5,5 V7.5"/></g><text class="lg" x="778" y="94">needs configs + configs_secret</text>
     </g>
     <g class="res"><rect x="20" y="104" width="45" height="16" rx="3"/><text x="42.5" y="115.5">30 min</text></g>
-    <text class="lg" x="74" y="116">time resolution of the data; high-res: mostly 1 min, sometimes 10 s or 30 min</text>
+    <text class="lg" x="74" y="116">time resolution of the data; high-res: mostly 1 min or 10 min, sometimes 10 s or 30 min</text>
     <g transform="translate(0 110)">
 
     <!-- lanes -->

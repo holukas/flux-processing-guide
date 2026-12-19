@@ -29,4 +29,11 @@ EddyPro cannot read the binary files from [sonicread](scripts/sonicread.md). [bi
 
 ## Regular checks
 
-The data logger is checked regularly, e.g. once a week. The checks cover whether the logging script runs and whether data arrive from the sonic anemometer and each gas analyzer. The checks also cover whether the newest file grows, whether there are files for each of the last 7 days, and how much disk space is left.
+The data logger is checked regularly, for example once a week. Each check confirms these conditions:
+
+- The logging script runs.
+- Data arrive from the sonic anemometer and from each gas analyzer.
+- The size of the newest file increases.
+- There is a file for each of the last 7 days.
+
+Each check also records the free disk space on the data logger.

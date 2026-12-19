@@ -5,7 +5,8 @@ A public Quarto website that documents the chain from raw eddy covariance and me
 ## Rules
 
 - **Public content.** Pages must be useful outside the group. Never add group-only details: database access, tokens, config folder paths, shared drive paths. Use placeholders where a site name or path is needed.
-- **Text:** short and plain, one fact per bullet. Use the `/llm-detox` skill. No invented numbers or claims; unknown details stay "*To be written.*".
+- **Text:** short and plain, one fact per bullet. No invented numbers or claims; unknown details stay "*To be written.*".
+- **Writing skills:** all new or changed text in the guide (pages, chart labels, CSV meanings) goes through two skills: `detox-llm` (no AI phrasing) and `simplified-technical-english` (ASD-STE100: short sentences, one idea per sentence, approved words). Where STE differs from a rule in this file, this file wins: neutral voice, passive where needed, no commands to the reader.
 - **Plain sentences:** no filler sentences that only announce the next one, e.g. "One of two logging scripts does this". Put the fact into the sentence itself. No vague references such as "both then go" or "this" or "they" without a clear noun: name the thing.
 - **Neutral voice:** no "you" or "your", and no commands to the reader. Describe what is done, in the passive where needed ("The logger is checked regularly"). Where a step runs: "a local installation, on demand" (add "or automatically" where the tool supports scheduled runs), not "your own computer".
 - **Labels and headings:** name the topic, not a question. No "What …", "Why …" or "How …" labels or headings (e.g. "Not in the files", not "What the files lack"; "Regular format", not "Why").
@@ -22,7 +23,7 @@ A public Quarto website that documents the chain from raw eddy covariance and me
 ## Layout
 
 - `docs/` is the Quarto project; `_quarto.yml` holds the sidebar. A new page must be added there. Output goes to `docs/_build/html` (gitignored).
-- `.claude/` is not in git: it lives in the external data folder `F:\Sync\luhk_work\dev-datalux-processing-guide\.claude\` and is linked into the repo root as a directory junction. On a new machine: `New-Item -ItemType Junction -Path .claude -Target <that folder>`.
+- `.claude/` is not in git: it lives in the external data folder `F:\Sync\luhk_work\dev-data\flux-processing-guide-data\.claude\` and is linked into the repo root as a directory junction. On a new machine: `New-Item -ItemType Junction -Path .claude -Target <that folder>`.
 - Sidebar: the home page, then Data collection (raw data logging and conversion, meteo logging and upload, management data), Processing levels (`Processing_Levels.md` as "Overview": the table of all levels L0 to L4.2 and the diive chain L2 to L4.2 in section `#chain`; then all levels in order, `L0.md`, `L1.md`, `L2.md` … `L4.2.md`; L3.4 is a section of `QCF.md`), Meteo preparation (screening, meteo for EddyPro, additional meteo for dataset), Flux product. The sidebar does not follow the chart lanes. Then Reference (Conventions, Sharing with FLUXNET, the data pages `data/*.md`, Abbreviations) and Scripts (`scripts/*.md`).
 - **QCF** (`QCF.md`): how the overall quality flag works. The steps that build a QCF (meteo screening, L2, L3.3, L3.4) link to it instead of repeating it.
 - **Processing chain:** `index.md` is the overview with the chart and one line per step. Step pages follow the order of the chart. Small neighbouring steps share a page, with a section per step: `Raw_Data_Logging.md` (logging and conversion), `Meteo_Logging.md` (logging and upload). Each step page names its box numbers, input, output, where it runs and the next step.

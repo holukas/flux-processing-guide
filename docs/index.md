@@ -20,7 +20,7 @@ Numbers in brackets refer to the boxes in the chart.
 The pills at the bottom of the boxes show the time resolution of the data.
 
 - **Eddy covariance raw data:** 20 Hz. From L0 on, the fluxes calculated from the raw data have a time resolution of 30 min.
-- **Meteo data:** high resolution (mostly 1 min, sometimes 10 s or 30 min) in the logger files, the upload and the raw bucket.
+- **Meteo data:** high resolution (mostly 1 min or 10 min, sometimes 10 s or 30 min) in the logger files, the upload and the raw bucket.
 - **From the meteo screening on:** 30 min. The screening resamples the data.
 
 ## Processing levels {#processing-levels}
