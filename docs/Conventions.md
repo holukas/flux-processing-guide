@@ -22,6 +22,40 @@ Local time in all steps is CET without daylight saving time. The database stores
 - **NEE:** negative when the ecosystem takes up CO2, positive when the ecosystem releases CO2.
 - **GPP and RECO:** positive. GPP = RECO − NEE.
 
+## Day and night {#day-and-night}
+
+- **Potential radiation `SW_IN_POT`:** the radiation at the top of the atmosphere. [diive](scripts/diive.md) calculates `SW_IN_POT` from the site coordinates and the true solar time, as ONEFlux does. The value is the mean over each averaging period.
+- **Two kinds of night:** the flags and filters of [diive](scripts/diive.md) use `SW_IN_POT`. The published methods for the USTAR detection, the gap-filling and the partitioning have their own definitions of night. These definitions are part of each method.
+
+### Flags and filters
+
+- **One rule:** all flags and filters of [diive](scripts/diive.md) use the same night: `SW_IN_POT` below 20 W m-2. `SW_IN_POT` is never missing, so every record is day or night.
+
+| Step | Night | Setting |
+|---|---|---|
+| [QCF](QCF.md#day-and-night), day and night settings | `SW_IN_POT` below 20 W m-2 | the threshold can be changed; a measured radiation can replace `SW_IN_POT` |
+| [L3.2](L3.2.md), tests for day and night, negative values at night | `SW_IN_POT` below 20 W m-2 | always `SW_IN_POT` |
+| [Meteo screening](Meteo_Screening.md), outlier tests and QCF | `SW_IN_POT` below 20 W m-2 | |
+| Meteo screening, radiation offset | sun below the horizon | |
+| EddyPro column `NIGHT` | set in EddyPro, see [variable names](data/EddyPro_FLUXNET_Columns.qmd) | |
+
+### Fixed by the method
+
+These thresholds use the measured `SW_IN`. They are fixed, so that the results stay the same as in ONEFlux, REddyProc and the publications. [diive](scripts/diive.md) uses the same values as the source.
+
+| Step | Night | Source |
+|---|---|---|
+| [L3.3](L3.3.md), USTAR detection, moving point method (ONEFlux) | `SW_IN` below 10 W m-2 | ONEFlux, `ustar_mp`, `SWIN_FOR_NIGHT` |
+| L3.3, USTAR detection, change point method (ONEFlux) | `SW_IN` below 5 W m-2 | ONEFlux, `ustar_cp`, `launch.m` |
+| L3.3, USTAR detection (REddyProc) | `SW_IN` below 10 W m-2 | REddyProc, `swThr` |
+| [L4.1](L4.1.md), MDS, symmetric mean | day: `SW_IN` 20 W m-2 and above | Vekuri et al. [@vekuri2023] |
+| [L4.2](L4.2.md), nighttime method, `diive` and `oneflux` | `SW_IN` below 10 W m-2 and sun below the horizon | ONEFlux, `partition/nighttime.py` |
+| L4.2, nighttime method, `reddyproc` | `SW_IN` 10 W m-2 or below and `SW_IN_POT` 0 | REddyProc; the paper uses 20 W m-2 [@reichstein2005] |
+| L4.2, daytime method, `diive` and `oneflux` | `SW_IN` 4 W m-2 or below | ONEFlux, `partition/daytime.py`; Lasslop et al. [@lasslop2010] |
+| L4.2, daytime method, `reddyproc` | `SW_IN` 4 W m-2 or below and `SW_IN_POT` 0 | REddyProc; Lasslop et al. [@lasslop2010] |
+
+Sources: diive code, `potrad` (`diive/variables/radiation.py`), the QCF, the outlier tests, the USTAR detection, the MDS gap-filling and the partitioning; ONEFlux code, v1.3.7-rc; REddyProc code, v1.3.4
+
 ## Variable names
 
 Meteo variables are named `VAR_H_V_R`:

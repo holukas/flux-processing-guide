@@ -48,7 +48,7 @@ The QCF counts the hard flags and the soft flags of each record:
 - **Two settings:** `daytime_accept_qcf_below` and `nighttime_accept_qcf_below`. A record with a QCF equal to or above the setting gets QCF `2`.
 - **Values:** `2` keeps QCF `0` and `1`. `1` keeps QCF `0` only.
 - **The QCF changes:** with the setting `1`, a record with QCF `1` gets QCF `2`. The QCF column shows this, not only the filtered variable.
-- **Night:** potential radiation `SW_IN_POT` below 20 W m-2. By default, the chain calculates `SW_IN_POT` from the site coordinates. A measured radiation column can replace it (`swin_col` of `init_flux_data`).
+- **Night:** potential radiation `SW_IN_POT` below 20 W m-2. Other steps use other definitions, see [day and night](Conventions.md#day-and-night). By default, the chain calculates `SW_IN_POT` from the site coordinates. A measured radiation column can replace it (`swin_col` of `init_flux_data`).
 - **No day and night:** without a radiation column, the two settings do not apply. Only QCF `2` is rejected.
 - **Values in diive:**
 
