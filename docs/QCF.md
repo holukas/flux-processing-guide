@@ -78,8 +78,6 @@ L3.4 combines all flags of the fluxes into the final overall quality flag QCF.
 - **One QCF per flux**, and per USTAR scenario.
 - **Next step:** [L4.1](L4.1.md).
 
-*To be written.*
-
 ## Results
 
 - **Filtered variable:** the variable without the records with QCF `2`. The [day and night](#day-and-night) settings decide whether records with QCF `1` stay. The gap-filling in [L4.1](L4.1.md) uses the filtered fluxes.
@@ -99,5 +97,3 @@ For fluxes, e.g. for NEE and the USTAR scenario `CUT_50`:
 `NEE_L3.1` is the storage-corrected NEE from [L3.1](L3.1.md). The names carry `L3.3`, the last level with test flags.
 
 Source: diive code, class `FlagQCF` (`diive/preprocessing/qaqc/qcf.py`) and function `init_flux_data` (`diive/flux/postprocessingchain/levels/_init.py`); [diive notebook `FluxPostProcessingChain.ipynb`](https://github.com/holukas/diive/blob/indev/notebooks/FluxPostProcessingChain.ipynb)
-
-*To be written.*

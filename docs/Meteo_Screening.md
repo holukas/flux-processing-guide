@@ -45,7 +45,7 @@ When the resolution of the data changes, e.g. from 10 min to 1 min, the moving-w
 
 ## Overall flag QCF
 
-- QCF combines the test flags: `0` good, `1` marginal, `2` bad. See [QCF](QCF.md).
+- QCF combines the test flags. The tests give only `0` or `2`, so the QCF is `0` (best) or `2` (bad). See [QCF](QCF.md).
 - Records with QCF `2` are removed before the resampling.
 
 ## Corrections

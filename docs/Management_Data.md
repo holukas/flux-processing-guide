@@ -24,5 +24,3 @@ Tree-based gap-filling models in [L4.1](L4.1.md) need the management as a time s
 3. **Time since the event:** for each event, the time since its last occurrence is counted, e.g. `TIMESINCE_MGMT_MOWING`. The time since the event relates each record to past events.
 4. **Half-hourly:** the daily data are converted to 30 min, with `TIMESTAMP_MIDDLE`.
 5. **Several fields:** if the footprint covers fields with different management, the wind direction is used to select the field that the wind comes from, e.g. `_FOOTPRINT` variables.
-
-*To be written.*

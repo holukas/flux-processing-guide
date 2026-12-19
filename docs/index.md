@@ -55,7 +55,7 @@ The fluxes pass through processing levels, from L0 (preliminary fluxes) to L4.2 
 ## Management
 
 - **[Management data](Management_Data.md) (15):** field records.
-  - The management data are used at L3.2 (outlier flagging) and L4.1 (gap-filling).
+  - The management data were used at L4.1 (gap-filling) in the past. At L3.2 (outlier flagging), they are so far only used as a reference.
   - Relevant management data also go into the flux product.
 
 ## Flux processing

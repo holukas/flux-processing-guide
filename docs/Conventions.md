@@ -15,6 +15,12 @@ Local time in all steps is CET without daylight saving time. The database stores
 - **Flux products:** `TIMESTAMP_MIDDLE`, CET. `09:15` covers 09:00 to 09:30. With end timestamps, a daily sum adds the record that ends at midnight to the next day.
 - **FLUXNET upload:** `TIMESTAMP_START` and `TIMESTAMP_END`, format `YYYYMMDDhhmm`, local standard time. See [Sharing with FLUXNET](Sharing_FLUXNET.md).
 
+## Signs
+
+- **Fluxes:** a positive flux goes up, away from the surface. A negative flux goes down, into the surface.
+- **NEE:** negative when the ecosystem takes up CO2, positive when the ecosystem releases CO2.
+- **GPP and RECO:** positive. GPP = RECO − NEE.
+
 ## Variable names
 
 Meteo variables are named `VAR_H_V_R`:

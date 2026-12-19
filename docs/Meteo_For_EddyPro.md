@@ -31,7 +31,8 @@ The L1 final flux run of [fluxrun](scripts/fluxrun.md) gives EddyPro the 6 meteo
 - **`SW_IN` and `LW_IN`:** used in the "multiple regression" version of the off-season uptake correction [@burba2008].
 - **`PPFD`:** day and night radiation load on the instrument surface. The off-season uptake correction uses `PPFD` to select its coefficients and to model the instrument surface temperature.
 - **`RH`, `TA` and `PA`:** replace the mean values that EddyPro otherwise estimates from the eddy covariance data or from the site characteristics.
-- **`TA`:** also used, for example, in the WPL correction for IRGA75.
+- **`TA`:** also used, for example, in the WPL correction for open-path IRGAs, e.g. the LI-7500.
+- **In the L1 run:** the off-season uptake correction is not used. See [L1.1](L1.md#l1.1). From the uses above, `SW_IN`, `LW_IN` and `PPFD` then have no effect on the fluxes.
 
 Source: EddyPro v7.0 manual.
 
@@ -46,7 +47,7 @@ The meteo file is a CSV file with two header rows: variable names and units. Exa
 ```
 date,time,Lwin_1_1_1,PPFD_1_1_1,RH_1_1_1,Rg_1_1_1,Ta_1_1_1,Pa_1_1_1
 yyyy-mm-dd,HH:MM,W+1m-2,umol+1m-2s-1,%,W+1m-2,C,kPa
-2020-01-01,00:30,309.09,0.019,100,3.56,-0.10,98.64
+2020-01-01,00:30,309.09,0,100,0,-0.10,98.64
 ```
 
 - **Quality-controlled:** all 6 variables come from the [meteo screening](Meteo_Screening.md).
@@ -65,9 +66,7 @@ yyyy-mm-dd,HH:MM,W+1m-2,umol+1m-2s-1,%,W+1m-2,C,kPa
 
 ## Notes
 
-- **Gap-filled input:** gap-filled variables, e.g. `SW_IN`, `TA` and `PPFD`, give EddyPro a complete meteo input.
+- **Gaps:** the [meteo screening](Meteo_Screening.md) does not fill gaps, so the file can have gaps. Gap-filled variables, e.g. `SW_IN`, `TA` and `PPFD`, give EddyPro a complete meteo input.
 - **Missing variables:** if a variable has no data, e.g. `RH`, EddyPro estimates the variable from the eddy covariance data or the site characteristics. See [use in EddyPro](#uses).
 - **Missing PA:** if `PA` is set to `-9999`, EddyPro calculates a constant pressure from the site altitude. Pressure measured in the IRGA box is an alternative that varies over the year. In one test, the two options gave small differences in the cumulative CO2 and H2O fluxes.
 - **Meteo in the EddyPro output:** EddyPro writes the meteo variables only for records with flux results. Meteo data for sharing, e.g. with FLUXNET, are not taken from the EddyPro output.
-
-*To be written.*
