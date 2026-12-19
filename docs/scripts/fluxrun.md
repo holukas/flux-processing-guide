@@ -48,6 +48,6 @@ fluxrun decompresses the `.gz` files itself during the flux calculation, so the 
 
 ## Output
 
-The EddyPro fluxnet output file (30 min) goes to the [flux post-processing chain](../Flux_Post_Processing_Chain.md) in [diive](diive.md).
+The EddyPro fluxnet output file (30 min) goes to the [flux post-processing chain](../Processing_Levels.md#chain) in [diive](diive.md).
 
 Source code and installation: [github.com/holukas/fluxrun](https://github.com/holukas/fluxrun)

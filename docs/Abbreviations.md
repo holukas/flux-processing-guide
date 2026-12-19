@@ -30,6 +30,7 @@ The table lists the abbreviations of this guide and of common variable names, in
 | IRGA | Infrared gas analyzer |
 | IU | Instrument units: the raw unit of a sensor signal, e.g. mV; in ICOS variable names |
 | JSB | JSBACH, a land surface model; in the FLUXNET and ICOS products, longwave radiation calculated with its algorithm, e.g. `LW_IN_JSB` |
+| L0 … L4.2 | Processing levels of the fluxes in this guide, for example L1 for the final fluxes. See [processing levels](Processing_Levels.md#levels) |
 | LE | Latent heat flux |
 | LGR | Los Gatos Research laser analyzer |
 | MAX | Maximum, e.g. `WS_MAX`. In EddyPro also the end of the time lag window, e.g. `CO2_TLAG_MAX` |

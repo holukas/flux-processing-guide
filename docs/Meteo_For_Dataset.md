@@ -10,7 +10,7 @@ title: "Additional meteo for dataset"
 - **Notebooks:** `DatabaseInfluxDownloadSpecificVars.ipynb` and `DatabaseInfluxDownloadAllVarsOfMeasurements.ipynb`.
 - **Input:** screened meteo data from the processed bucket, 30 min, both data versions.
 - **Runs on:** a local installation, on demand. The notebooks need the `configs` and `configs_secret` folders.
-- **Next step:** [flux post-processing chain](Flux_Post_Processing_Chain.md) and [flux product](Flux_Product.md).
+- **Next step:** [flux post-processing chain](Processing_Levels.md#chain) and [flux product](Flux_Product.md).
 
 ## Steps
 

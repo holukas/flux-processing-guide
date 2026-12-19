@@ -23,6 +23,10 @@ The pills at the bottom of the boxes show the time resolution of the data.
 - **Meteo data:** high resolution (mostly 1 min, sometimes 10 s or 30 min) in the logger files, the upload and the raw bucket.
 - **From the meteo screening on:** 30 min. The screening resamples the data.
 
+## Processing levels {#processing-levels}
+
+The fluxes pass through processing levels, from L0 (preliminary fluxes) to L4.2 (partitioning). L3.4 gives the quality-checked measured fluxes. From L4.1 on, the fluxes also contain modeled values. The [processing levels](Processing_Levels.md#levels) page lists all levels.
+
 ## Eddy covariance
 
 - **[Raw data logging](Raw_Data_Logging.md) (1, 2):** a logging script on the data logger at the site records the raw data at 20 Hz.
@@ -56,7 +60,7 @@ The pills at the bottom of the boxes show the time resolution of the data.
 
 ## Flux processing
 
-- **[Flux post-processing chain](Flux_Post_Processing_Chain.md) (13):** the notebook `FluxPostProcessingChain.ipynb` processes the L1 fluxes from L2 to L4.2.
+- **[Flux post-processing chain](Processing_Levels.md#chain) (13):** the notebook `FluxPostProcessingChain.ipynb` processes the L1 fluxes from L2 to L4.2.
   - Meteo drivers are used at L3.3 (USTAR threshold), L4.1 (gap-filling) and L4.2 (partitioning).
 - **[Flux product](Flux_Product.md) (14):** fluxes, meteo data and management data.
 
