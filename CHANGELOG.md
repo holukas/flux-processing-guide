@@ -2,6 +2,11 @@
 
 Changes to the Flux Processing Guide, newest first. Every push to `main` publishes the site.
 
+## 2026-12-19
+
+- **bico:** how bico converts the raw integers to physical units, with a link to the data-block specs in the bico repository.
+- **sonicread:** the manuals of sonicread and of the QCL and LGR acquisition programs, copied from swissfluxnet.ethz.ch to `docs/scripts/manuals/`.
+
 ## 2026-12-16
 
 - **QCF, corrected against the diive code:** one to three soft flags give QCF `1`, four or more give QCF `2` (the page said two and three). Hard and soft now name the flag value (`2` and `1`), not the test. The day and night rule is now the two settings `daytime_accept_qcf_below` and `nighttime_accept_qcf_below`, with the values that the diive notebook and functions use, instead of a fixed rule for NEE. A setting of `1` changes QCF `1` to `2`. L4.1 links to these settings.
