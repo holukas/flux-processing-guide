@@ -66,3 +66,26 @@ See [tools](#tools).
 - **ONEFlux** [@pastorello2020]: the pipeline FLUXNET and ICOS use for their post-processing. See [Sharing with FLUXNET](Sharing_FLUXNET.md).
 
 Sources: [diive notebook `FluxPostProcessingChain.ipynb`](https://github.com/holukas/diive/blob/indev/notebooks/FluxPostProcessingChain.ipynb); [diive flux post-processing methods](https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md); Wutzler et al. [@wutzler2018]; Pastorello et al. [@pastorello2020]
+
+### Differences to ONEFlux {#oneflux}
+
+The diive chain follows ONEFlux in many steps, but it differs in others. FLUXNET and ICOS products come from ONEFlux. The table compares the diive notebook with ONEFlux.
+
+| Topic | diive | ONEFlux |
+|---|---|---|
+| Storage term ([L3.1](L3.1.md)) | added to NEE, LE, H, N2O and CH4 | added to NEE only |
+| USTAR scenarios ([L3.3](L3.3.md)) | three thresholds: `CUT_16`, `CUT_50`, `CUT_84` | 40 thresholds; `REF`, `USTAR50` and the 16th and 84th percentiles of the 40 NEE versions; CUT and VUT |
+| After low turbulence | the first record above the threshold is kept | this record is flagged |
+| MDS gap-filling ([L4.1](L4.1.md)) | symmetric mean by day [@vekuri2023]; long gaps stay filled; `VPD` in kPa | mean; long gaps stay missing; `VPD` in hPa |
+| Gap-filling methods | MDS, random forest and XGBoost side by side; partitioning and uncertainty from XGBoost | MDS only |
+| Meteo drivers | gap-filled with XGBoost ([additional meteo for dataset](Meteo_For_Dataset.md)) | MDS or downscaled ERA data |
+| Partitioning ([L4.2](L4.2.md)) | variant `diive`: ONEFlux with one fix | ONEFlux, on MDS-filled NEE |
+| Night | mostly `SW_IN_POT` below 20 W m-2, see [day and night](Conventions.md#day-and-night) | from `SW_IN_POT`; nighttime partitioning: `SW_IN` below 10 W m-2 |
+| Timestamps | `TIMESTAMP_MIDDLE`, CET | `TIMESTAMP_START` and `TIMESTAMP_END`, local standard time |
+| Flags | QCF `0`, `1`, `2` for measured records; `ISFILLED` for gap-filled records | `_QC`: `0` measured, `1` to `3` quality of the gap-filling |
+| Random uncertainty | methods 1 to 4; lower limit 2 flux units | methods 1 and 2; lower limit 10 W m-2 for LE and H |
+| Joint uncertainty | from `CUT_16` and `CUT_84` | from the 16th and 84th percentiles of the 40 NEE versions |
+| Energy balance closure | no corrected LE and H | `LE_CORR` and `H_CORR` |
+| Aggregation | 30 min only | daily, weekly, monthly and yearly products |
+
+Sources: diive code and notebook `FluxPostProcessingChain.ipynb`; ONEFlux code, v1.3.7-rc

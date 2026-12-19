@@ -13,6 +13,7 @@ The flux product combines the fluxes from the [flux post-processing chain](Proce
 - **Timestamps:** `TIMESTAMP_MIDDLE`, CET. See [Conventions](Conventions.md).
 - **Signs:** a positive flux goes up. NEE is negative for uptake, GPP and RECO are positive. See [signs](Conventions.md#signs).
 - **QCF:** `2` by day and `2` by night, so records with QCF `0` and `1` are kept. See [day and night](QCF.md#day-and-night). A product with other values states them.
+- **FLUXNET and ICOS products:** the processing differs in some steps, see [differences to ONEFlux](Processing_Levels.md#oneflux).
 - **NEE, GPP and RECO:** the USTAR scenario, the gap-filling method and the partitioning variant are chosen per site. Each flux product states its choice. See [three USTAR scenarios](L3.3.md#three-ustar-scenarios), [L4.1](L4.1.md) and [L4.2](L4.2.md).
 
 ## Variables to include
