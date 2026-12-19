@@ -4,6 +4,7 @@ Changes to the Flux Processing Guide, newest first. Every push to `main` publish
 
 ## 2026-12-19
 
+- **L0:** example of the N2O lag of an LGR analyzer at CH-OE2, with two plots (`docs/images/`): episodic bursts give a clear lag, the 0.05-s histogram gives the constant lag, and the method of Vitale et al. (2024) is in test as a dynamic alternative. The reference is listed at the end of the page; the section title "References" is set for the whole site.
 - **bico:** how bico converts the raw integers to physical units, with a link to the data-block specs in the bico repository.
 - **sonicread:** the manuals of sonicread and of the QCL and LGR acquisition programs, copied from swissfluxnet.ethz.ch to `docs/scripts/manuals/`.
 
