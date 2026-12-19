@@ -30,11 +30,13 @@ Local time in all steps is CET without daylight saving time. The database stores
 ### Flags and filters
 
 - **One rule:** all flags and filters of [diive](scripts/diive.md) use the same night: `SW_IN_POT` below 20 W m-2. `SW_IN_POT` is never missing, so every record is day or night.
+- **One flag:** the flux post-processing chain writes the flag `NIGHTTIME` once, at its start. All its steps read this flag, and the output contains it. The EddyPro column `NIGHT` is not used.
 
 | Step | Night | Setting |
 |---|---|---|
-| [QCF](QCF.md#day-and-night), day and night settings | `SW_IN_POT` below 20 W m-2 | the threshold can be changed; a measured radiation can replace `SW_IN_POT` |
-| [L3.2](L3.2.md), tests for day and night, negative values at night | `SW_IN_POT` below 20 W m-2 | always `SW_IN_POT` |
+| [QCF](QCF.md#day-and-night), day and night settings | `NIGHTTIME`: `SW_IN_POT` below 20 W m-2 | the threshold can be changed |
+| [L3.2](L3.2.md), tests for day and night, negative values at night | `NIGHTTIME` | |
+| [L4.1](L4.1.md), XGBoost with wet nights | `NIGHTTIME` | |
 | [Meteo screening](Meteo_Screening.md), outlier tests and QCF | `SW_IN_POT` below 20 W m-2 | |
 | Meteo screening, radiation offset | sun below the horizon | |
 | EddyPro column `NIGHT` | set in EddyPro, see [variable names](data/EddyPro_FLUXNET_Columns.qmd) | |
