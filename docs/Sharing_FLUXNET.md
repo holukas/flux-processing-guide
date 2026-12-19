@@ -8,7 +8,7 @@ The L1 fluxes and the meteo data are uploaded to FLUXNET through the European Fl
 
 ## Upload content
 
-- **L1 fluxes:** not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
+- **L1 fluxes:** for an open-path IRGA, the CO2 fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where it was applied. Not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
 - **Clearly wrong data:** set to `-9999` before the upload, e.g. fluxes from a defective sensor that still produced data, or periods with low signal strength ("soft QC").
 - **Flux variables:** from the EddyPro output, renamed to FLUXNET codes. Only the most relevant variables are uploaded, not all of them.
 - **The EddyPro `*_fluxnet_*` file** cannot be uploaded as it is, despite its name. Its columns: [Output columns](data/EddyPro_FLUXNET_Columns.qmd#eddypro). For older years, that file has [empty SSITC flags](L1.md#known-issues).
