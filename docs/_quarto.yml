@@ -71,8 +71,10 @@ website:
       - text: Repository
         href: https://github.com/holukas/flux-processing-guide
 
-language:
-  section-title-footnotes: "References"
+bibliography: references.bib
+csl: references.csl
+reference-section-title: References
+citations-hover: true
 
 format:
   html:

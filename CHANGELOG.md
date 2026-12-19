@@ -4,6 +4,9 @@ Changes to the Flux Processing Guide, newest first. Every push to `main` publish
 
 ## 2026-12-19
 
+- **rECord:** new section "Differences to sonicread". The Operation section is checked against rECord 0.4.16: time of a row from the file name, record check, alignment of the analyzer records, status values and the once-per-second summary for display programs.
+- **References:** one shared file `docs/references.bib` and the style `docs/references.csl`. A reference appears as a superscript number, a second citation of the same paper reuses its number, and each page lists its references with DOI links under "References". L0 and sonicread use it; the other pages still cite inline.
+- **sonicread:** new section "Operation" from the manual of version 9.04 (configuration, merge of the analyzer records, status codes, new files, settings, monitoring). Eugster & Plüss (2010) is listed under References at the end of the page.
 - **L0:** example of the N2O lag of an LGR analyzer at CH-OE2, with two plots (`docs/images/`): episodic bursts give a clear lag, the 0.05-s histogram gives the constant lag, and the method of Vitale et al. (2024) is in test as a dynamic alternative. The reference is listed at the end of the page; the section title "References" is set for the whole site.
 - **bico:** how bico converts the raw integers to physical units, with a link to the data-block specs in the bico repository.
 - **sonicread:** the manuals of sonicread and of the QCL and LGR acquisition programs, copied from swissfluxnet.ethz.ch to `docs/scripts/manuals/`.
