@@ -28,7 +28,7 @@ The L1 final flux run of [fluxrun](scripts/fluxrun.md) gives EddyPro the 6 meteo
 
 ## Use in EddyPro {#uses}
 
-- **`SW_IN` and `LW_IN`:** used in the "multiple regression" version of the off-season uptake correction (Burba et al., 2008).
+- **`SW_IN` and `LW_IN`:** used in the "multiple regression" version of the off-season uptake correction [@burba2008].
 - **`PPFD`:** day and night radiation load on the instrument surface. The off-season uptake correction uses `PPFD` to select its coefficients and to model the instrument surface temperature.
 - **`RH`, `TA` and `PA`:** replace the mean values that EddyPro otherwise estimates from the eddy covariance data or from the site characteristics.
 - **`TA`:** also used, for example, in the WPL correction for IRGA75.

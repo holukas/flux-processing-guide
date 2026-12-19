@@ -196,6 +196,6 @@ Source: information from the EFDC database staff, by email.
 
 ## Processing at FLUXNET
 
-- **Pipeline:** FLUXNET processes the data with the ONEFlux pipeline (Pastorello et al., 2020).
+- **Pipeline:** FLUXNET processes the data with the ONEFlux pipeline [@pastorello2020].
 - **Columns:** the columns of the products are listed in [Variable names](data/EddyPro_FLUXNET_Columns.qmd#products).
 - **Same columns:** the new FLUXNET and ICOS products have the same columns. In older products, the columns were not always the same.

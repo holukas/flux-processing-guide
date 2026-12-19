@@ -37,6 +37,9 @@
       <name sort-separator=", " delimiter=", " and="symbol" initialize-with=". " delimiter-precedes-last="never" name-as-sort-order="all"/>
       <label form="short" prefix=", "/>
       <et-al font-style="italic"/>
+      <substitute>
+        <names variable="editor"/>
+      </substitute>
     </names>
   </macro>
   <macro name="access">
