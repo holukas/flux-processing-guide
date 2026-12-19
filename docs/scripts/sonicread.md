@@ -24,7 +24,8 @@ sonicread runs on the data logger at the site and writes all instruments into on
 - **One record:** sonicread adds the newest record of each gas analyzer to each record of the sonic anemometer. The sonic anemometer sets the time steps.
 - **Late analyzer records:** if no new analyzer record has arrived, sonicread copies the previous one and sets the status code `0040`. After 5 copies in a row, the analyzer data are missing (code `0200`), and the analyzer block has only 2 bytes.
 - **Checks:** sonicread checks the record numbers of the sonic anemometer for errors.
-- **New file:** sonicread opens a new file after a set number of hours (`CHANGEFILE`, usually 6). With 6 hours, the files start at 00:00, 06:00, 12:00 and 18:00 UTC.
+- **New file:** sonicread opens a new file after a set number of hours (`CHANGEFILE`, usually 6). The files follow fixed 6-hour blocks, e.g. starting at 01:00, 07:00, 13:00 and 19:00 CET. A file never starts at midnight.
+- **After a failure:** a new file starts as soon as the instruments record again. This file ends just before the next block starts. Example: a file starts at 01:00 and stops at 01:23 because of a failure. The next file starts at 01:49 and runs until just before 07:00. At 07:00, the next full 6-hour block starts.
 - **Settings:** the resource file `sonicrc` holds the data path, the baud rate, the file interval and the averaging of the sonic anemometer. sonicread reads the file again for each new file.
 - **Monitoring:** sonicread sends data to a message queue at regular intervals. A display program, e.g. `sonicshow`, reads this queue to show the running acquisition.
 

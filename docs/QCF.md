@@ -58,7 +58,7 @@ The QCF counts the hard flags and the soft flags of each record:
 | function `init_flux_data` of the flux chain, default | `1` | `1` |
 | class `FlagQCF` and the meteo screening, default | `2` | `2` |
 
-- **Site choice:** each flux product states the two values that it uses.
+- **Flux products:** `2` by day and `2` by night, as in the notebook. Records with QCF `0` and `1` are kept, by day and by night. A flux product with other values states them.
 
 ## Where the QCF is built
 

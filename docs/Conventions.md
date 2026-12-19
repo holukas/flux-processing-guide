@@ -10,7 +10,8 @@ Local time in all steps is CET without daylight saving time. The database stores
 
 - **Local time:** CET (UTC+1), all year, without daylight saving time.
 - **Database:** timestamps mark the end of the averaging period (`TIMESTAMP_END`), stored in UTC. Data are converted to UTC on upload and back to CET on download.
-- **EddyPro output:** `TIMESTAMP_END`.
+- **Raw eddy covariance files:** CET. The clock of the data logger runs in CET, so the times in the file names of [sonicread](scripts/sonicread.md) and [rECord](scripts/rECord.md) are CET.
+- **EddyPro output:** `TIMESTAMP_END`, CET. EddyPro takes the time from the file name.
 - **[diive](scripts/diive.md):** works internally with the middle of the averaging period (`TIMESTAMP_MIDDLE`).
 - **Flux products:** `TIMESTAMP_MIDDLE`, CET. `09:15` covers 09:00 to 09:30. With end timestamps, a daily sum adds the record that ends at midnight to the next day.
 - **FLUXNET upload:** `TIMESTAMP_START` and `TIMESTAMP_END`, format `YYYYMMDDhhmm`, local standard time. See [Sharing with FLUXNET](Sharing_FLUXNET.md).
