@@ -151,6 +151,8 @@
     </g>
     <g class="res"><rect x="20" y="104" width="45" height="16" rx="3"/><text x="42.5" y="115.5">30 min</text></g>
     <text class="lg" x="74" y="116">time resolution of the data; high-res: mostly 1 min or 10 min, sometimes 10 s or 30 min</text>
+    <g class="where"><rect x="600" y="104" width="40" height="16" rx="8"/><text x="620" y="115.5">local</text></g>
+    <text class="lg" x="648" y="116">runs on site, on the VM (server) or locally</text>
     <g transform="translate(0 110)">
 
     <!-- lanes -->
@@ -343,23 +345,23 @@
 
     <!-- where each step runs -->
     <g class="where">
-      <rect x="942" y="732" width="40" height="16" rx="8"/><text x="962" y="743.5">user</text>
-      <rect x="797" y="612" width="40" height="16" rx="8"/><text x="817" y="623.5">user</text>
-      <rect x="382" y="202" width="40" height="16" rx="8"/><text x="402" y="213.5">user</text>
-      <rect x="167" y="790" width="40" height="16" rx="8"/><text x="187" y="801.5">user</text>
-      <rect x="602" y="752" width="40" height="16" rx="8"/><text x="622" y="763.5">user</text>
-      <rect x="527" y="1096" width="40" height="16" rx="8"/><text x="547" y="1107.5">user</text>
-      <rect x="192" y="202" width="40" height="16" rx="8"/><text x="212" y="213.5">user</text>
-      <rect x="322" y="322" width="40" height="16" rx="8"/><text x="342" y="333.5">user</text>
-      <rect x="322" y="426" width="40" height="16" rx="8"/><text x="342" y="437.5">user</text>
-      <rect x="322" y="518" width="40" height="16" rx="8"/><text x="342" y="529.5">user</text>
-      <rect x="322" y="622" width="40" height="16" rx="8"/><text x="342" y="633.5">user</text>
+      <rect x="942" y="732" width="40" height="16" rx="8"/><text x="962" y="743.5">local</text>
+      <rect x="797" y="612" width="40" height="16" rx="8"/><text x="817" y="623.5">local</text>
+      <rect x="382" y="202" width="40" height="16" rx="8"/><text x="402" y="213.5">local</text>
+      <rect x="167" y="790" width="40" height="16" rx="8"/><text x="187" y="801.5">local</text>
+      <rect x="602" y="752" width="40" height="16" rx="8"/><text x="622" y="763.5">local</text>
+      <rect x="527" y="1096" width="40" height="16" rx="8"/><text x="547" y="1107.5">local</text>
+      <rect x="192" y="202" width="40" height="16" rx="8"/><text x="212" y="213.5">local</text>
+      <rect x="322" y="322" width="40" height="16" rx="8"/><text x="342" y="333.5">local</text>
+      <rect x="322" y="426" width="40" height="16" rx="8"/><text x="342" y="437.5">local</text>
+      <rect x="322" y="518" width="40" height="16" rx="8"/><text x="342" y="529.5">local</text>
+      <rect x="322" y="622" width="40" height="16" rx="8"/><text x="342" y="633.5">local</text>
       <rect x="173" y="92" width="59" height="16" rx="8"/><text x="202.5" y="103.5">on site</text>
       <rect x="433" y="92" width="59" height="16" rx="8"/><text x="462.5" y="103.5">on site</text>
       <rect x="753" y="92" width="59" height="16" rx="8"/><text x="782.5" y="103.5">on site</text>
       <rect x="782" y="202" width="30" height="16" rx="8"/><text x="797" y="213.5">VM</text>
       <rect x="782" y="322" width="30" height="16" rx="8"/><text x="797" y="333.5">VM</text>
-      <rect x="807" y="422" width="40" height="16" rx="8"/><text x="827" y="433.5">user</text>
+      <rect x="807" y="422" width="40" height="16" rx="8"/><text x="827" y="433.5">local</text>
       <rect x="782" y="522" width="30" height="16" rx="8"/><text x="797" y="533.5">VM</text>
     </g>
 

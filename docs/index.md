@@ -15,6 +15,18 @@ Numbers in brackets refer to the boxes in the chart.
 </div>
 ```
 
+## Basics for data users {#basics}
+
+- **Eddy covariance:** measures the exchange of gases and energy between the surface and the air. Fast measurements (20 Hz) of the vertical wind and of the gas concentrations give one flux per 30 min.
+- **Gas analyzers:** IRGAs (infrared gas analyzers) measure CO2 and H2O. An open-path IRGA measures in the free air, a closed-path IRGA through an inlet tube. QCL and LGR laser analyzers measure N2O and CH4.
+- **Time lag:** the delay between the wind and the gas measurement. It is found in the [L0 run](L0.md).
+- **USTAR:** the friction velocity, a measure of turbulence. With too little turbulence, the measured flux is too small. These records are flagged in [L3.3](L3.3.md).
+- **Storage term:** gas that collects in the air below the sensor. It is added to the flux in [L3.1](L3.1.md).
+- **QCF:** the overall quality flag of each record, `0` best, `1` OK, `2` bad. See [QCF](QCF.md).
+- **Gap-filling:** missing records are filled with modeled values in [L4.1](L4.1.md).
+- **Partitioning:** NEE is split into GPP and RECO in [L4.2](L4.2.md).
+- **Signs and timestamps:** see [Conventions](Conventions.md). Other abbreviations: see [Abbreviations](Abbreviations.md).
+
 ## Time resolution
 
 The pills at the bottom of the boxes show the time resolution of the data.
