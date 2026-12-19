@@ -51,8 +51,8 @@ FLAG_L3.3_<S>_<FLUX>_L3.1_QCF,"final overall quality flag of scenario <S>: built
 <FLUX>_L3.1_L3.3_<S>_QCF0,"measured flux of scenario <S>, highest quality only (QCF 0)","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
 <FLUX>_L3.1_L3.3_<S>_QCF_<GF>,"gap-filled flux of scenario <S>; <GF> is the method: gfRF random forest, gfXG XGBoost, gfXGWN XGBoost with wet nights, gfMDS MDS","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Flux
 FLAG_<FLUX>_L3.1_L3.3_<S>_QCF_<GF>_ISFILLED,"fill flag: 0 measured; machine learning 1 model, 2 fallback model, 3 wet night (gfXGWN); MDS method x 1000 + window days",code,"CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Gap-fill flag
-<FLUX>_RANDUNC,random uncertainty after Pastorello et al. (2020),"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Uncertainty
-<FLUX>_JOINTUNC,joint uncertainty: random and USTAR uncertainty combined,"as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Uncertainty
+<FLUX>_L3.1_L3.3_<S>_QCF_RANDUNC,"random uncertainty of the gap-filled flux of scenario <S> after Pastorello et al. (2020), 1 sigma; diive adds methods 3 and 4, so every record gets a value","as the flux, e.g. µmol CO2 m-2 s-1","CO2; H2O, LE, ET; Heat, H, T_SONIC; CH4; N2O",Uncertainty
+<FLUX>_L3.1_L3.3_<S>_QCF_<GF>_JOINTUNC,"joint uncertainty, 1 sigma: random uncertainty and USTAR uncertainty (half the difference between the gap-filled fluxes of CUT_84 and CUT_16) combined; needs the scenarios CUT_16 and CUT_84","as the flux, e.g. µmol CO2 m-2 s-1",CO2; CH4; N2O,Uncertainty
 NEE_NIGHT_<M>_<S>,nighttime NEE used for the nighttime partitioning,µmol CO2 m-2 s-1,CO2,Partitioning input
 RECO_NT_<M>_<S>,"ecosystem respiration, nighttime method",µmol CO2 m-2 s-1,CO2,Partitioned flux
 RECO_NT_<M>_ROB_<S>,"ecosystem respiration, nighttime method, outlier-robust fit",µmol CO2 m-2 s-1,CO2,Partitioned flux
