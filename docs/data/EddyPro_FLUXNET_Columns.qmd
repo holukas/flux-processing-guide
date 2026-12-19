@@ -54,7 +54,7 @@ More abbreviations: [Abbreviations](../Abbreviations.md).
 |---|---|
 | `_1_1_1` | position suffix of the FLUXNET codes: horizontal position, vertical level, replicate. See [variable names](../Sharing_FLUXNET.md#variable-names) |
 | `_#`, `_XX` | placeholders in the FLUXNET and ICOS products: `#` soil depth index (`1` shallowest), `XX` percentile (`05`, `16`, `25`, `50`, `75`, `84`, `95`) |
-| `<S>` | USTAR scenario: `uStar`, `U05`, `U50`, `U95` in REddyProc; e.g. `CUT_50`, `VUT_50` in diive |
+| `<S>` | USTAR scenario: `uStar`, `U05`, `U50`, `U95` in REddyProc; e.g. `CUT_50`, `VUT_50` in diive, `CUT_NONE` for H, LE and ET |
 | `<FLUX>`, `<GAS>`, `<GF>`, `<M>` | placeholders in diive: flux column (e.g. `FC`; from L3.1 on `NEE` for the CO2 flux, other fluxes keep their name, e.g. `FCH4`), its gas (e.g. `CO2`), gap-filling method (`gfRF`, `gfXG`, `gfXGWN`, `gfMDS`), partitioning variant (`DV`, `OF`, `RP`) |
 | `CUT`, `VUT` | constant USTAR threshold across years, variable threshold for each year |
 | `REF`, `USTAR50`, `MEAN`, `SE` | versions of NEE, GPP and RECO in the FLUXNET and ICOS products: the most representative of up to 40 versions, the version with the 50th percentile threshold, their mean, their standard error |
@@ -202,7 +202,7 @@ Each flux of the EddyPro file has columns for the steps of the calculation. `FC`
 ## diive {#diive}
 
 - **Names:** the columns that the flux post-processing chain of [diive](../scripts/diive.md) v0.93.0 adds, for the CO2 flux `FC`. Other fluxes get the same names with their column, e.g. `FLAG_L2_LE_SSITC_TEST` or `LE_L3.1`.
-- **Placeholders:** `<FLUX>` the flux column, e.g. `FC`; `<GAS>` its gas, e.g. `CO2`; `<S>` the USTAR scenario, e.g. `CUT_50` or `VUT_50`; `<GF>` the gap-filling method; `<M>` the partitioning variant, `DV` (diive), `OF` (ONEFlux) or `RP` (REddyProc). The storage correction at L3.1 renames `FC` to `NEE`. Other fluxes keep their name, e.g. `FCH4_L3.1`, `LE_L3.1_L3.2_QCF`.
+- **Placeholders:** `<FLUX>` the flux column, e.g. `FC`; `<GAS>` its gas, e.g. `CO2`; `<S>` the USTAR scenario, e.g. `CUT_50` or `VUT_50`, and `CUT_NONE` for H, LE and ET (no USTAR filter); `<GF>` the gap-filling method; `<M>` the partitioning variant, `DV` (diive), `OF` (ONEFlux) or `RP` (REddyProc). The storage correction at L3.1 renames `FC` to `NEE`. Other fluxes keep their name, e.g. `FCH4_L3.1`, `LE_L3.1_L3.2_QCF`.
 - **Levels in the names:** each name carries the levels that were applied, e.g. `NEE_L3.1_L3.3_CUT_50_QCF_gfXG`: storage-corrected (L3.1), filtered with the final QCF after the USTAR filter (L3.3), gap-filled with XGBoost (L4.1). See [QCF](../QCF.md#names-in-diive).
 - **`_QCF` and `_QCF0`:** the flux filtered with the QCF, and the flux of the highest quality only.
 
