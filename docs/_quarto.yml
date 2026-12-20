@@ -54,6 +54,7 @@ website:
           - Meteo_For_EddyPro.md
           - Meteo_For_Dataset.md
       - Flux_Product.md
+      - Troubleshooting.md
       - section: "Reference"
         contents:
           - Conventions.md
