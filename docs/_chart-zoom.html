@@ -62,6 +62,17 @@
 </style>
 
 <script>
+// Quarto's quarto-nav.js calls a.href.replace() on every link. On an SVG link, a.href is
+// an SVGAnimatedString, not a string, so that call fails and stops the rest of quarto-nav.
+// Give each inline SVG link a string href that reads and writes the attribute.
+document.querySelectorAll("svg a[href]").forEach(function (a) {
+  Object.defineProperty(a, "href", {
+    get: function () { return a.getAttribute("href"); },
+    set: function (v) { a.setAttribute("href", v); },
+    configurable: true
+  });
+});
+
 (function () {
   var MIN = 0.15, MAX = 8;
 
