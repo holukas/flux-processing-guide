@@ -17,7 +17,7 @@ resources:
 ---
 
 ::: {.callout-important title="Units for 30-minute data only"}
-All units in the table are for half-hourly (30-minute) data. Data at other time resolutions use other units. The FLUXNET and ICOS products also come as daily, weekly, monthly and yearly files (`DD`, `WW`, `MM`, `YY`). In these files, e.g. NEE is in g C m-2 d-1 or g C m-2 y-1, not in µmol CO2 m-2 s-1.
+All units in the table are for half-hourly (30-minute) data. Data at other time resolutions use other units. The FLUXNET and ICOS products also come as daily, weekly, monthly and yearly files (`DD`, `WW`, `MM`, `YY`). In these files, e.g. NEE is in g C m⁻² d⁻¹ or g C m⁻² y-1, not in µmol CO~2~ m⁻² s⁻¹.
 :::
 
 ::: {.callout-note title="Summary"}
@@ -55,7 +55,7 @@ More abbreviations: [Abbreviations](../Abbreviations.md).
 | `_1_1_1` | position suffix of the FLUXNET codes: horizontal position, vertical level, replicate. See [variable names](../Sharing_FLUXNET.md#variable-names) |
 | `_#`, `_XX` | placeholders in the FLUXNET and ICOS products: `#` soil depth index (`1` shallowest), `XX` percentile (`05`, `16`, `25`, `50`, `75`, `84`, `95`) |
 | `<S>` | USTAR scenario: `uStar`, `U05`, `U50`, `U95` in REddyProc; e.g. `CUT_50`, `VUT_50` in diive, `CUT_NONE` for H, LE and ET |
-| `<FLUX>`, `<GAS>`, `<GF>`, `<M>` | placeholders in diive: flux column (e.g. `FC`; from L3.1 on `NEE` for the CO2 flux, other fluxes keep their name, e.g. `FCH4`), its gas (e.g. `CO2`), gap-filling method (`gfRF`, `gfXG`, `gfXGWN`, `gfMDS`), partitioning variant (`DV`, `OF`, `RP`) |
+| `<FLUX>`, `<GAS>`, `<GF>`, `<M>` | placeholders in diive: flux column (e.g. `FC`; from L3.1 on `NEE` for the CO~2~ flux, other fluxes keep their name, e.g. `FCH4`), its gas (e.g. `CO2`), gap-filling method (`gfRF`, `gfXG`, `gfXGWN`, `gfMDS`), partitioning variant (`DV`, `OF`, `RP`) |
 | `CUT`, `VUT` | constant USTAR threshold across years, variable threshold for each year |
 | `REF`, `USTAR50`, `MEAN`, `SE` | versions of NEE, GPP and RECO in the FLUXNET and ICOS products: the most representative of up to 40 versions, the version with the 50th percentile threshold, their mean, their standard error |
 | `_F` | gap-filled or consolidated: measured values with the gaps filled |
@@ -121,7 +121,7 @@ EddyPro writes two result files in the same run, with one row per averaging peri
 | Header | one row of column names, no units | three rows: group, column name, unit |
 | Names | upper case, FLUXNET style, e.g. `FC`, `FC_SSITC_TEST` | lower case, e.g. `co2_flux`, `qc_co2_flux` |
 | Columns | about 540, with statistics, settings, instruments and biomet means | about 150, depending on the gases of the project |
-| Units | FLUXNET units: °C, kPa, hPa; CH4, N2O and COS in nmol | K and Pa; CH4 and N2O fluxes in µmol |
+| Units | FLUXNET units: °C, kPa, hPa; CH~4~, N~2~O and COS in nmol | K and Pa; CH~4~ and N~2~O fluxes in µmol |
 | Use in this guide | the input of the [flux post-processing chain](../Processing_Levels.md#chain) | the quality flags `qc_<flux>` of years processed with EddyPro before 7.0.7, where the FLUXNET file has [empty SSITC flags](../L1.md#known-issues) |
 
 : {tbl-colwidths="[16,42,42]"}
@@ -136,11 +136,11 @@ EddyPro writes two result files in the same run, with one row per averaging peri
 ### Read first {#read-first}
 
 - **Missing values:** `-9999`. Exception: `9999` in `INST_LI7200_AGC_OR_RSSI` and `INST_LI7500_AGC_OR_RSSI` also means "not available".
-- **Gas statistics:** `<GAS>_MEAS_MEDIAN`, `_P25`, `_P75`, `_SIGMA` and the covariances with `_MEAS` are in the unit of the analyzer signal. `<GAS>_MEAS_TYPE` gives the unit: `2` molar density in mmol m-3 (open path), `0` or `1` mixing ratio or mole fraction in µmol mol-1 (closed path). For H2O, `0` or `1` gives mmol mol-1.
-- **CH4, N2O and COS (FLUXNET file):** fluxes in nmol m-2 s-1 and concentrations in nmol mol-1. Their statistics and covariances are in µmol mol-1, because EddyPro keeps these gases in ppm.
+- **Gas statistics:** `<GAS>_MEAS_MEDIAN`, `_P25`, `_P75`, `_SIGMA` and the covariances with `_MEAS` are in the unit of the analyzer signal. `<GAS>_MEAS_TYPE` gives the unit: `2` molar density in mmol m⁻³ (open path), `0` or `1` mixing ratio or mole fraction in µmol mol⁻¹ (closed path). For H~2~O, `0` or `1` gives mmol mol⁻¹.
+- **CH~4~, N~2~O and COS (FLUXNET file):** fluxes in nmol m⁻² s⁻¹ and concentrations in nmol mol⁻¹. Their statistics and covariances are in µmol mol⁻¹, because EddyPro keeps these gases in ppm.
 - **Temperatures:** `T_SONIC`, `TA_EP`, `TDEW`, `T_CELL` and `T_SONIC_MEDIAN` in °C. `T_SONIC_SIGMA` and the covariances with `T_SONIC` in K. For an open-path analyzer, `T_CELL` and `PA_CELL` are the ambient values.
 - **Signs:** a positive flux goes up, away from the surface. `TAU` has the sign of cov(u, w) and is usually negative. `TSTAR` = H / (ρ cp u\*) is positive when H is positive. Many books use the opposite sign.
-- **Names that do not tell the unit:** `SPECIFIC_HEAT_EVAP` is the latent heat of vaporisation (J kg-1). `FH2O_CELL_*` is in kg m-2 s-1, not mmol. `BADM_INST_SAMPLING_INT` is the acquisition frequency (Hz). `WD_SIGMA` is a standard deviation (°).
+- **Names that do not tell the unit:** `SPECIFIC_HEAT_EVAP` is the latent heat of vaporisation (J kg⁻¹). `FH2O_CELL_*` is in kg m⁻² s⁻¹, not mmol. `BADM_INST_SAMPLING_INT` is the acquisition frequency (Hz). `WD_SIGMA` is a standard deviation (°).
 - **Lengths:** path lengths, separations and tube lengths in cm, the tube diameter in mm, the flow rate in L min-1.
 - **Precision:** all numbers with 6 significant digits.
 
@@ -149,14 +149,14 @@ EddyPro writes two result files in the same run, with one row per averaging peri
 | Column | Values |
 |---|---|
 | `*_VM97_TEST` | Tests of Vickers and Mahrt [@vickers1997] for one variable: `8`, then one digit per test (spikes, amplitude resolution, dropouts, absolute limits, skewness and kurtosis hard and soft, discontinuities hard and soft). `0` pass, `1` flag, `9` not done. E.g. `800000000`: all tests pass. Not a number to calculate with. |
-| `VM97_TLAG_HF`, `_SF` | Time lag test: `8`, then one digit for CO2, H2O, CH4 and the 4th gas. `0` pass, `1` flag, `9` not done (`89999`: test off). |
+| `VM97_TLAG_HF`, `_SF` | Time lag test: `8`, then one digit for CO~2~, H~2~O, CH~4~ and the 4th gas. `0` pass, `1` flag, `9` not done (`89999`: test off). |
 | `VM97_AOA_HF`, `VM97_NSHW_HF` | Angle of attack and non-steady horizontal wind: `80` pass, `81` flag, `89` not done. |
 | `*_SS_TEST`, `*_ITC_TEST` | Class `1` to `9` of the steady state test and the integral turbulence test. `1` is the best class. |
 | `*_SSITC_TEST` | Quality flag of the flux. Mauder and Foken [@mauder2004]: `0` high quality, `1` good, `2` not to be used. Foken (2003): `1` to `9`. The system is set in EddyPro. |
 | `*_MEAS_TYPE` | `0` mixing ratio (dry air), `1` mole fraction (wet air), `2` molar density. |
 | `FOOTPRINT_MODEL` | `0` Kljun et al. [@kljun2004], `1` Kormann and Meixner [@kormann2001], `2` Hsieh et al. [@hsieh2000]. |
 | `*_METHOD`, `*_APPLIED` | Settings of the run. The meaning of each number is in the table. |
-| `NIGHT` | `1` night, `0` day. Day: biomet `SW_IN` above 12 W m-2 or `PPFD` above 100 µmol m-2 s-1; without biomet data, `SW_IN_POT` above 10 W m-2. |
+| `NIGHT` | `1` night, `0` day. Day: biomet `SW_IN` above 12 W m⁻² or `PPFD` above 100 µmol m⁻² s⁻¹; without biomet data, `SW_IN_POT` above 10 W m⁻². |
 
 : {tbl-colwidths="[22,78]"}
 
@@ -201,7 +201,7 @@ Each flux of the EddyPro file has columns for the steps of the calculation. `FC`
 
 ## diive {#diive}
 
-- **Names:** the columns that the flux post-processing chain of [diive](../scripts/diive.md) v0.93.0 adds, for the CO2 flux `FC`. Other fluxes get the same names with their column, e.g. `FLAG_L2_LE_SSITC_TEST` or `LE_L3.1`.
+- **Names:** the columns that the flux post-processing chain of [diive](../scripts/diive.md) v0.93.0 adds, for the CO~2~ flux `FC`. Other fluxes get the same names with their column, e.g. `FLAG_L2_LE_SSITC_TEST` or `LE_L3.1`.
 - **Placeholders:** `<FLUX>` the flux column, e.g. `FC`; `<GAS>` its gas, e.g. `CO2`; `<S>` the USTAR scenario, e.g. `CUT_50` or `VUT_50`, and `CUT_NONE` for H, LE and ET (no USTAR filter); `<GF>` the gap-filling method; `<M>` the partitioning variant, `DV` (diive), `OF` (ONEFlux) or `RP` (REddyProc). The storage correction at L3.1 renames `FC` to `NEE`. Other fluxes keep their name, e.g. `FCH4_L3.1`, `LE_L3.1_L3.2_QCF`.
 - **Levels in the names:** each name carries the levels that were applied, e.g. `NEE_L3.1_L3.3_CUT_50_QCF_gfXG`: storage-corrected (L3.1), filtered with the final QCF after the USTAR filter (L3.3), gap-filled with XGBoost (L4.1). See [QCF](../QCF.md#names-in-diive).
 - **`_QCF` and `_QCF0`:** the flux filtered with the QCF, and the flux of the highest quality only.

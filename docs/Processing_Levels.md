@@ -17,7 +17,7 @@ The level names L0 to L4.2 mark the processing steps of the fluxes. A higher num
 |---|---|
 | [L0](L0.md) | Preliminary fluxes, used for checks and to refine the settings for L1 |
 | [L1](L1.md) | Final fluxes, EddyPro output at 30 min |
-| [L1.1](L1.md#l1.1) | Self-heating correction of the CO2 fluxes of an open-path IRGA, where needed |
+| [L1.1](L1.md#l1.1) | Self-heating correction of the CO~2~ fluxes of an open-path IRGA, where needed |
 | [L2](L2.md) | Quality flag expansion |
 | [L3.1](L3.1.md) | Storage correction |
 | [L3.2](L3.2.md) | Outlier flagging |
@@ -42,7 +42,7 @@ The level names L0 to L4.2 mark the processing steps of the fluxes. A higher num
 See [tools](#tools).
 
 - **Box:** 13 in the [processing chain](index.md).
-- **Input:** the EddyPro output of the [L1 final flux run](L1.md). For an open-path IRGA, the CO2 fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where needed.
+- **Input:** the EddyPro output of the [L1 final flux run](L1.md). For an open-path IRGA, the CO~2~ fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where needed.
 - **Drivers:** screened meteo data from the [additional meteo for dataset](Meteo_For_Dataset.md), at L3.3, L4.1 and L4.2.
 - **Management data:** from the [management data](Management_Data.md). The management data were used at L4.1 in the past. At L3.2, they are so far only used as a reference.
 - **Runs on:** a local installation, on demand.
@@ -54,7 +54,7 @@ See [tools](#tools).
 - **Flags, not deletions:** L2, L3.2 and L3.3 only create flags. No data are removed there.
 - **Temporary QCF:** after L2, the L2 flags remove rejected records before the outlier tests in L3.2.
 - **Final QCF:** L3.4 combines all flags. Gap-filling and partitioning use the filtered fluxes.
-- **Three USTAR scenarios** give three versions of NEE, N2O and CH4. See [L3.3](L3.3.md).
+- **Three USTAR scenarios** give three versions of NEE, N~2~O and CH~4~. See [L3.3](L3.3.md).
 - **Uncertainty:** random, USTAR and joint uncertainty of the gap-filled fluxes. See [uncertainty](L4.1.md#uncertainty).
 
 ### Tools
@@ -73,17 +73,17 @@ The diive chain follows ONEFlux in many steps, but it differs in others. FLUXNET
 
 | Topic | diive | ONEFlux |
 |---|---|---|
-| Storage term ([L3.1](L3.1.md)) | added to NEE, LE, H, N2O and CH4 | added to NEE only |
+| Storage term ([L3.1](L3.1.md)) | added to NEE, LE, H, N~2~O and CH~4~ | added to NEE only |
 | USTAR scenarios ([L3.3](L3.3.md)) | three thresholds: `CUT_16`, `CUT_50`, `CUT_84` | 40 thresholds; `REF`, `USTAR50` and the 16th and 84th percentiles of the 40 NEE versions; CUT and VUT |
 | After low turbulence | the first record above the threshold is kept | this record is flagged |
 | MDS gap-filling ([L4.1](L4.1.md)) | symmetric mean by day [@vekuri2023]; long gaps stay filled; `VPD` in kPa | mean; long gaps stay missing; `VPD` in hPa |
 | Gap-filling methods | MDS, random forest and XGBoost side by side; partitioning and uncertainty from XGBoost | MDS only |
 | Meteo drivers | gap-filled with XGBoost ([additional meteo for dataset](Meteo_For_Dataset.md)) | MDS or downscaled ERA data |
 | Partitioning ([L4.2](L4.2.md)) | variant `diive`: ONEFlux with one fix | ONEFlux, on MDS-filled NEE |
-| Night | mostly `SW_IN_POT` below 20 W m-2, see [day and night](Conventions.md#day-and-night) | from `SW_IN_POT`; nighttime partitioning: `SW_IN` below 10 W m-2 |
+| Night | mostly `SW_IN_POT` below 20 W m⁻², see [day and night](Conventions.md#day-and-night) | from `SW_IN_POT`; nighttime partitioning: `SW_IN` below 10 W m⁻² |
 | Timestamps | `TIMESTAMP_MIDDLE`, CET | `TIMESTAMP_START` and `TIMESTAMP_END`, local standard time |
 | Flags | QCF `0`, `1`, `2` for measured records; `ISFILLED` for gap-filled records | `_QC`: `0` measured, `1` to `3` quality of the gap-filling |
-| Random uncertainty | methods 1 to 4; lower limit 2 flux units | methods 1 and 2; lower limit 10 W m-2 for LE and H |
+| Random uncertainty | methods 1 to 4; lower limit 2 flux units | methods 1 and 2; lower limit 10 W m⁻² for LE and H |
 | Joint uncertainty | from `CUT_16` and `CUT_84` | from the 16th and 84th percentiles of the 40 NEE versions |
 | Energy balance closure | no corrected LE and H | `LE_CORR` and `H_CORR` |
 | Aggregation | 30 min only | daily, weekly, monthly and yearly products |

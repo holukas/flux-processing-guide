@@ -59,18 +59,18 @@ Each full data record (one row of data records for a specific moment in time) wi
 | DATA_SIZE           | 1     | IRGA75-A   | data size of current data block, number of bytes in IRGA record (2 = missing, 16 = available) |
 | STATUS_CODE         | 1     | IRGA75-A   | status of IRGA data acquisition                                                               |
 | GA_DIAG_CODE        | 1     | IRGA75-A   | diagnostic value                                                                              |
-| H2O_CONC            | 3     | IRGA75-A   | H2O concentration density, molar density                                                      |
-| CO2_CONC            | 3     | IRGA75-A   | CO2 concentration density, molar density                                                      |
+| H2O_CONC            | 3     | IRGA75-A   | H~2~O concentration density, molar density                                                      |
+| CO2_CONC            | 3     | IRGA75-A   | CO~2~ concentration density, molar density                                                      |
 | T_BOX               | 2     | IRGA75-A   | ambient temperature measured in the control box                                               |
 | PRESS_BOX           | 2     | IRGA75-A   | atmospheric pressure measured in the control box                                              |
 | COOLER_V            | 3     | IRGA75-A   | cooler voltage                                                                                |
 | DATA_SIZE           | 1     | LGR-A      | data size of current data block, number of bytes in LGR record (2 = missing, 33 = available)  |
 | STATUS_CODE         | 1     | LGR-A      | status of LGR data aquisition                                                                 |
-| CH4_DRY             | 4     | LGR-A      | CH4 dry mole fraction (in dry air), mixing ratio, ppm (parts per million)                     |
-| N2O_DRY             | 4     | LGR-A      | N2O dry mole fraction (in dry air), mixing ratio, ppm                                         |
-| H2O                 | 4     | LGR-A      | H2O molar fraction (in humid air), wet mole fraction                                          |
-| CH4                 | 4     | LGR-A      | CH4 molar fraction (in humid air), wet mole fraction                                          |
-| N2O                 | 4     | LGR-A      | N2O molar fraction (in humid air), wet mole fraction                                          |
+| CH4_DRY             | 4     | LGR-A      | CH~4~ dry mole fraction (in dry air), mixing ratio, ppm (parts per million)                     |
+| N2O_DRY             | 4     | LGR-A      | N~2~O dry mole fraction (in dry air), mixing ratio, ppm                                         |
+| H2O                 | 4     | LGR-A      | H~2~O molar fraction (in humid air), wet mole fraction                                          |
+| CH4                 | 4     | LGR-A      | CH~4~ molar fraction (in humid air), wet mole fraction                                          |
+| N2O                 | 4     | LGR-A      | N~2~O molar fraction (in humid air), wet mole fraction                                          |
 | PRESS_CELL          | 2     | LGR-A      | pressure in measurement cell                                                                  |
 | T_CELL              | 2     | LGR-A      | temperature in measurement cell                                                               |
 | T_UNKNOWN           | 2     | LGR-A      | unused temperature                                                                            |

@@ -18,7 +18,7 @@ Numbers in brackets refer to the boxes in the chart.
 ## Basics for data users {#basics}
 
 - **Eddy covariance:** measures the exchange of gases and energy between the surface and the air. Fast measurements (20 Hz) of the vertical wind and of the gas concentrations give one flux per 30 min.
-- **Gas analyzers:** IRGAs (infrared gas analyzers) measure CO2 and H2O. An open-path IRGA measures in the free air, a closed-path IRGA through an inlet tube. QCL and LGR laser analyzers measure N2O and CH4.
+- **Gas analyzers:** IRGAs (infrared gas analyzers) measure CO~2~ and H~2~O. An open-path IRGA measures in the free air, a closed-path IRGA through an inlet tube. QCL and LGR laser analyzers measure N~2~O and CH~4~.
 - **Time lag:** the delay between the wind and the gas measurement. It is found in the [L0 run](L0.md).
 - **USTAR:** the friction velocity, a measure of turbulence. With too little turbulence, the measured flux is too small. These records are flagged in [L3.3](L3.3.md).
 - **Storage term:** gas that collects in the air below the sensor. It is added to the flux in [L3.1](L3.1.md).
@@ -55,7 +55,7 @@ The fluxes pass through processing levels, from L0 (preliminary fluxes) to L4.2 
 - **[L1 · Final flux run](L1.md) (6, 7):** the final [fluxrun](scripts/fluxrun.md) run, with the refined settings, on the same raw data.
   - The L1 run also uses 6 meteo variables as input (17).
   - The result is the EddyPro output at 30 min. All later steps use this output.
-  - [L1.1](L1.md#l1.1): for an open-path IRGA, the CO2 fluxes are corrected for the self-heating of the sensor, where needed. L1.1 is not a box in the chart.
+  - [L1.1](L1.md#l1.1): for an open-path IRGA, the CO~2~ fluxes are corrected for the self-heating of the sensor, where needed. L1.1 is not a box in the chart.
 
 ## Meteo
 

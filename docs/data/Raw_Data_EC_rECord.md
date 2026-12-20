@@ -37,10 +37,10 @@ A site with a Gill R3-50 sonic and a LI-7500 gas analyzer:
 
 | Column | Unit | Content |
 |---|---|---|
-| `U`, `V`, `W` | m s-1 | wind components |
+| `U`, `V`, `W` | m s⁻¹ | wind components |
 | `T_SONIC` | K | sonic temperature |
 | `SA_DIAG_TYPE`, `SA_DIAG_VALUE` | | sonic status |
-| `CO2_CONC`, `H2O_CONC` | mmol m-3 | CO2 and H2O concentration |
+| `CO2_CONC`, `H2O_CONC` | mmol m⁻³ | CO~2~ and H~2~O concentration |
 | `TEMP_BOX` | degC | gas analyzer temperature |
 | `PRESS_BOX` | kPa | gas analyzer pressure |
 | `COOLER_V` | V | cooler voltage |

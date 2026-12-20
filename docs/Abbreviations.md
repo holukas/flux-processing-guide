@@ -42,7 +42,7 @@ The table lists the abbreviations of this guide and of common variable names, in
 | MEAS | Measured; in EddyPro the statistics of the gas signal as measured, e.g. `CO2_MEAS_MEDIAN` |
 | MIN | (1) Minimum, e.g. the start of the time lag window in EddyPro, `CO2_TLAG_MIN`. (2) Minute, in time resolutions, e.g. `30MIN` |
 | MST | MeteoScreeningTool, the deprecated tool for the meteo screening |
-| NEE | Net ecosystem exchange (of CO2) |
+| NEE | Net ecosystem exchange (of CO~2~) |
 | NT | Nighttime partitioning method [@reichstein2005], e.g. `GPP_NT_VUT_REF` (FLUXNET, ICOS), `GPP_NT_DV_CUT_50` ([diive](scripts/diive.md)). REddyProc names its nighttime results without NT, e.g. `GPP_uStar_f` |
 | OF | ONEFlux variant of the partitioning, in column suffixes, e.g. `_NT_OF`. See [L4.2](L4.2.md) |
 | OPENLAG | L0 run in preparation for L1, with a wide time lag window and no default lag |

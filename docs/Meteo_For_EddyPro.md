@@ -19,9 +19,9 @@ The L1 final flux run of [fluxrun](scripts/fluxrun.md) gives EddyPro the 6 meteo
 
 | Variable | Name in EddyPro | Units EddyPro accepts |
 |---|---|---|
-| Global radiation (`SW_IN`) | `Rg` | W m-2, J s-1 m-2 |
-| Long-wave incoming radiation (`LW_IN`) | `Lwin` | W m-2, J s-1 m-2 |
-| Photosynthetic photon flux density (`PPFD` or `PAR`) | `PPFD` | µmol m-2 s-1, µE m-2 s-1 |
+| Global radiation (`SW_IN`) | `Rg` | W m⁻², J s⁻¹ m⁻² |
+| Long-wave incoming radiation (`LW_IN`) | `Lwin` | W m⁻², J s⁻¹ m⁻² |
+| Photosynthetic photon flux density (`PPFD` or `PAR`) | `PPFD` | µmol m⁻² s⁻¹, µE m⁻² s⁻¹ |
 | Relative humidity (`RH`) | `RH` | % |
 | Air temperature (`TA`) | `Ta` | K, C, cC, F, cF, cK |
 | Atmospheric pressure (`PA`) | `Pa` | Pa, hPa, kPa, PSI, Torr, mmHg, Atm, Bar |
@@ -68,5 +68,5 @@ yyyy-mm-dd,HH:MM,W+1m-2,umol+1m-2s-1,%,W+1m-2,C,kPa
 
 - **Gaps:** the [meteo screening](Meteo_Screening.md) does not fill gaps, so the file can have gaps. Gap-filled variables, e.g. `SW_IN`, `TA` and `PPFD`, give EddyPro a complete meteo input.
 - **Missing variables:** if a variable has no data, e.g. `RH`, EddyPro estimates the variable from the eddy covariance data or the site characteristics. See [use in EddyPro](#uses).
-- **Missing PA:** if `PA` is set to `-9999`, EddyPro calculates a constant pressure from the site altitude. Pressure measured in the IRGA box is an alternative that varies over the year. In one test, the two options gave small differences in the cumulative CO2 and H2O fluxes.
+- **Missing PA:** if `PA` is set to `-9999`, EddyPro calculates a constant pressure from the site altitude. Pressure measured in the IRGA box is an alternative that varies over the year. In one test, the two options gave small differences in the cumulative CO~2~ and H~2~O fluxes.
 - **Meteo in the EddyPro output:** EddyPro writes the meteo variables only for records with flux results. Meteo data for sharing, e.g. with FLUXNET, are not taken from the EddyPro output.

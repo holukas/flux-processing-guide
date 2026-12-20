@@ -8,7 +8,7 @@ The L1 fluxes and the meteo data are uploaded to FLUXNET through the European Fl
 
 ## Upload content
 
-- **L1 fluxes:** for an open-path IRGA, the CO2 fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where it was applied. Not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
+- **L1 fluxes:** for an open-path IRGA, the CO~2~ fluxes after the [L1.1 self-heating correction](L1.md#l1.1), where it was applied. Not outlier-removed, not USTAR-filtered, not gap-filled, not partitioned. FLUXNET does these steps with its own scripts. See [L1](L1.md).
 - **Clearly wrong data:** set to `-9999` before the upload, e.g. fluxes from a defective sensor that still produced data, or periods with low signal strength ("soft QC").
 - **Flux variables:** from the EddyPro output, renamed to FLUXNET codes. Only the most relevant variables are uploaded, not all of them.
 - **The EddyPro `*_fluxnet_*` file** cannot be uploaded as it is, despite its name. Its columns: [Output columns](data/EddyPro_FLUXNET_Columns.qmd#eddypro). For older years, that file has [empty SSITC flags](L1.md#known-issues).
@@ -94,33 +94,33 @@ All FLUXNET codes, with units and meanings: [Variable names](data/EddyPro_FLUXNE
 
 | Variable | Unit | Description |
 |---|---|---|
-| `FC` | µmol CO2 m-2 s-1 | CO2 turbulent flux, without storage |
+| `FC` | µmol CO~2~ m⁻² s⁻¹ | CO~2~ turbulent flux, without storage |
 | `FC_SSITC_TEST` | – | quality flag of FC |
-| `SC` | µmol CO2 m-2 s-1 | CO2 storage flux from a vertical profile; optional if the tower is shorter than 3 m |
-| `CO2` | µmol CO2 mol-1 | CO2 mole fraction in moist air |
-| `LE` | W m-2 | latent heat turbulent flux, without storage |
+| `SC` | µmol CO~2~ m⁻² s⁻¹ | CO~2~ storage flux from a vertical profile; optional if the tower is shorter than 3 m |
+| `CO2` | µmol CO~2~ mol⁻¹ | CO~2~ mole fraction in moist air |
+| `LE` | W m⁻² | latent heat turbulent flux, without storage |
 | `LE_SSITC_TEST` | – | quality flag of LE |
-| `SLE` | W m-2 | latent heat storage below the measurement height |
-| `H2O` | mmol H2O mol-1 | H2O mole fraction |
-| `H` | W m-2 | sensible heat turbulent flux, without storage |
+| `SLE` | W m⁻² | latent heat storage below the measurement height |
+| `H2O` | mmol H~2~O mol⁻¹ | H~2~O mole fraction |
+| `H` | W m⁻² | sensible heat turbulent flux, without storage |
 | `H_SSITC_TEST` | – | quality flag of H |
-| `SH` | W m-2 | heat storage in the air below the measurement height |
-| `USTAR` | m s-1 | friction velocity |
+| `SH` | W m⁻² | heat storage in the air below the measurement height |
+| `USTAR` | m s⁻¹ | friction velocity |
 | `WD` | ° | wind direction |
-| `WS` | m s-1 | horizontal wind speed |
+| `WS` | m s⁻¹ | horizontal wind speed |
 | `FETCH_70` | m | fetch at which the cumulative footprint reaches 70 % |
 | `FETCH_90` | m | fetch at which the cumulative footprint reaches 90 % |
 | `FETCH_MAX` | m | fetch of the footprint maximum |
-| `FN2O` | nmol N2O m-2 s-1 | N2O turbulent flux, without storage |
+| `FN2O` | nmol N~2~O m⁻² s⁻¹ | N~2~O turbulent flux, without storage |
 | `FN2O_SSITC_TEST` | – | quality flag of FN2O |
-| `SN2O` | nmol N2O m-2 s-1 | N2O storage below the measurement height |
-| `N2O` | nmol N2O mol-1 | N2O mole fraction |
-| `FCH4` | nmol CH4 m-2 s-1 | CH4 turbulent flux, without storage |
+| `SN2O` | nmol N~2~O m⁻² s⁻¹ | N~2~O storage below the measurement height |
+| `N2O` | nmol N~2~O mol⁻¹ | N~2~O mole fraction |
+| `FCH4` | nmol CH~4~ m⁻² s⁻¹ | CH~4~ turbulent flux, without storage |
 | `FCH4_SSITC_TEST` | – | quality flag of FCH4 |
-| `SCH4` | nmol CH4 m-2 s-1 | CH4 storage below the measurement height |
-| `CH4` | nmol CH4 mol-1 | CH4 mole fraction |
+| `SCH4` | nmol CH~4~ m⁻² s⁻¹ | CH~4~ storage below the measurement height |
+| `CH4` | nmol CH~4~ mol⁻¹ | CH~4~ mole fraction |
 
-- **N2O and CH4 mole fractions:** it is not clear whether wet or dry mole fractions are expected.
+- **N~2~O and CH~4~ mole fractions:** it is not clear whether wet or dry mole fractions are expected.
 
 ## Meteo variables
 
@@ -128,11 +128,11 @@ All FLUXNET codes, with units and meanings: [Variable names](data/EddyPro_FLUXNE
 
 | Variable | Unit | Description |
 |---|---|---|
-| `G` | W m-2 | ground heat flux, for the energy balance closure |
-| `NETRAD` | W m-2 | net radiation, for the energy balance closure |
-| `SW_IN`, `SW_OUT` | W m-2 | incoming and outgoing shortwave radiation |
-| `LW_IN`, `LW_OUT` | W m-2 | incoming and outgoing longwave radiation |
-| `PPFD_IN`, `PPFD_OUT` | µmol photons m-2 s-1 | incoming and outgoing photosynthetic photon flux density |
+| `G` | W m⁻² | ground heat flux, for the energy balance closure |
+| `NETRAD` | W m⁻² | net radiation, for the energy balance closure |
+| `SW_IN`, `SW_OUT` | W m⁻² | incoming and outgoing shortwave radiation |
+| `LW_IN`, `LW_OUT` | W m⁻² | incoming and outgoing longwave radiation |
+| `PPFD_IN`, `PPFD_OUT` | µmol photons m⁻² s⁻¹ | incoming and outgoing photosynthetic photon flux density |
 | `TA` | °C | air temperature |
 | `RH` | % | relative humidity, 0 to 100 |
 | `PA` | kPa | atmospheric pressure |
