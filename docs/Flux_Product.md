@@ -21,6 +21,50 @@ The flux product combines the fluxes from the [flux post-processing chain](Proce
 - **Meteo screening:** the flags and the test settings of the [meteo screening](Meteo_Screening.md) are archived with the product.
 - **Licence and citation:** each product states its licence and how to cite it.
 
+## Getting the data {#access}
+
+- **Flux products of the group:** published in a data repository with a DOI. The repository page gives the licence and the citation.
+- **FLUXNET and ICOS releases:** the official releases come from FLUXNET and ICOS. They are processed with ONEFlux, see [differences to ONEFlux](Processing_Levels.md#oneflux).
+
+## Files {#files}
+
+- **Formats:** Parquet for analysis and CSV for exchange. Both files hold the same data.
+- **CSV:** one header row with the column names. Missing values are `-9999`. The units are in the documentation of the product.
+- **Timestamp:** `TIMESTAMP_MIDDLE`, CET.
+- **Column names:** the names of [diive](scripts/diive.md). Each name carries the levels that were applied. See [variable names](data/EddyPro_FLUXNET_Columns.qmd).
+
+## Columns {#columns}
+
+Examples for USTAR scenario `CUT_50`, XGBoost gap-filling and the partitioning variant `diive` (`DV`):
+
+| Column | Content |
+|---|---|
+| `NEE_L3.1_L3.3_CUT_50_QCF` | measured NEE, filtered with the final [QCF](QCF.md) |
+| `NEE_L3.1_L3.3_CUT_50_QCF0` | measured NEE, highest quality only (QCF `0`) |
+| `NEE_L3.1_L3.3_CUT_50_QCF_gfXG` | gap-filled NEE |
+| `FLAG_NEE_L3.1_L3.3_CUT_50_QCF_gfXG_ISFILLED` | `0` measured, other values gap-filled |
+| `NEE_L3.1_L3.3_CUT_50_QCF_gfXG_JOINTUNC` | joint uncertainty of the gap-filled NEE, 1 sigma |
+| `GPP_DT_DV_CUT_50`, `RECO_DT_DV_CUT_50` | GPP and RECO, daytime method |
+| `GPP_NT_DV_CUT_50`, `RECO_NT_DV_CUT_50` | GPP and RECO, nighttime method |
+| `LE_L3.1_L3.3_CUT_NONE_QCF_gfMDS`, `H_L3.1_L3.3_CUT_NONE_QCF_gfMDS` | gap-filled LE and H, without USTAR scenario |
+| `FN2O_L3.1_L3.3_CUT_50_QCF_gfXG`, `FCH4_L3.1_L3.3_CUT_50_QCF_gfXG` | gap-filled N2O and CH4 fluxes, e.g. with XGBoost |
+
+- **Other scenarios:** `CUT_16` and `CUT_84` in place of `CUT_50`. See [three USTAR scenarios](L3.3.md#three-ustar-scenarios).
+- **Other methods:** e.g. `gfMDS` or `gfRF` in place of `gfXG`. See [L4.1](L4.1.md).
+- **All columns:** see [variable names](data/EddyPro_FLUXNET_Columns.qmd).
+
+## Series for each purpose {#purpose}
+
+| Purpose | Series |
+|---|---|
+| Daily and annual sums, budgets | gap-filled, `CUT_50`, XGBoost (`..._QCF_gfXG`); uncertainty from `..._JOINTUNC` |
+| Model calibration, analyses of drivers and response functions | measured, QCF `0` only (`..._QCF0`) [@foken2021] |
+| Time series plots | gap-filled, with the `ISFILLED` flag to mark the gap-filled records |
+| Comparison with FLUXNET and ICOS | MDS fill (`..._QCF_gfMDS`) |
+
+- **LE and H:** the MDS fill (`gfMDS`) is the default. See [L4.1](L4.1.md).
+- **Spread:** the scenarios `CUT_16` and `CUT_84` show the effect of the USTAR threshold. Another gap-filling method shows the effect of the method, which is not part of the joint uncertainty.
+
 ## Variables to include
 
 Variables widely used in ecosystem research, if available. Units and meanings: [Variable names](data/EddyPro_FLUXNET_Columns.qmd).
@@ -41,6 +85,24 @@ Variables widely used in ecosystem research, if available. Units and meanings: [
   - LE and H (W m-2): × 1800 s gives J m-2.
 - **Share of gap-filled records:** reported next to each sum, from the `ISFILLED` flags.
 - **Uncertainty:** the random uncertainty adds in quadrature. The USTAR uncertainty is half the difference between the sums of `CUT_84` and `CUT_16`. See [uncertainty](L4.1.md#uncertainty).
+- **No fixed threshold:** an annual sum is reported with its share of gap-filled records. A year with missing months is labelled as a partial year.
+
+Example with assumed values:
+
+- **One NEE record:** −5.0 µmol m-2 s-1 × 1800 s × 12.011 × 10⁻⁶ g µmol⁻¹ = −0.108 g C m-2. The negative sign means uptake.
+- **One LE record:** 100 W m-2 × 1800 s / 2.45 × 10⁶ J kg-1 = 0.073 kg m-2, or 0.073 mm of ET. See [energy fluxes](Basics.md#energy).
+- **A day:** the sum of the 48 records of the day. **A year:** the sum of 17520 records, or 17568 in a leap year.
+- **Share of gap-filled records:** the number of records with an `ISFILLED` flag other than `0`, divided by the number of all records.
+
+## Check before use {#checks}
+
+- **Version:** the product version and the tool versions are noted. A cited budget names the product version.
+- **Gap-filled share:** per period, and the longest gaps.
+- **Spread:** the sums of `CUT_16` and `CUT_84`, and of two gap-filling methods.
+- **Plots:** the time series and the mean daily cycles look plausible, e.g. NEE is positive at night.
+- **Management:** mowing, grazing or fertilization in the period. NEE is not the full carbon balance, see [carbon fluxes](Basics.md#carbon).
+- **Energy balance:** for LE and H, the energy balance gap, see [energy fluxes](Basics.md#energy).
+- **Footprint:** if other fields are near the tower, the wind direction shows which field a flux comes from. See [footprint](Basics.md#footprint).
 
 ## Sharing with FLUXNET
 
