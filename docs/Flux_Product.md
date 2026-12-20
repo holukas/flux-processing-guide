@@ -12,9 +12,9 @@ The flux product combines the fluxes from the [flux post-processing chain](Proce
 - **Management data:** from the [management data](Management_Data.md), if relevant.
 - **Timestamps:** `TIMESTAMP_MIDDLE`, CET. See [Conventions](Conventions.md).
 - **Signs:** a positive flux goes up. NEE is negative for uptake, GPP and RECO are positive. See [signs](Conventions.md#signs).
-- **QCF:** `2` by day and `2` by night, so records with QCF `0` and `1` are kept. See [day and night](QCF.md#day-and-night). A product with other values states them.
+- **QCF:** records with QCF `0` and `1` are kept, by day and by night. Records with QCF `2` are removed. See [day and night](QCF.md#day-and-night). A product with other settings states them.
 - **FLUXNET and ICOS products:** the processing differs in some steps, see [differences to ONEFlux](Processing_Levels.md#oneflux).
-- **NEE, GPP and RECO:** the USTAR scenario, the gap-filling method and the partitioning variant are chosen per site. Each flux product states its choice. See [three USTAR scenarios](L3.3.md#three-ustar-scenarios), [L4.1](L4.1.md) and [L4.2](L4.2.md).
+- **NEE, GPP and RECO:** the USTAR scenario, the gap-filling method (default for NEE: XGBoost) and the partitioning variant are chosen per site. Each flux product states its choice. See [three USTAR scenarios](L3.3.md#three-ustar-scenarios), [L4.1](L4.1.md) and [L4.2](L4.2.md).
 - **Units:** FLUXNET units, see [variable names](data/EddyPro_FLUXNET_Columns.qmd). N2O and CH4 fluxes are in nmol m-2 s-1, as in the EddyPro FLUXNET file. The EddyPro full_output file gives them in µmol m-2 s-1.
 - **Self-heating correction:** each product states whether [L1.1](L1.md#l1.1) was applied, and for which years.
 - **Versions:** each product lists the versions of EddyPro, [fluxrun](scripts/fluxrun.md) and [diive](scripts/diive.md) that produced it.

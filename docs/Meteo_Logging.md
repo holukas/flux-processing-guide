@@ -15,9 +15,14 @@ Loggers at the meteo stations record the meteo data at high resolution, mostly 1
 - **Runs on:** the loggers at the site.
 - **Next step:** [upload](#upload).
 
-The logger files are raw data. See [Raw and processed data](data/Raw_and_Processed.md).
+- **Loggers:** data loggers at the site read the meteo sensors and write the values to logger files, e.g. TOA5 files of Campbell loggers.
+- **Variables:** e.g. air temperature, relative humidity, radiation, precipitation, soil temperature and soil water content. The names follow the `VAR_H_V_R` convention. See [variable names](Conventions.md#variable-names).
+- **Logger clock:** local time, CET without daylight saving time. See [timestamps](Conventions.md#timestamps).
+- **Transfer:** the logger files are copied from the site to a central storage. [dataflow](scripts/dataflow.md) uploads them from there.
+- **Sensor changes:** each change is written down with its date. A sensor that replaces another sensor at the same position keeps the replicate number. See [variable names](Conventions.md#variable-names).
+- **Site details:** the sensors, their heights and depths and the logger programs of each site are in the internal metadata of the site.
 
-*To be written.*
+The logger files are raw data. See [Raw and processed data](data/Raw_and_Processed.md).
 
 ## Upload {#upload}
 

@@ -53,5 +53,4 @@ Some data need corrections that can only be made on the 30-min data, after the [
 
 - **Drivers** for the flux post-processing chain, at L3.3 (USTAR threshold), L4.1 (gap-filling) and L4.2 (partitioning).
 - **Flux product:** the meteo data go into the flux product.
-
-*To be written.*
+- **Flags:** the fill and source flags go into the flux product too. They show which values are measured and which are gap-filled.
