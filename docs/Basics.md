@@ -42,14 +42,15 @@ The raw covariance needs corrections before it is a flux. EddyPro applies them i
 
 ## Low turbulence and storage {#turbulence}
 
-- **USTAR:** the friction velocity, a measure of turbulence. At low USTAR, mostly at night, part of the gas stays below the sensor, and the measured flux is too small. These records are flagged. See [L3.3](L3.3.md).
-- **Storage term:** the gas that collects in the air below the sensor. It is added to the flux. See [L3.1](L3.1.md).
+- **USTAR:** the friction velocity u\*, calculated from the momentum flux [@stull1988]: u\* = (mean(u′w′)² + mean(v′w′)²)^1/4^. USTAR is a measure of the mechanical turbulence. At low USTAR, mostly on calm nights, the turbulent mixing is weak. Part of the exchange then goes by advection, e.g. by drainage flows, and the eddy covariance system does not measure it. The measured flux, even with the storage term, then underestimates the real exchange [@aubinet2012; @papale2006]. These records are flagged. See [L3.3](L3.3.md).
+- **Storage term:** the gas that collects in the air below the sensor. It is added to the flux. A vertical profile of concentrations gives the best storage term. Without a profile, a one-point storage term from the concentration at the sensor height is used. See [L3.1](L3.1.md).
 
 ## Energy fluxes and evapotranspiration {#energy}
 
 - **Sensible heat flux H:** the covariance of the vertical wind and the air temperature. The sonic anemometer measures the temperature too.
 - **Latent heat flux LE:** the covariance of the vertical wind and the water vapour, times the latent heat of vaporization λ.
-- **Evapotranspiration ET:** ET = LE / λ. λ is about 2.45 MJ kg⁻¹ at 20 °C and gets slightly smaller at higher temperature. 1 kg of water per m² is 1 mm. ET per 30-min record in mm = LE × 1800 s / λ, with λ in J kg⁻¹.
+- **Evapotranspiration ET:** ET = LE / λ. 1 kg of water per m² is 1 mm. ET per 30-min record in mm = LE × 1800 s / λ, with λ in J kg⁻¹.
+- **λ in diive:** λ depends on the air temperature TA. [diive](scripts/diive.md) calculates λ = (2.501 − 0.00237 × TA) × 10⁶ J kg⁻¹, with TA in °C [@stull1988]. At 20 °C, λ is 2.45 × 10⁶ J kg⁻¹. [diive](scripts/diive.md) gives ET in mm h⁻¹: ET = LE / λ × 3600 s. The [diive](scripts/diive.md) code follows the R package bigleaf [@knauer2018].
 - **Energy balance:** the available energy, net radiation minus the ground heat flux, should equal H + LE. At most sites, H + LE is smaller. This difference is the energy balance gap [@aubinet2012].
 - **In the flux product:** LE and H are not corrected for the energy balance gap. See [differences to ONEFlux](Processing_Levels.md#oneflux).
 

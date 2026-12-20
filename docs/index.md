@@ -19,9 +19,9 @@ Numbers in brackets refer to the boxes in the chart.
 
 - **Eddy covariance:** measures the exchange of gases and energy between the surface and the air. Fast measurements (20 Hz) of the vertical wind and of the gas concentrations give one flux per 30 min.
 - **Gas analyzers:** IRGAs (infrared gas analyzers) measure CO~2~ and H~2~O. An open-path IRGA measures in the free air, a closed-path IRGA through an inlet tube. QCL and LGR laser analyzers measure N~2~O and CH~4~.
-- **Time lag:** the delay between the wind and the gas measurement. It is found in the [L0 run](L0.md).
-- **USTAR:** the friction velocity, a measure of turbulence. With too little turbulence, the measured flux is too small. These records are flagged in [L3.3](L3.3.md).
-- **Storage term:** gas that collects in the air below the sensor. It is added to the flux in [L3.1](L3.1.md).
+- **Time lag:** the delay between the wind and the gas measurement. EddyPro finds the lag of each record, usually at the maximum covariance. The [L0 run](L0.md#time-lags-openlag) checks that the lags stay in the expected range.
+- **USTAR:** the friction velocity u\*, calculated from the momentum flux [@stull1988]: u\* = (mean(u′w′)² + mean(v′w′)²)^1/4^. USTAR is a measure of the mechanical turbulence. At low USTAR, mostly on calm nights, the turbulent mixing is weak. Part of the exchange then goes by advection, e.g. by drainage flows, and the eddy covariance system does not measure it. The measured flux, even with the storage term, then underestimates the real exchange [@aubinet2012; @papale2006]. These records are flagged in [L3.3](L3.3.md).
+- **Storage term:** gas that collects in the air below the sensor. It is added to the flux in [L3.1](L3.1.md). A vertical profile of concentrations gives the best storage term, but a profile is often not available. For now, the one-point storage term of EddyPro is used: the change in concentration at the sensor height only.
 - **QCF:** the overall quality flag of each record, `0` best, `1` OK, `2` bad. See [QCF](QCF.md).
 - **Gap-filling:** missing records are filled with modeled values in [L4.1](L4.1.md).
 - **Partitioning:** NEE is split into GPP and RECO in [L4.2](L4.2.md).
