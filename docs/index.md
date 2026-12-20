@@ -26,6 +26,7 @@ Numbers in brackets refer to the boxes in the chart.
 - **Gap-filling:** missing records are filled with modeled values in [L4.1](L4.1.md).
 - **Partitioning:** NEE is split into GPP and RECO in [L4.2](L4.2.md).
 - **Signs and timestamps:** see [Conventions](Conventions.md). Other abbreviations: see [Abbreviations](Abbreviations.md).
+- **More:** the flux equation, the corrections, the footprint, the energy fluxes and a reading list are on the page [Eddy covariance basics](Basics.md).
 
 ## Time resolution
 

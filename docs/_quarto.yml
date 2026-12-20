@@ -25,6 +25,8 @@ website:
     collapse-level: 1
     contents:
       - index.md
+      - text: "Eddy covariance basics"
+        href: Basics.md
       # Data collection before L0, then all processing levels in one menu,
       # then the meteo preparation that feeds L1, L3.3, L4.1 and L4.2.
       - section: "Data collection"
