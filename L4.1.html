@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>L4.1 · Gap-filling – Flux Processing Guide</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./L4.2.html" rel="next">
+<link href="./QCF.html" rel="prev">
+<link href="./images/logo.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-88f8c6eaba71b1d0045981cf4c599ce8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-f28d20158806a68ae053998613283af3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-88f8c6eaba71b1d0045981cf4c599ce8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Processing_Levels.html">Processing levels</a></li><li class="breadcrumb-item"><a href="./L4.1.html">L4.1 · Gap-filling</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Flux Processing Guide</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flux Processing Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Eddy covariance basics</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./New_Site.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Starting a new site</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data collection</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Raw_Data_Logging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raw data logging and conversion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Logging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo logging and upload</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Management_Data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Management data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Processing levels</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Processing_Levels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L0.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L0 · Preliminary run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L1 · Final flux run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L2 · Quality flag expansion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L3.1 · Storage correction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L3.2 · Outlier flagging</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L3.3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L3.3 · USTAR threshold detection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./QCF.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L3.4 · QCF</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L4.1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">L4.1 · Gap-filling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./L4.2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">L4.2 · Partitioning</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Meteo preparation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_Screening.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo screening</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_For_EddyPro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meteo for EddyPro</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Meteo_For_Dataset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Additional meteo for dataset</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Flux_Product.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flux product</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Reference</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Sharing_FLUXNET.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sharing with FLUXNET</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/Raw_and_Processed.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Raw and processed data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/Raw_Data_EC.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EC raw data: sonicread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/Raw_Data_EC_rECord.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">EC raw data: rECord</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data/EddyPro_FLUXNET_Columns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variable names</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Abbreviations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./scripts/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Scripts</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/sonicread.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">sonicread</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/rECord.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">rECord</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/bico.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">bico</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/fluxrun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fluxrun</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/dataflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">dataflow</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./scripts/diive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">diive</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/holukas/flux-processing-guide" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#methods" id="toc-methods" class="nav-link active" data-scroll-target="#methods">Methods</a></li>
+  <li><a href="#mds" id="toc-mds" class="nav-link" data-scroll-target="#mds">MDS</a></li>
+  <li><a href="#machine-learning-models" id="toc-machine-learning-models" class="nav-link" data-scroll-target="#machine-learning-models">Machine learning models</a></li>
+  <li><a href="#training-data-quality" id="toc-training-data-quality" class="nav-link" data-scroll-target="#training-data-quality">Training data quality</a></li>
+  <li><a href="#nighttime-uptake" id="toc-nighttime-uptake" class="nav-link" data-scroll-target="#nighttime-uptake">Nighttime uptake</a></li>
+  <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">References</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/holukas/flux-processing-guide/blob/main/L4.1.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/flux-processing-guide/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Processing_Levels.html">Processing levels</a></li><li class="breadcrumb-item"><a href="./L4.1.html">L4.1 · Gap-filling</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">L4.1 · Gap-filling</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">20 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled" title="Summary">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Summary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>L4.1 uses the meteo drivers to fill the gaps in the quality-controlled fluxes. Tree-based models also used management data. XGBoost is the default for NEE. MDS is the default for water and energy fluxes, and it is also run for NEE, for comparison with FLUXNET. Machine learning models such as random forest and XGBoost work well for N<sub>2</sub>O and CH<sub>4</sub>.</p>
+</div>
+</div>
+<ul>
+<li><strong>Box:</strong> 13 in the <a href="./index.html">processing chain</a>, <a href="./Processing_Levels.html#chain">flux post-processing chain</a>.</li>
+<li><strong>Input:</strong> the fluxes filtered with the final <a href="./QCF.html">QCF</a> from <a href="./QCF.html#l3.4">L3.4</a>, one series per USTAR scenario. Records with QCF <code>2</code> are removed. The <a href="./QCF.html#day-and-night">day and night settings</a> decide whether records with QCF <code>1</code> stay.</li>
+<li><strong>Next step:</strong> <a href="./L4.2.html">L4.2 partitioning</a> for NEE, and the <a href="./Flux_Product.html">flux product</a>.</li>
+<li><strong>One fill per scenario:</strong> each USTAR scenario of <a href="./L3.3.html">L3.3</a> is gap-filled separately.</li>
+<li><strong>Several methods:</strong> in <a href="./scripts/diive.html">diive</a>, MDS, random forest and XGBoost can fill the same gaps, side by side, for comparison.</li>
+</ul>
+<section id="methods" class="level2">
+<h2 class="anchored" data-anchor-id="methods">Methods</h2>
+<ul>
+<li><strong>XGBoost:</strong> the default method for NEE. The partitioning in <a href="./L4.2.html">L4.2</a> and the <a href="#uncertainty">uncertainty</a> use the XGBoost fill.</li>
+<li><strong>MDS</strong> (marginal distribution sampling): the default method for water and energy fluxes, with <code>SW_IN</code>, <code>TA</code> and <code>VPD</code> as drivers<span class="citation" data-cites="reichstein2005"><sup><a href="#ref-reichstein2005" role="doc-biblioref">1</a></sup></span>. For NEE, MDS is also run, for comparison with FLUXNET, which uses MDS.</li>
+<li><strong>N<sub>2</sub>O and CH<sub>4</sub>:</strong> there is no agreed method. Random forest approaches work well<span class="citation" data-cites="maier2022 irvin2021"><sup><a href="#ref-maier2022" role="doc-biblioref">2</a>,<a href="#ref-irvin2021" role="doc-biblioref">3</a></sup></span>.</li>
+<li><strong>Long-term random forest and XGBoost</strong> (<a href="./scripts/diive.html">diive</a>): one model per year, trained on that year and its two neighbouring years. The first and last year use the two closest years.</li>
+<li><strong>New years change old fills:</strong> when a new year is added, the model of the previous last year is trained again. Its gap-filled values can change from one product version to the next.</li>
+<li><strong>Exceptions:</strong> where a machine learning model does poorly, e.g.&nbsp;right after a strong disturbance, MDS can fill that period instead.</li>
+</ul>
+</section>
+<section id="mds" class="level2">
+<h2 class="anchored" data-anchor-id="mds">MDS</h2>
+<ul>
+<li><strong>Principle:</strong> a gap is filled with the mean of measured fluxes under similar conditions, in a time window that widens until enough similar records are found.</li>
+<li><strong>Variants</strong> in <a href="./scripts/diive.html">diive</a> v0.93.0 and later:
+<ul>
+<li><code>diive</code> (default): the rules of ONEFlux, but daytime gaps get the symmetric mean of Vekuri et al.<span class="citation" data-cites="vekuri2023"><sup><a href="#ref-vekuri2023" role="doc-biblioref">4</a></sup></span>. The symmetric mean removes a bias in the filled fluxes and the carbon balance.</li>
+<li><code>oneflux</code>: the same as ONEFlux, for comparisons with FLUXNET and ICOS products.</li>
+<li><code>reddyproc</code>: the same as REddyProc, which leaves gaps longer than 60 days unfilled.</li>
+</ul></li>
+<li><strong>VPD</strong> in kPa, not hPa.</li>
+<li><strong>Few similar records:</strong> ONEFlux accepts a mean of only 2 similar records. In a long gap, a few bad values at its edges can then set the fill for days. A higher minimum gives smoother fills.</li>
+</ul>
+<p>Sources: Reichstein et al.<span class="citation" data-cites="reichstein2005"><sup><a href="#ref-reichstein2005" role="doc-biblioref">1</a></sup></span>; Vekuri et al.<span class="citation" data-cites="vekuri2023"><sup><a href="#ref-vekuri2023" role="doc-biblioref">4</a></sup></span>; <a href="https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md">diive flux post-processing methods</a>, MDS</p>
+</section>
+<section id="machine-learning-models" class="level2">
+<h2 class="anchored" data-anchor-id="machine-learning-models">Machine learning models</h2>
+<ul>
+<li><strong>Drivers per flux:</strong> e.g.&nbsp;air temperature, radiation and VPD for NEE, LE and H; soil temperature, soil water content and precipitation for N<sub>2</sub>O and CH<sub>4</sub>.</li>
+<li><strong>Engineered features:</strong> lagged values, rolling statistics (e.g.&nbsp;median, minimum, maximum, standard deviation), exponential moving averages and timestamp information (e.g.&nbsp;year, season, day of year, hour).</li>
+<li><strong>Lagged means:</strong> e.g.&nbsp;the mean over the preceding 3 hours, or that mean shifted back by 3, 6, 9 and 12 hours.</li>
+<li><strong>Time since an event:</strong> the number of records since the last precipitation or management event. See <a href="./Management_Data.html">Management data</a>.</li>
+<li><strong>Feature selection:</strong> a random variable is added as a feature. Features that are not clearly more important than the random variable are removed. <a href="./scripts/diive.html">diive</a> measures the importance with SHAP values. The default Gini importance of a random forest can mislead for features with many unique values.</li>
+<li><strong>Training and test:</strong> a random 75 % of the complete records trains the model. The other 25 % tests it. Neighbouring half-hours are similar, so the test score of a random split can be too optimistic. A split in blocks of days is planned (<a href="https://github.com/holukas/diive/issues/461">diive issue #461</a>).</li>
+<li><strong>Number of trees</strong> (XGBoost): chosen once for all models by cross-validation on held-out blocks of days, which look like real gaps.</li>
+<li><strong>Missing drivers:</strong> a second model with timestamp features only fills the records with missing drivers.</li>
+<li><strong>Reproducible:</strong> a fixed random seed.</li>
+<li><strong>Few measured fluxes:</strong> for a year with few measured fluxes, a model trained on all years can fill that year.</li>
+</ul>
+<p>Sources: <a href="https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md">diive flux post-processing methods</a>, XGBoost; <a href="https://github.com/holukas/diive/blob/indev/notebooks/FluxPostProcessingChain.ipynb">diive notebook <code>FluxPostProcessingChain.ipynb</code></a></p>
+</section>
+<section id="training-data-quality" class="level2">
+<h2 class="anchored" data-anchor-id="training-data-quality">Training data quality</h2>
+<ul>
+<li><strong>Daytime QCF <code>0</code> and <code>1</code>, nighttime QCF <code>0</code>:</strong> the usual training data. The filtered fluxes can use other values. See the <a href="./QCF.html#day-and-night">day and night settings</a>.</li>
+<li><strong>QCF <code>1</code> only:</strong> a model trained only on records with QCF <code>1</code> did poorly.</li>
+<li><strong>Driver analyses:</strong> only the highest-quality measured fluxes, QCF <code>0</code>, are used<span class="citation" data-cites="foken2021"><sup><a href="#ref-foken2021" role="doc-biblioref">5</a></sup></span>.</li>
+</ul>
+<p>Source: gap-filling tests of the group with random forest models, CH-DAV 2013 to 2022 and CH-CHA 2019 to 2023, in the meeting notes of the group, 2023 and 2024 (internal)</p>
+</section>
+<section id="nighttime-uptake" class="level2">
+<h2 class="anchored" data-anchor-id="nighttime-uptake">Nighttime uptake</h2>
+<ul>
+<li><strong>Check:</strong> gap-filled nighttime NEE can show CO<sub>2</sub> uptake, which is not possible without light. A heatmap of the gap-filled NEE shows the uptake. Nighttime GPP from the nighttime partitioning follows the uptake.</li>
+<li><strong>Causes:</strong> nighttime uptake left in the measured data, or fills from few similar records.</li>
+<li><strong>Remedies:</strong> the uptake periods are flagged with the nighttime tests in <a href="./L3.2.html">L3.2</a> and filled again, or MDS is set to require more similar records for a fill.</li>
+<li><strong>Open-path IRGAs:</strong> an open-path IRGA cannot measure in rain and fog. Machine learning models can fill these wet nights too low. <a href="./scripts/diive.html">diive</a> can fill them from a temperature response<span class="citation" data-cites="lloyd1994"><sup><a href="#ref-lloyd1994" role="doc-biblioref">6</a></sup></span> fitted to the dry nights of the same year.</li>
+<li><strong>Self-heating:</strong> gap-filling of uncorrected open-path fluxes amplifies uptake that is too high. See <a href="./L1.html#l1.1">L1.1 self-heating correction</a>.</li>
+</ul>
+<p>Sources: meeting notes of the group, 2024 (internal); <a href="https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md">diive flux post-processing methods</a>, wet nights</p>
+</section>
+<section id="uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
+<p>Following Pastorello et al.<span class="citation" data-cites="pastorello2020"><sup><a href="#ref-pastorello2020" role="doc-biblioref">7</a></sup></span>, at 1 sigma in flux units. <a href="./scripts/diive.html">diive</a> calculates the uncertainty in a separate step after the chain.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;FLUX&gt;_L3.1_L3.3_&lt;S&gt;_QCF_RANDUNC</code></td>
+<td>random uncertainty of the gap-filled flux of scenario <code>&lt;S&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>&lt;FLUX&gt;_L3.1_L3.3_&lt;S&gt;_QCF_&lt;GF&gt;_JOINTUNC</code></td>
+<td>joint uncertainty: random and USTAR uncertainty combined</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Random uncertainty, method 1:</strong> the standard deviation of the measured fluxes under similar conditions (<code>TA</code>, <code>VPD</code>, <code>SW_IN</code>), within ±7 days and ±1 hour. Method 1 needs more than five such records.</li>
+<li><strong>Method 2:</strong> for the other records and for every gap-filled record, the median of these standard deviations for similar flux values within ±14 days, as in ONEFlux.</li>
+<li><strong>Methods 3 and 4:</strong> diive adds two more steps, so that every record gets a value: the same median over the whole record, then the median for the closest flux values. ONEFlux leaves these records without a value.</li>
+<li><strong>Lower limit:</strong> the similar-flux band has a lower limit of 2 flux units for all fluxes. ONEFlux uses 10 W m⁻² for LE and H.</li>
+<li><strong>USTAR uncertainty:</strong> half the difference between the gap-filled fluxes of <code>CUT_84</code> and <code>CUT_16</code>. FLUXNET2015 takes the 16th and 84th percentiles of NEE from 40 thresholds. With three thresholds, <code>CUT_16</code> and <code>CUT_84</code> stand in for these percentiles, so the diive value is an approximation of the FLUXNET method. See <a href="./L3.3.html#three-ustar-scenarios">three USTAR scenarios</a>.</li>
+<li><strong>Joint uncertainty:</strong> √(random² + USTAR²).</li>
+<li><strong>One scenario and one method:</strong> the notebook calculates the uncertainty for <code>CUT_50</code> and the XGBoost gap-filling only, and exports only the joint uncertainty.</li>
+<li><strong>Not for H, LE and ET:</strong> the joint uncertainty needs the scenarios <code>CUT_16</code> and <code>CUT_84</code>. H, LE and ET have no USTAR scenarios.</li>
+<li><strong>EddyPro <code>FC_RANDUNC_HF</code>:</strong> the random uncertainty of the L1 run<span class="citation" data-cites="finkelstein2001"><sup><a href="#ref-finkelstein2001" role="doc-biblioref">8</a></sup></span>. It is used only in the test for <a href="./L3.2.html#negative-values-at-night">negative values at night</a>.</li>
+<li><strong>Sums:</strong> the random part adds in quadrature. The USTAR part is half the difference between the sums of <code>CUT_84</code> and <code>CUT_16</code>. diive gives a running cumulative sum only. Daily and annual sums are calculated from the flux product, see <a href="./Flux_Product.html#sums">daily and annual sums</a>.</li>
+<li><strong>Method differences:</strong> the difference between gap-filling methods is not part of the joint uncertainty. It is reported next to it.</li>
+</ul>
+<p>Sources: Pastorello et al.<span class="citation" data-cites="pastorello2020"><sup><a href="#ref-pastorello2020" role="doc-biblioref">7</a></sup></span>; <a href="https://github.com/holukas/diive/blob/indev/docs/flux_postprocessing.md">diive flux post-processing methods</a>, uncertainty</p>
+
+
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-reichstein2005" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Reichstein, M. <em>et al.</em> On the separation of net ecosystem exchange into assimilation and ecosystem respiration: Review and improved algorithm. <em>Global Change Biology</em> <strong>11</strong>, 1424–1439 (2005) <a href="https://doi.org/10.1111/j.1365-2486.2005.001002.x">https://doi.org/10.1111/j.1365-2486.2005.001002.x</a>.</div>
+</div>
+<div id="ref-maier2022" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Maier, R., Hörtnagl, L. &amp; Buchmann, N. Greenhouse gas fluxes (<span>CO<sub>2</sub></span>, <span>N<sub>2</sub>O</span> and <span>CH<sub>4</sub></span>) of pea and maize during two cropping seasons: Drivers, budgets, and emission factors for nitrous oxide. <em>Science of The Total Environment</em> <strong>849</strong>, 157541 (2022) <a href="https://doi.org/10.1016/j.scitotenv.2022.157541">https://doi.org/10.1016/j.scitotenv.2022.157541</a>.</div>
+</div>
+<div id="ref-irvin2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline"><span class="nocase">Irvin, J. <em>et al.</em></span> Gap-filling eddy covariance methane fluxes: Comparison of machine learning model predictions and uncertainties at FLUXNET-CH<sub>4</sub> wetlands. <em>Agricultural and Forest Meteorology</em> <strong>308–309</strong>, 108528 (2021) <a href="https://doi.org/10.1016/j.agrformet.2021.108528">https://doi.org/10.1016/j.agrformet.2021.108528</a>.</div>
+</div>
+<div id="ref-vekuri2023" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Vekuri, H. <em>et al.</em> A widely-used eddy covariance gap-filling method creates systematic bias in carbon balance estimates. <em>Scientific Reports</em> <strong>13</strong>, 1720 (2023) <a href="https://doi.org/10.1038/s41598-023-28827-2">https://doi.org/10.1038/s41598-023-28827-2</a>.</div>
+</div>
+<div id="ref-foken2021" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Foken, T., ed. <em>Springer Handbook of Atmospheric Measurements</em>. (Springer International Publishing, 2021). <a href="https://doi.org/10.1007/978-3-030-52171-4">https://doi.org/10.1007/978-3-030-52171-4</a>.</div>
+</div>
+<div id="ref-lloyd1994" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Lloyd, J. &amp; Taylor, J. A. On the temperature dependence of soil respiration. <em>Functional Ecology</em> <strong>8</strong>, 315–323 (1994) <a href="https://doi.org/10.2307/2389824">https://doi.org/10.2307/2389824</a>.</div>
+</div>
+<div id="ref-pastorello2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Pastorello, G. <em>et al.</em> The <span>FLUXNET2015</span> dataset and the <span>ONEFlux</span> processing pipeline for eddy covariance data. <em>Scientific Data</em> <strong>7</strong>, 225 (2020) <a href="https://doi.org/10.1038/s41597-020-0534-3">https://doi.org/10.1038/s41597-020-0534-3</a>.</div>
+</div>
+<div id="ref-finkelstein2001" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Finkelstein, P. L. &amp; Sims, P. F. Sampling error in eddy correlation flux measurements. <em>Journal of Geophysical Research: Atmospheres</em> <strong>106</strong>, 3503–3509 (2001) <a href="https://doi.org/10.1029/2000jd900731">https://doi.org/10.1029/2000jd900731</a>.</div>
+</div>
+</div></section></div></main> <!-- /main -->
+<!--
+  Moves the page's "Modified" date out of the top title block and into the right
+  ("On this page") sidebar, at the very end. Quarto has no built-in option to
+  relocate title-block metadata, so we do it client-side: read the
+  `date-modified` value Quarto emits, drop the title meta block, and append a
+  "Last updated" line at the bottom of the right margin sidebar. Falls back to
+  the left sidebar on pages that have no TOC (so the right sidebar is absent).
+  Wired in via docs/_quarto.yml -> format.html.include-after-body.
+-->
+<style>
+  .sidebar-last-modified {
+    margin: 1rem 0 0.5rem;
+    padding-top: 0.6rem;
+    /* Theme-agnostic (works under both cosmo light and darkly dark). */
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    font-size: 0.8rem;
+    color: inherit;
+    opacity: 0.75;
+    line-height: 1.35;
+  }
+  .sidebar-last-modified .slm-label {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+</style>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    var meta = document.querySelector(".quarto-title-meta");
+    var dateEl = (meta || document).querySelector(".date-modified");
+    if (!dateEl) return;
+    var dateText = dateEl.textContent.trim();
+
+    // Remove the date from the top title block (author is already footer-only,
+    // so the title meta holds nothing else).
+    if (meta) meta.remove();
+
+    // Prefer the right ("On this page") sidebar; fall back to the left one on
+    // pages without a TOC.
+    var right = document.getElementById("quarto-margin-sidebar");
+    var left = document.getElementById("quarto-sidebar");
+    var host = right || left;
+    if (!host) return;
+
+    var box = document.createElement("div");
+    box.className = "sidebar-last-modified";
+    var label = document.createElement("span");
+    label.className = "slm-label";
+    label.textContent = "Last updated";
+    box.appendChild(label);
+    box.appendChild(document.createTextNode(dateText));
+
+    if (right) {
+      host.appendChild(box); // end of the right sidebar, after the TOC
+    } else {
+      var container = left.querySelector(".sidebar-menu-container") || left;
+      container.appendChild(box);
+    }
+  });
+</script>
+<!--
+  Relocates Quarto's light/dark theme toggle out of the left sidebar title into
+  the top of the right ("On this page") sidebar. Quarto has no option to place
+  the toggle there, so we move the node client-side on load. On pages without a
+  TOC (no right sidebar) the toggle is left where Quarto put it. Styling is in
+  styles.css (.margin-theme-toggle, .quarto-color-scheme-toggle). Wired in via
+  docs/_quarto.yml -> format.html.include-after-body.
+-->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    var tools = document.querySelector(
+      "#quarto-sidebar .sidebar-title .sidebar-tools-main"
+    );
+    var right = document.getElementById("quarto-margin-sidebar");
+    if (!tools || !right) return;
+    var holder = document.createElement("div");
+    // `sidebar-navigation` makes Quarto's own (theme-aware) sun/moon icon rules
+    // match the toggle here in the right sidebar -- they're scoped to that class
+    // and would otherwise leave an empty icon box. styles.css neutralizes the
+    // stray padding that class brings.
+    holder.className = "margin-theme-toggle sidebar-navigation";
+    holder.appendChild(tools); // move the node (the toggle lives inside)
+    right.insertBefore(holder, right.firstChild);
+  });
+</script>
+<!--
+  Pan, zoom and full screen for the processing chain chart (.chain-chart).
+
+  Adapted from the Mermaid zoom of the CH-LAE docs. The chart is placed inline,
+  so Quarto's lightbox (which works on <img> only) cannot enlarge it.
+
+  - A plain mouse wheel scrolls the page as usual; zoom needs Ctrl (or Cmd).
+  - The chart starts at the full page width, as without this script.
+  - "Full screen" uses the browser's full screen mode; Esc leaves it.
+  - "Open image" opens the SVG file in a new tab, where browser zoom works.
+  - The boxes link to their pages. A drag pans; only a click without a drag
+    opens a link.
+
+  No external library: the site gains no network dependency.
+-->
+<style>
+  .czoom-wrap {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 4px;
+    resize: vertical;
+    min-height: 240px;
+    touch-action: none;
+  }
+  .czoom-wrap.czoom-grabbing { cursor: grabbing; }
+  .czoom-wrap:not(.czoom-grabbing) { cursor: grab; }
+  .czoom-wrap:fullscreen { background: var(--bs-body-bg); border: none; border-radius: 0; resize: none; }
+  .czoom-wrap > svg {
+    transform-origin: 0 0;
+    max-width: none !important;
+    display: block;
+  }
+  .czoom-bar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    gap: 4px;
+    z-index: 2;
+  }
+  .czoom-bar button {
+    font: inherit;
+    font-size: 0.85rem;
+    line-height: 1;
+    padding: 4px 8px;
+    cursor: pointer;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    border-radius: 3px;
+    background: rgba(127, 127, 127, 0.12);
+    color: inherit;
+  }
+  .czoom-bar button:hover { background: rgba(127, 127, 127, 0.28); }
+  .czoom-hint {
+    position: absolute;
+    left: 8px;
+    bottom: 6px;
+    font-size: 0.75rem;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+// Quarto's quarto-nav.js calls a.href.replace() on every link. On an SVG link, a.href is
+// an SVGAnimatedString, not a string, so that call fails and stops the rest of quarto-nav.
+// Give each inline SVG link a string href that reads and writes the attribute.
+document.querySelectorAll("svg a[href]").forEach(function (a) {
+  Object.defineProperty(a, "href", {
+    get: function () { return a.getAttribute("href"); },
+    set: function (v) { a.setAttribute("href", v); },
+    configurable: true
+  });
+});
+
+(function () {
+  var MIN = 0.15, MAX = 8;
+
+  function enhance(svg, src) {
+    var vb = svg.viewBox.baseVal;
+    // Natural size, so one user unit is one pixel before scaling.
+    svg.setAttribute("width", vb.width);
+    svg.setAttribute("height", vb.height);
+
+    var wrap = document.createElement("div");
+    wrap.className = "czoom-wrap";
+    svg.parentNode.insertBefore(wrap, svg);
+    wrap.appendChild(svg);
+    // Start at the page width, showing the whole chart.
+    wrap.style.height = Math.round(wrap.clientWidth * vb.height / vb.width) + "px";
+
+    // Box links are relative to the SVG file (images/), so that they also work
+    // in "Open image". Inline, resolve them against the file's location.
+    if (src) {
+      var base = new URL(src, document.baseURI);
+      svg.querySelectorAll("a[href]").forEach(function (a) {
+        a.setAttribute("href", new URL(a.getAttribute("href"), base).href);
+      });
+    }
+
+    var bar = document.createElement("div");
+    bar.className = "czoom-bar";
+    wrap.appendChild(bar);
+
+    var hint = document.createElement("div");
+    hint.className = "czoom-hint";
+    hint.textContent = "drag to pan · ctrl+wheel to zoom";
+    wrap.appendChild(hint);
+
+    var k = 1, tx = 0, ty = 0;
+    function apply() {
+      svg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + k + ")";
+    }
+    function fit() {
+      k = Math.min(wrap.clientWidth / vb.width, wrap.clientHeight / vb.height);
+      k = Math.max(MIN, Math.min(MAX, k));
+      tx = (wrap.clientWidth - vb.width * k) / 2;
+      ty = (wrap.clientHeight - vb.height * k) / 2;
+      apply();
+    }
+    // Zoom about a point, so what is under the cursor stays there.
+    function zoomAt(px, py, factor) {
+      var next = Math.max(MIN, Math.min(MAX, k * factor));
+      tx = px - (px - tx) * (next / k);
+      ty = py - (py - ty) * (next / k);
+      k = next;
+      apply();
+    }
+
+    function button(label, title, fn) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.title = title;
+      b.addEventListener("click", function (e) { e.preventDefault(); fn(b); });
+      bar.appendChild(b);
+      return b;
+    }
+    button("−", "Zoom out", function () { zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1 / 1.25); });
+    button("+", "Zoom in", function () { zoomAt(wrap.clientWidth / 2, wrap.clientHeight / 2, 1.25); });
+    button("Fit", "Fit to view", fit);
+    if (wrap.requestFullscreen) {
+      var fs = button("Full screen", "Full screen (Esc to leave)", function () {
+        if (document.fullscreenElement === wrap) document.exitFullscreen();
+        else wrap.requestFullscreen();
+      });
+      document.addEventListener("fullscreenchange", function () {
+        fs.textContent = document.fullscreenElement === wrap ? "Exit full screen" : "Full screen";
+        requestAnimationFrame(fit);
+      });
+    }
+    if (src) {
+      button("Open image", "Open the image in a new tab", function () { window.open(src, "_blank"); });
+    }
+
+    wrap.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      var r = wrap.getBoundingClientRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 1 / 1.12);
+    }, { passive: false });
+
+    var down = false, dragging = false, justDragged = false;
+    var startX = 0, startY = 0, lastX = 0, lastY = 0;
+    wrap.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".czoom-bar")) return;
+      down = true;
+      dragging = false;
+      justDragged = false;
+      startX = lastX = e.clientX;
+      startY = lastY = e.clientY;
+    });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      if (!dragging) {
+        // A small movement is still a click, e.g. on a box link.
+        if (Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) < 5) return;
+        dragging = true;
+        wrap.classList.add("czoom-grabbing");
+        wrap.setPointerCapture(e.pointerId);
+      }
+      tx += e.clientX - lastX;
+      ty += e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      apply();
+    });
+    function endDrag(e) {
+      if (!down) return;
+      down = false;
+      if (!dragging) return;
+      dragging = false;
+      justDragged = true;
+      wrap.classList.remove("czoom-grabbing");
+      try { wrap.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
+    }
+    wrap.addEventListener("pointerup", endDrag);
+    wrap.addEventListener("pointercancel", endDrag);
+    // The click that ends a drag must not open a box link.
+    wrap.addEventListener("click", function (e) {
+      if (justDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      justDragged = false;
+    }, true);
+    // No native drag of a link, which would stop the panning.
+    wrap.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    // Double-click on the chart fits it; quick clicks on a button must not.
+    wrap.addEventListener("dblclick", function (e) {
+      if (!e.target.closest(".czoom-bar")) fit();
+    });
+
+    fit();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".chain-chart").forEach(function (box) {
+      var svg = box.querySelector("svg");
+      if (svg) enhance(svg, box.dataset.src);
+    });
+  });
+})();
+</script>
+<!--
+  The sidebar brand: the mark beside the name, on one line, with "flux processing" in bold.
+
+  Quarto's sidebar title is plain text, so this script replaces the title link's text with an
+  inline copy of images/logo.svg and the wordmark. The copy is inline, not an <img>, so the first
+  arc can follow the site's light/dark toggle through --fpg-logo-c1. Keep the paths in sync with
+  images/logo.svg, which is also the favicon.
+-->
+<style>
+  .fpg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+  }
+  .fpg-brand svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .fpg-brand > span { white-space: nowrap; font-size: 0.85em; }
+  .fpg-brand .fpg-bold { font-weight: 700; }
+  .fpg-brand .fpg-normal { font-weight: 400; }
+  body.quarto-dark .fpg-brand { --fpg-logo-c1: #3987e5; }
+</style>
+<script>
+(function () {
+  var link = document.querySelector("#quarto-sidebar .sidebar-title > a");
+  if (!link) return;
+  link.classList.add("fpg-brand");
+  link.setAttribute("aria-label", "Flux Processing Guide, home");
+  link.innerHTML =
+    '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+    '<path d="M34.3 10.12 A22 22 0 0 1 53.88 29.7" fill="none" stroke="var(--fpg-logo-c1, #184f95)" stroke-width="10"/>' +
+    '<path d="M53.88 34.3 A22 22 0 0 1 34.3 53.88" fill="none" stroke="#6da7ec" stroke-width="10"/>' +
+    '<path d="M29.7 53.88 A22 22 0 0 1 10.12 34.3" fill="none" stroke="#ee9060" stroke-width="10"/>' +
+    '<path d="M10.12 29.7 A22 22 0 0 1 29.7 10.12" fill="none" stroke="#dd5f2c" stroke-width="10"/>' +
+    '</svg>' +
+    '<span><span class="fpg-bold">flux processing</span> <span class="fpg-normal">guide</span></span>';
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./QCF.html" class="pagination-link" aria-label="L3.4 · QCF">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">L3.4 · QCF</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./L4.2.html" class="pagination-link" aria-label="L4.2 · Partitioning">
+        <span class="nav-page-text">L4.2 · Partitioning</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Lukas Hörtnagl · <a href="https://gl.ethz.ch/">Grassland Sciences group, ETH Zurich</a> · © 2026</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/holukas/flux-processing-guide/blob/main/L4.1.md" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/holukas/flux-processing-guide/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
