@@ -21,6 +21,7 @@ This page lists known problems in the processing, sorted by step. Each row gives
 | Symptom | Possible cause | Check or action |
 |---|---|---|
 | Many time lags at the window limits | no clear covariance peak, or the window is too narrow | the lag histogram of the [L0 run](L0.md); a narrow window underestimates the fluxes |
+| Lags pile up at a window start that is not in the settings, and no lag is below it | a window start of 0 in the `.metadata` file; EddyPro replaced it with an automatic value | `*_TLAG_MIN` in the `_fluxnet_` file. See [lag settings of 0](L0.md#lag-settings-of-0) |
 | Two peaks in the lag histogram | the lag changed | split the data into periods with their own lag. See [L0](L0.md) |
 | Lags drift over time (N~2~O, CH~4~) | very low fluxes, low signal-to-noise ratio | [dyco](https://github.com/holukas/dyco) detects and removes the lags in the raw data. See [L0](L0.md) |
 | Only `.tmp` output files | the EddyPro run failed | the [fluxrun](scripts/fluxrun.md) log. See [checks after the L1 run](L1.md#checks-after-the-l1-run) |
